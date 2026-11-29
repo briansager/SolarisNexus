@@ -76,6 +76,17 @@ export const echoAssets = buildAssetIndex(echoModules, echoDatabase.map(echo => 
   'pilgrims-shell': 'pilgrim-shell',
   'reminiscence-kronaclaw': 'kronaclaw',
   'viridblaze-saurian': 'echo-viridblaze-saurian',
+  // Supplied Overlord Echo artwork uses an Echo_ prefix.
+  'fallacy-of-no-return': 'echo-fallacy-of-no-return',
+  'impermanence-heron': 'echo-impermanence-heron',
+  'inferno-rider': 'echo-inferno-rider',
+  'lampylumen-myriad': 'echo-lampylumen-myriad',
+  'tempest-mephis': 'echo-tempest-mephis',
+  // Preserve the canonical ID and target the Echo-specific _-_ filename.
+  'reminiscence-nightmare-adam-smasher': 'reminiscence---nightmare-adam-smasher',
+  // The supplied Calamity Echo filenames retain a literal _-_ separator.
+  'reminiscence-threnodian-leviathan': 'reminiscence-threnodian---leviathan',
+  'reminiscence-threnodian-voidborne-construct': 'reminiscence-threnodian---voidborne-construct',
 });
 export const sonataAssets = buildAssetIndex(sonataModules, sonataData.map(set => set.id));
 
