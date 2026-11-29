@@ -9,6 +9,7 @@ import EchoCard from './components/EchoCard';
 import CharacterPicker from './components/CharacterPicker';
 import BuildScanner from './components/BuildScanner';
 import WeaponSection from './components/WeaponSection';
+import { CharacterReferenceDetails } from './components/ReferenceDetails';
 import { characterWeaponType, compatibleWeaponId } from './weaponSelection';
 import logoImage from './assets/logo.png';
 import { applyScanResult, describeScan, validScanPatches } from './buildScan';
@@ -254,6 +255,8 @@ function App() {
             </div>
           </div>
         </div>
+
+        {currentCharacter.reference && <CharacterReferenceDetails key={currentCharacter.id} reference={currentCharacter.reference} />}
 
         <WeaponSection
           selectedId={selectedWeaponId}

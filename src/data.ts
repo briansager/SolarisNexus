@@ -1,3 +1,4 @@
+import { hsinReference } from './hsinReference';
 import type { Character } from './types';
 
 export const charactersData: Character[] = [
@@ -95,7 +96,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }
   },
   {
-    id: 'hsin', name: 'Hsin', rarity: 5, element: 'Electro', weaponType: 'Rectifier',
+    id: 'hsin', reference: hsinReference, name: 'Hsin', rarity: 5, element: 'Electro', weaponType: 'Rectifier',
     bestWeapon: 'Blooming Jadehaven', bestEcho: 'Reminiscence: Suhsin the Inevitable', recommendedSets: '5-pc Heart of Sworn Vigil',
     mainStat4: 'Crit DMG or Crit Rate', mainStat3: 'Electro DMG and ATK', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }

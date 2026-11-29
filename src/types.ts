@@ -1,3 +1,5 @@
+import type { CharacterReference } from './referenceTypes';
+
 export type StatType = 
   | 'ATK' | 'ATK%' | 'HP' | 'HP%' | 'DEF' | 'DEF%'
   | 'Crit Rate' | 'Crit DMG' | 'Energy Regen' | 'Healing Bonus'
@@ -24,6 +26,7 @@ export type StatWeights = {
 };
 
 export interface Character {
+  reference?: CharacterReference;
   id: string;
   name: string;
   rarity: 4 | 5;

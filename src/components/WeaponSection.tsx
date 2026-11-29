@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getWeapon, weaponTypes } from '../weaponData';
 import type { WeaponType } from '../weaponData';
 import { getWeaponIcon, getWeaponTypeIcon } from '../weaponAssets';
+import { WeaponReferenceDetails } from './ReferenceDetails';
 import { filterWeapons } from '../weaponSelection';
 
 const control = 'rounded-md border border-slate-600 px-3 py-2 text-sm hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400';
@@ -35,6 +36,7 @@ export default function WeaponSection({ selectedId, weaponType, notice, onSelect
       <button className={`${control} border-indigo-500 text-indigo-200`} onClick={() => setOpen(true)} aria-haspopup="dialog">{selected ? 'Change weapon' : 'Select weapon'}</button>
       {selected && <button className={control} onClick={() => onSelect(null)}>Clear selection</button>}
     </div>
+    {selected?.reference && <WeaponReferenceDetails key={selected.id} reference={selected.reference} name={selected.name} />}
     {!weaponType && <p className="mt-2 text-xs text-amber-200">Compatibility unverified for this character.</p>}
     <p className="mt-2 text-xs text-slate-400">Catalog selection only. Weapons do not affect scores or character totals.</p>
     <p role="status" className="text-sm text-indigo-200">{notice}</p>
@@ -59,7 +61,7 @@ function WeaponPicker({ weaponType, selectedId, onSelect, onClose }: Omit<Props,
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close.current(); }
       if (event.key !== 'Tab') return;
-      const controls = dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled), input, select, [tabindex="0"]');
+      const controls = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled), input, select, summary, [tabindex="0"]') ?? []).filter(element => element.getClientRects().length > 0);
       if (!controls?.length) return;
       const first = controls[0], last = controls[controls.length - 1];
       if (event.shiftKey && (document.activeElement === first || !dialog.current?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
@@ -90,10 +92,10 @@ function WeaponPicker({ weaponType, selectedId, onSelect, onClose }: Omit<Props,
       <div className="min-h-0 overflow-y-auto overscroll-contain">
         {!weapons.length && <p className="py-5 text-sm text-slate-300">{filterWeapons(type, '').length ? 'No weapons match your search. Try another name or clear the search.' : `No ${type} weapons have been added yet. You can leave this character without a weapon.`}</p>}
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {weapons.map(weapon => <button key={weapon.id} aria-pressed={selectedId === weapon.id} onClick={() => onSelect(weapon.id)} className={`${control} flex min-w-0 items-center gap-3 text-left ${selectedId === weapon.id ? 'border-indigo-400 bg-indigo-950' : ''}`}>
+          {weapons.map(weapon => <div key={weapon.id} className="min-w-0"><button aria-pressed={selectedId === weapon.id} onClick={() => onSelect(weapon.id)} className={`${control} flex w-full min-w-0 items-center gap-3 text-left ${selectedId === weapon.id ? 'border-indigo-400 bg-indigo-950' : ''}`}>
             <Artwork src={getWeaponIcon(weapon.id)} />
             <span className="min-w-0"><span className="block break-words font-semibold">{weapon.name}</span><span className="block text-xs text-slate-400">{weapon.rarity}★ · {weapon.type} · {weapon.secondaryStat.suppliedLabel}</span></span>
-          </button>)}
+          </button>{weapon.reference && <WeaponReferenceDetails reference={weapon.reference} name={weapon.name} />}</div>)}
         </div>
       </div>
       <button className={`${control} mt-3 self-start`} onClick={() => onSelect(null)}>No weapon selected</button>

@@ -1,3 +1,5 @@
+import { bloomingJadehavenReference } from './bloomingJadehavenReference';
+import type { WeaponReference } from './referenceTypes';
 import type { StatType } from './types';
 
 export type WeaponType = 'Sword' | 'Broadblade' | 'Pistols' | 'Gauntlets' | 'Rectifier';
@@ -10,6 +12,7 @@ export type WeaponSecondaryStat =
   | { readonly suppliedLabel: 'Crit. Rate' | 'Crit. DMG' | 'Energy Regen'; readonly statType: KnownSecondaryStat };
 
 export interface Weapon {
+  readonly reference?: WeaponReference;
   readonly id: string;
   readonly name: string;
   readonly type: WeaponType;
@@ -147,7 +150,7 @@ export type GauntletWeaponId = typeof gauntletWeapons[number]['id'];
 // Firstlight uses a literal apostrophe in the actual source filename.
 export const rectifierWeapons = [
   { id: 'augment', name: "Augment", type: 'Rectifier', rarity: 4, secondaryStat: critRate, iconPath: "rectifier/Weapon_Augment.png" },
-  { id: 'blooming-jadehaven', name: "Blooming Jadehaven", type: 'Rectifier', rarity: 5, secondaryStat: critRate, iconPath: "rectifier/Weapon_Blooming_Jadehaven.png" },
+  { id: 'blooming-jadehaven', reference: bloomingJadehavenReference, name: "Blooming Jadehaven", type: 'Rectifier', rarity: 5, secondaryStat: critRate, iconPath: "rectifier/Weapon_Blooming_Jadehaven.png" },
   { id: 'boson-astrolabe', name: "Boson Astrolabe", type: 'Rectifier', rarity: 5, secondaryStat: energyRegen, iconPath: "rectifier/Weapon_Boson_Astrolabe.png" },
   { id: 'call-of-the-abyss', name: "Call of the Abyss", type: 'Rectifier', rarity: 4, secondaryStat: energyRegen, iconPath: "rectifier/Weapon_Call_of_the_Abyss.png" },
   { id: 'comet-flare', name: "Comet Flare", type: 'Rectifier', rarity: 4, secondaryStat: hp, iconPath: "rectifier/Weapon_Comet_Flare.png" },
