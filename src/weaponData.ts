@@ -19,7 +19,7 @@ export interface Weapon {
   readonly iconPath: WeaponIconPath;
 }
 
-export const weaponCatalogSource = 'User-supplied Sword, Broadblade and Pistols handoffs; game metadata not independently verified';
+export const weaponCatalogSource = 'User-supplied Sword, Broadblade, Pistols and Gauntlets handoffs; game metadata not independently verified';
 
 const atk = { suppliedLabel: 'ATK', statType: null, representation: 'unknown' } as const;
 const hp = { suppliedLabel: 'HP', statType: null, representation: 'unknown' } as const;
@@ -118,7 +118,33 @@ export const pistolWeapons = [
 ] as const satisfies readonly Weapon[];
 
 export type PistolWeaponId = typeof pistolWeapons[number]['id'];
-export const weaponCatalog: readonly Weapon[] = [...swordWeapons, ...broadbladeWeapons, ...pistolWeapons];
+export const gauntletWeapons = [
+  { id: 'abyss-surges', name: "Abyss Surges", type: 'Gauntlets', rarity: 5, secondaryStat: atk, iconPath: 'gauntlet/Weapon_Abyss_Surges.png' },
+  { id: 'aether-strike', name: "Aether Strike", type: 'Gauntlets', rarity: 4, secondaryStat: critDmg, iconPath: 'gauntlet/Weapon_Aether_Strike.png' },
+  { id: 'amity-accord', name: "Amity Accord", type: 'Gauntlets', rarity: 4, secondaryStat: def, iconPath: 'gauntlet/Weapon_Amity_Accord.png' },
+  { id: 'blazing-justice', name: "Blazing Justice", type: 'Gauntlets', rarity: 5, secondaryStat: critDmg, iconPath: 'gauntlet/Weapon_Blazing_Justice.png' },
+  { id: 'celestial-spiral', name: "Celestial Spiral", type: 'Gauntlets', rarity: 4, secondaryStat: atk, iconPath: 'gauntlet/Weapon_Celestial_Spiral.png' },
+  { id: 'daybreakers-spine', name: "Daybreaker's Spine", type: 'Gauntlets', rarity: 5, secondaryStat: critRate, iconPath: 'gauntlet/Weapon_Daybreaker%27s_Spine.png' },
+  { id: 'gauntlets-of-night', name: "Gauntlets of Night", type: 'Gauntlets', rarity: 3, secondaryStat: atk, iconPath: 'gauntlet/Weapon_Gauntlets_of_Night.png' },
+  { id: 'gauntlets-of-voyager', name: "Gauntlets of Voyager", type: 'Gauntlets', rarity: 3, secondaryStat: def, iconPath: 'gauntlet/Weapon_Gauntlets_of_Voyager.png' },
+  { id: 'gauntlets-21d', name: "Gauntlets#21D", type: 'Gauntlets', rarity: 4, secondaryStat: energyRegen, iconPath: 'gauntlet/Weapon_Gauntlets21D.png' },
+  { id: 'guardian-gauntlets', name: "Guardian Gauntlets", type: 'Gauntlets', rarity: 3, secondaryStat: def, iconPath: 'gauntlet/Weapon_Guardian_Gauntlets.png' },
+  { id: 'hollow-mirage', name: "Hollow Mirage", type: 'Gauntlets', rarity: 4, secondaryStat: atk, iconPath: 'gauntlet/Weapon_Hollow_Mirage.png' },
+  { id: 'legend-of-drunken-hero', name: "Legend of Drunken Hero", type: 'Gauntlets', rarity: 4, secondaryStat: atk, iconPath: 'gauntlet/Weapon_Legend_of_Drunken_Hero.png' },
+  { id: 'marcato', name: "Marcato", type: 'Gauntlets', rarity: 4, secondaryStat: energyRegen, iconPath: 'gauntlet/Weapon_Marcato.png' },
+  { id: 'moongazers-sigil', name: "Moongazer's Sigil", type: 'Gauntlets', rarity: 5, secondaryStat: critRate, iconPath: 'gauntlet/Weapon_Moongazer%27s_Sigil.png' },
+  { id: 'originite-type-iv', name: "Originite: Type IV", type: 'Gauntlets', rarity: 3, secondaryStat: critDmg, iconPath: 'gauntlet/Weapon_Originite_Type_IV.png' },
+  { id: 'pulsation-bracer', name: "Pulsation Bracer", type: 'Gauntlets', rarity: 5, secondaryStat: critRate, iconPath: 'gauntlet/Weapon_Pulsation_Bracer.png' },
+  { id: 'solsworn-ciphers', name: "Solsworn Ciphers", type: 'Gauntlets', rarity: 5, secondaryStat: critDmg, iconPath: 'gauntlet/Weapon_Solsworn_Ciphers.png' },
+  { id: 'stonard', name: "Stonard", type: 'Gauntlets', rarity: 4, secondaryStat: critRate, iconPath: 'gauntlet/Weapon_Stonard.png' },
+  { id: 'tragicomedy', name: "Tragicomedy", type: 'Gauntlets', rarity: 5, secondaryStat: critRate, iconPath: 'gauntlet/Weapon_Tragicomedy.png' },
+  { id: 'training-gauntlets', name: "Training Gauntlets", type: 'Gauntlets', rarity: 1, secondaryStat: atk, iconPath: 'gauntlet/Weapon_Training_Gauntlets.png' },
+  { id: 'tyro-gauntlets', name: "Tyro Gauntlets", type: 'Gauntlets', rarity: 2, secondaryStat: atk, iconPath: 'gauntlet/Weapon_Tyro_Gauntlets.png' },
+  { id: 'veritys-handle', name: "Verity's Handle", type: 'Gauntlets', rarity: 5, secondaryStat: critRate, iconPath: 'gauntlet/Weapon_Verity%27s_Handle.png' },
+] as const satisfies readonly Weapon[];
+
+export type GauntletWeaponId = typeof gauntletWeapons[number]['id'];
+export const weaponCatalog: readonly Weapon[] = [...swordWeapons, ...broadbladeWeapons, ...pistolWeapons, ...gauntletWeapons];
 export const getWeapon = (id: string): Weapon | undefined => weaponCatalog.find(weapon => weapon.id === id);
 
 // Generic type artwork is separate from individual weapon records.

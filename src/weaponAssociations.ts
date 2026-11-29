@@ -55,10 +55,24 @@ export const pistolResonatorAssociations = [
   { suppliedName: 'Rebecca', weaponType: 'Pistols', characterIds: ['rebecca'] },
 ] as const satisfies readonly WeaponTypeAssociation[];
 
+export const gauntletResonatorAssociations = [
+  { suppliedName: 'Iuno', weaponType: 'Gauntlets', characterIds: ['iuno'] },
+  { suppliedName: 'Jianxin', weaponType: 'Gauntlets', characterIds: ['jianxin'] },
+  { suppliedName: 'Lingyang', weaponType: 'Gauntlets', characterIds: ['lingyang'] },
+  { suppliedName: 'Luuk Herssen', weaponType: 'Gauntlets', characterIds: ['luuk-herssen'] },
+  { suppliedName: 'Roccia', weaponType: 'Gauntlets', characterIds: ['roccia'] },
+  { suppliedName: 'Sigrika', weaponType: 'Gauntlets', characterIds: ['sigrika'] },
+  { suppliedName: 'Xiangli Yao', weaponType: 'Gauntlets', characterIds: ['xiangli-yao'] },
+  { suppliedName: 'Youhu', weaponType: 'Gauntlets', characterIds: ['youhu'] },
+  { suppliedName: 'Yuanwu', weaponType: 'Gauntlets', characterIds: ['yuanwu'] },
+  { suppliedName: 'Zani', weaponType: 'Gauntlets', characterIds: ['zani'] },
+] as const satisfies readonly WeaponTypeAssociation[];
+
 export const weaponTypeAssociations: readonly WeaponTypeAssociation[] = [
   ...swordResonatorAssociations,
   ...broadbladeResonatorAssociations,
   ...pistolResonatorAssociations,
+  ...gauntletResonatorAssociations,
 ];
 
 export function getAssociatedWeaponType(characterId: string): WeaponType | undefined {

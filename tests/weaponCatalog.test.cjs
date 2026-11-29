@@ -29,19 +29,20 @@ function load(name) {
 }
 const { weaponCatalog, getWeapon, weaponTypeIconPaths } = load('weaponData');
 const { buildWeaponAssetIndex, weaponAssets, getWeaponIcon, getWeaponTypeIcon } = load('weaponAssets');
-const { swordResonatorAssociations, broadbladeResonatorAssociations, pistolResonatorAssociations, weaponTypeAssociations, getAssociatedWeaponType } = load('weaponAssociations');
+const { swordResonatorAssociations, broadbladeResonatorAssociations, pistolResonatorAssociations, gauntletResonatorAssociations, weaponTypeAssociations, getAssociatedWeaponType } = load('weaponAssociations');
 const { charactersData } = load('data');
 const { roverVariants } = load('roverData');
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('75 distinct records resolve exact source keys; all five generic icons are separate', () => {
-  assert.equal(weaponCatalog.length, 75);
+test('97 distinct records resolve exact source keys; all five generic icons are separate', () => {
+  assert.equal(weaponCatalog.length, 97);
   assert.equal(weaponCatalog.filter(weapon => weapon.type === 'Sword').length, 28);
   assert.equal(weaponCatalog.filter(weapon => weapon.type === 'Broadblade').length, 24);
   assert.equal(weaponCatalog.filter(weapon => weapon.type === 'Pistols').length, 23);
-  assert.equal(new Set(weaponCatalog.map(weapon => weapon.id)).size, 75);
+  assert.equal(weaponCatalog.filter(weapon => weapon.type === 'Gauntlets').length, 22);
+  assert.equal(new Set(weaponCatalog.map(weapon => weapon.id)).size, 97);
   for (const weapon of weaponCatalog) {
-    assert(['Sword', 'Broadblade', 'Pistols'].includes(weapon.type));
+    assert(['Sword', 'Broadblade', 'Pistols', 'Gauntlets'].includes(weapon.type));
     assert(weapon.rarity >= 1 && weapon.rarity <= 5);
     assert.equal(getWeapon(weapon.id), weapon);
     assert.equal(getWeaponIcon(weapon.id), modules[`./assets/weapons/${weapon.iconPath}`]);
@@ -56,7 +57,7 @@ test('75 distinct records resolve exact source keys; all five generic icons are 
   for (const type of Object.keys(weaponTypeIconPaths)) assert.equal(getWeaponTypeIcon(type), modules[weaponTypeIconPaths[type]]);
   for (const key of ['missingWeaponIds', 'missingTypeIcons', 'duplicateIds', 'sharedIconPaths', 'genericIconWeaponIds', 'invalidAssetPaths']) assert.equal(weaponAssets[key].length, 0, key);
   // Other weapon batches may already have source files without catalog records.
-  assert.equal(weaponAssets.unusedAssetPaths.filter(path => /\/(sword|broadblade|pistol)\//.test(path)).length, 0);
+  assert.equal(weaponAssets.unusedAssetPaths.filter(path => /\/(sword|broadblade|pistol|gauntlet)\//.test(path)).length, 0);
 });
 
 test('literal %27, colon and # exceptions resolve without decoding or rebuilding imported URLs', () => {
@@ -128,9 +129,9 @@ test('17 supplied resonator associations resolve to 21 existing character/form I
 
 test('10 Broadblade associations match existing canonical characters without affecting Sword forms', () => {
   assert.equal(broadbladeResonatorAssociations.length, 10);
-  assert.equal(weaponTypeAssociations.length, 37);
+  assert.equal(weaponTypeAssociations.length, 47);
   const ids = weaponTypeAssociations.flatMap(association => association.characterIds);
-  assert.equal(new Set(ids).size, 41);
+  assert.equal(new Set(ids).size, 51);
   for (const association of broadbladeResonatorAssociations) {
     assert.equal(association.weaponType, 'Broadblade');
     assert.equal(association.characterIds.length, 1);
@@ -166,7 +167,8 @@ test('selection uses explicit model types, preserves compatible forms, and clear
   assert.equal(compatibleWeaponId('azure-oath', undefined), 'azure-oath');
   for (const id of [null, undefined, '', 'obsolete', 42]) assert.equal(compatibleWeaponId(id, 'Sword'), null);
   assert.equal(filterWeapons('Pistols', '').length, 23);
-  assert.equal(filterWeapons('Gauntlets', '').length, 0);
+  assert.equal(filterWeapons('Gauntlets', '').length, 22);
+  assert.equal(filterWeapons('Rectifier', '').length, 0);
   assert.equal(filterWeapons('Sword', "  Bloodpact's  ")[0].id, 'bloodpacts-pledge');
   assert.equal(filterWeapons('Broadblade', 'Broadblade#41')[0].id, 'broadblade-41');
   assert.equal(filterWeapons('Sword', 'no-such-weapon').length, 0);
@@ -219,5 +221,54 @@ test('all 10 supplied Pistols resonators match canonical IDs and existing explic
     assert.equal(characterWeaponType(character.weaponType), 'Pistols');
     assert.equal(getAssociatedWeaponType(id), 'Pistols');
     assert.equal(compatibleWeaponId('lux-and-umbra', characterWeaponType(character.weaponType)), 'lux-and-umbra');
+  }
+});
+
+
+test('Gauntlets use exact singular-folder source keys, preserve apostrophes, and consume opaque imported URLs', () => {
+  const { filterWeapons, compatibleWeaponId } = load('weaponSelection');
+  const expected = [
+    ['daybreakers-spine', "Daybreaker's Spine", 'Weapon_Daybreaker%27s_Spine.png'],
+    ['moongazers-sigil', "Moongazer's Sigil", 'Weapon_Moongazer%27s_Sigil.png'],
+    ['veritys-handle', "Verity's Handle", 'Weapon_Verity%27s_Handle.png'],
+    ['originite-type-iv', 'Originite: Type IV', 'Weapon_Originite_Type_IV.png'],
+    ['gauntlets-21d', 'Gauntlets#21D', 'Weapon_Gauntlets21D.png'],
+  ];
+  for (const [id, name, filename] of expected) {
+    const weapon = getWeapon(id);
+    assert.equal(weapon.name, name);
+    assert.equal(weapon.type, 'Gauntlets');
+    assert.equal(weapon.iconPath, `gauntlet/${filename}`);
+    assert.equal(getWeaponIcon(id), modules[`./assets/weapons/gauntlet/${filename}`]);
+    assert.equal(filterWeapons('Gauntlets', name)[0].id, id);
+  }
+  const weapon = getWeapon('daybreakers-spine');
+  const url = '/assets/opaque-hash%2527.png';
+  const index = buildWeaponAssetIndex([weapon], { './assets/weapons/gauntlet/Weapon_Daybreaker%27s_Spine.png': url }, {});
+  assert.equal(index.icons[weapon.id], url);
+  assert.equal(weaponFiles.filter(file => file.replaceAll('\\', '/').startsWith('gauntlet/')).length, 22);
+  assert.equal(new Set(weaponCatalog.filter(weapon => weapon.type === 'Gauntlets').map(weapon => weapon.id)).size, 22);
+  assert.equal(compatibleWeaponId(weapon.id, 'Gauntlets'), weapon.id);
+  for (const type of ['Sword', 'Broadblade', 'Pistols', 'Rectifier']) assert.equal(compatibleWeaponId(weapon.id, type), null);
+  assert.equal(getWeaponIcon('Gauntlets_Icon'), undefined);
+  assert.equal(weaponAssets.unusedAssetPaths.filter(path => path.includes('/gauntlet/')).length, 0);
+});
+
+test('all 10 supplied Gauntlets resonators match distinct existing canonical IDs and explicit model types', () => {
+  const { characterWeaponType, compatibleWeaponId } = load('weaponSelection');
+  const names = ['Iuno', 'Jianxin', 'Lingyang', 'Luuk Herssen', 'Roccia', 'Sigrika', 'Xiangli Yao', 'Youhu', 'Yuanwu', 'Zani'];
+  assert.equal(gauntletResonatorAssociations.length, 10);
+  assert.equal(new Set(gauntletResonatorAssociations.flatMap(row => row.characterIds)).size, 10);
+  for (const name of names) {
+    const association = gauntletResonatorAssociations.find(row => row.suppliedName === name);
+    assert(association, name);
+    assert.equal(association.characterIds.length, 1);
+    const id = association.characterIds[0];
+    const character = charactersData.find(character => character.id === id);
+    assert(character, id);
+    assert.equal(character.name, name);
+    assert.equal(characterWeaponType(character.weaponType), 'Gauntlets');
+    assert.equal(getAssociatedWeaponType(id), 'Gauntlets');
+    assert.equal(compatibleWeaponId('daybreakers-spine', characterWeaponType(character.weaponType)), 'daybreakers-spine');
   }
 });
