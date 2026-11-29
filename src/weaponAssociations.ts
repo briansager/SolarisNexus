@@ -42,9 +42,23 @@ export const broadbladeResonatorAssociations = [
   { suppliedName: 'Taoqi', weaponType: 'Broadblade', characterIds: ['taoqi'] },
 ] as const satisfies readonly WeaponTypeAssociation[];
 
+export const pistolResonatorAssociations = [
+  { suppliedName: 'Aalto', weaponType: 'Pistols', characterIds: ['aalto'] },
+  { suppliedName: 'Carlotta', weaponType: 'Pistols', characterIds: ['carlotta'] },
+  { suppliedName: 'Chixia', weaponType: 'Pistols', characterIds: ['chixia'] },
+  { suppliedName: 'Ciaccona', weaponType: 'Pistols', characterIds: ['ciaccona'] },
+  { suppliedName: 'Galbrena', weaponType: 'Pistols', characterIds: ['galbrena'] },
+  { suppliedName: 'Lily', weaponType: 'Pistols', characterIds: ['lily'] },
+  { suppliedName: 'Lucy', weaponType: 'Pistols', characterIds: ['lucy'] },
+  { suppliedName: 'Lynae', weaponType: 'Pistols', characterIds: ['lynae'] },
+  { suppliedName: 'Mortefi', weaponType: 'Pistols', characterIds: ['mortefi'] },
+  { suppliedName: 'Rebecca', weaponType: 'Pistols', characterIds: ['rebecca'] },
+] as const satisfies readonly WeaponTypeAssociation[];
+
 export const weaponTypeAssociations: readonly WeaponTypeAssociation[] = [
   ...swordResonatorAssociations,
   ...broadbladeResonatorAssociations,
+  ...pistolResonatorAssociations,
 ];
 
 export function getAssociatedWeaponType(characterId: string): WeaponType | undefined {

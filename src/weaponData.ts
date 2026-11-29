@@ -19,7 +19,7 @@ export interface Weapon {
   readonly iconPath: WeaponIconPath;
 }
 
-export const weaponCatalogSource = 'User-supplied Sword and Broadblade handoffs; game metadata not independently verified';
+export const weaponCatalogSource = 'User-supplied Sword, Broadblade and Pistols handoffs; game metadata not independently verified';
 
 const atk = { suppliedLabel: 'ATK', statType: null, representation: 'unknown' } as const;
 const hp = { suppliedLabel: 'HP', statType: null, representation: 'unknown' } as const;
@@ -91,7 +91,34 @@ export const broadbladeWeapons = [
 ] as const satisfies readonly Weapon[];
 
 export type BroadbladeWeaponId = typeof broadbladeWeapons[number]['id'];
-export const weaponCatalog: readonly Weapon[] = [...swordWeapons, ...broadbladeWeapons];
+export const pistolWeapons = [
+  { id: 'cadenza', name: 'Cadenza', type: 'Pistols', rarity: 4, secondaryStat: energyRegen, iconPath: 'pistol/Weapon_Cadenza.png' },
+  { id: 'guardian-pistols', name: 'Guardian Pistols', type: 'Pistols', rarity: 3, secondaryStat: atk, iconPath: 'pistol/Weapon_Guardian_Pistols.png' },
+  { id: 'lullaby', name: 'Lullaby', type: 'Pistols', rarity: 5, secondaryStat: energyRegen, iconPath: 'pistol/Weapon_Lullaby.png' },
+  { id: 'lux-and-umbra', name: 'Lux & Umbra', type: 'Pistols', rarity: 5, secondaryStat: critDmg, iconPath: 'pistol/Weapon_Lux_%26_Umbra.png' },
+  { id: 'novaburst', name: 'Novaburst', type: 'Pistols', rarity: 4, secondaryStat: atk, iconPath: 'pistol/Weapon_Novaburst.png' },
+  { id: 'originite-type-iii', name: 'Originite: Type III', type: 'Pistols', rarity: 3, secondaryStat: atk, iconPath: 'pistol/Weapon_Originite_Type_III.png' },
+  { id: 'phasic-homogenizer', name: 'Phasic Homogenizer', type: 'Pistols', rarity: 5, secondaryStat: critDmg, iconPath: 'pistol/Weapon_Phasic_Homogenizer.png' },
+  { id: 'pistols-of-night', name: 'Pistols of Night', type: 'Pistols', rarity: 3, secondaryStat: atk, iconPath: 'pistol/Weapon_Pistols_of_Night.png' },
+  { id: 'pistols-of-voyager', name: 'Pistols of Voyager', type: 'Pistols', rarity: 3, secondaryStat: atk, iconPath: 'pistol/Weapon_Pistols_of_Voyager.png' },
+  { id: 'pistols-26', name: 'Pistols#26', type: 'Pistols', rarity: 4, secondaryStat: atk, iconPath: 'pistol/Weapon_Pistols26.png' },
+  { id: 'relativistic-jet', name: 'Relativistic Jet', type: 'Pistols', rarity: 4, secondaryStat: atk, iconPath: 'pistol/Weapon_Relativistic_Jet.png' },
+  { id: 'romance-in-farewell', name: 'Romance in Farewell', type: 'Pistols', rarity: 4, secondaryStat: atk, iconPath: 'pistol/Weapon_Romance_in_Farewell.png' },
+  { id: 'skull-thrasher', name: 'Skull Thrasher', type: 'Pistols', rarity: 5, secondaryStat: critDmg, iconPath: 'pistol/Weapon_Skull_Thrasher.png' },
+  { id: 'solar-flame', name: 'Solar Flame', type: 'Pistols', rarity: 4, secondaryStat: critRate, iconPath: 'pistol/Weapon_Solar_Flame.png' },
+  { id: 'spectral-trigger', name: 'Spectral Trigger', type: 'Pistols', rarity: 5, secondaryStat: critDmg, iconPath: 'pistol/Weapon_Spectral_Trigger.png' },
+  { id: 'spectrum-blaster', name: 'Spectrum Blaster', type: 'Pistols', rarity: 5, secondaryStat: critRate, iconPath: 'pistol/Weapon_Spectrum_Blaster.png' },
+  { id: 'static-mist', name: 'Static Mist', type: 'Pistols', rarity: 5, secondaryStat: critRate, iconPath: 'pistol/Weapon_Static_Mist.png' },
+  { id: 'the-last-dance', name: 'The Last Dance', type: 'Pistols', rarity: 5, secondaryStat: critDmg, iconPath: 'pistol/Weapon_The_Last_Dance.png' },
+  { id: 'thunderbolt', name: 'Thunderbolt', type: 'Pistols', rarity: 4, secondaryStat: atk, iconPath: 'pistol/Weapon_Thunderbolt.png' },
+  { id: 'training-pistols', name: 'Training Pistols', type: 'Pistols', rarity: 1, secondaryStat: atk, iconPath: 'pistol/Weapon_Training_Pistols.png' },
+  { id: 'tyro-pistols', name: 'Tyro Pistols', type: 'Pistols', rarity: 2, secondaryStat: atk, iconPath: 'pistol/Weapon_Tyro_Pistols.png' },
+  { id: 'undying-flame', name: 'Undying Flame', type: 'Pistols', rarity: 4, secondaryStat: atk, iconPath: 'pistol/Weapon_Undying_Flame.png' },
+  { id: 'woodland-aria', name: 'Woodland Aria', type: 'Pistols', rarity: 5, secondaryStat: critRate, iconPath: 'pistol/Weapon_Woodland_Aria.png' },
+] as const satisfies readonly Weapon[];
+
+export type PistolWeaponId = typeof pistolWeapons[number]['id'];
+export const weaponCatalog: readonly Weapon[] = [...swordWeapons, ...broadbladeWeapons, ...pistolWeapons];
 export const getWeapon = (id: string): Weapon | undefined => weaponCatalog.find(weapon => weapon.id === id);
 
 // Generic type artwork is separate from individual weapon records.
