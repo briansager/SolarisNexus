@@ -69,6 +69,8 @@ const sonataModules = import.meta.glob<string>('./assets/sonata/**/*.{webp,png,j
 export const echoAssets = buildAssetIndex(echoModules, echoDatabase.map(echo => echo.id), {
   // Database: Devotee's Flesh; repository: Devotee_Flesh_Icon.png.
   'devotees-flesh': 'devotee-flesh',
+  // The Hooscamp Echo uses Flinger; Clapperclaw has no Echo variant.
+  'hooscamp': 'hooscamp-flinger',
   // Verified standard elite filenames differ from their canonical database IDs.
   'hoochief': 'hoochief-cyclone',
   'pilgrims-shell': 'pilgrim-shell',
