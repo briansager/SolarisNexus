@@ -9,6 +9,8 @@ import EchoCard from './components/EchoCard';
 import CharacterPicker from './components/CharacterPicker';
 import BuildScanner from './components/BuildScanner';
 import logoImage from './assets/logo.png';
+import { applyScanResult, describeScan, validScanPatches } from './buildScan';
+import type { BuildScanResult } from './buildScan';
 
 const gradeIconModules = import.meta.glob('./assets/**/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
 
@@ -90,6 +92,7 @@ function App() {
   });
   const [pickerOpen, setPickerOpen] = useState<boolean>(false);
   const [scannerOpen, setScannerOpen] = useState<boolean>(false);
+  const [scanNotice, setScanNotice] = useState<string[]>([]);
 
   const currentCharacter = resolveCharacter(selectedCharId);
   const currentIcon = getCharacterIcon(selectedCharId);
@@ -110,14 +113,20 @@ function App() {
   const gradeIconSrc = getGradeIcon(tier.icon);
 
   const handleEchoChange = (index: number, newEcho: Echo) => {
+    setScanNotice([]);
     const newEchoes = [...echoes];
     newEchoes[index] = newEcho;
     setEchoes(newEchoes);
   };
 
-  const handleBuildImported = (importedEchoes: Echo[]) => {
-    setEchoes(importedEchoes);
+  const handleBuildImported = (result: BuildScanResult) => {
+    const patches = validScanPatches(result, echoes);
+    if (!patches.length) return false;
+    setEchoes(current => applyScanResult(current, { echoes: patches }));
+    setSelectedIndex(patches[0].index);
+    setScanNotice(patches.map(describeScan));
     setScannerOpen(false);
+    return true;
   };
 
   return (
@@ -175,6 +184,13 @@ function App() {
       </header>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-8">
+        {scanNotice.length > 0 && (
+          <div role="status" aria-live="polite" className="mb-6 rounded-lg border border-indigo-500/50 bg-indigo-950/50 p-4 text-sm text-indigo-100">
+            <p className="font-bold">Recognized fields applied — review your build</p>
+            <ul className="mt-2 list-disc pl-5">{scanNotice.map(notice => <li key={notice}>{notice}</li>)}</ul>
+            <p className="mt-2 text-indigo-200">Other compatible values were kept. Check the Sonata selection if an Echo changed. Unrecognized fields still need review.</p>
+          </div>
+        )}
         <div className="mb-6 flex flex-col gap-4 border-b border-slate-700/50 pb-4 md:flex-row md:items-center md:justify-between">
           <div className="flex w-full items-center gap-4 md:w-auto">
             <button

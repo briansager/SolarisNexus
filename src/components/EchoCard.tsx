@@ -132,7 +132,8 @@ export default function EchoCard({ echo, index, character, onChange }: EchoCardP
               <label className="text-[10px] text-slate-500 font-bold uppercase tracking-widest block mb-1">Base ATK</label>
               <input 
                 type="number" 
-                value={echo.flatAtk || 0} 
+                aria-label="Base ATK"
+                value={echo.flatAtk ?? ''}
                 onChange={(e) => handleFlatAtkChange(e.target.value)} 
                 className="w-full bg-[#2a3040] text-sm text-white rounded-md p-2.5 border border-slate-600/50 outline-none focus:border-indigo-400 font-mono text-right" 
               />
@@ -191,13 +192,14 @@ export default function EchoCard({ echo, index, character, onChange }: EchoCardP
             {echo.subStats.map((stat, i) => (
               <div key={i} className="flex items-center gap-2 p-2 hover:bg-[#1f2433] transition-colors">
                 <span className="text-slate-500 text-xs w-4 text-center">+</span>
-                <select value={stat.type} onChange={(e) => handleSubStatChange(i, 'type', e.target.value)} className="flex-1 bg-transparent text-sm text-slate-300 outline-none cursor-pointer appearance-none">
+                <select aria-label={`Substat ${i + 1} type`} value={stat.type} onChange={(e) => handleSubStatChange(i, 'type', e.target.value)} className="flex-1 bg-transparent text-sm text-slate-300 outline-none cursor-pointer appearance-none">
                   {ALL_STATS.map(s => <option key={s} value={s} className="bg-[#1a1f2e]">{s}</option>)}
                 </select>
                 <div className="flex items-center bg-[#2a3040] rounded border border-slate-600/50 focus-within:border-indigo-400 w-24">
                   <input 
                     type="number" 
                     step="0.1" 
+                    aria-label={`Substat ${i + 1} value`}
                     value={stat.value} 
                     onChange={(e) => handleSubStatChange(i, 'value', parseFloat(e.target.value) || 0)} 
                     className="w-full bg-transparent text-sm p-1.5 text-right font-mono text-white outline-none" 
