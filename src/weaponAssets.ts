@@ -1,5 +1,5 @@
 import { weaponCatalog, weaponTypeIconPaths } from './weaponData';
-import type { Weapon, WeaponIconPath, WeaponType } from './weaponData';
+import type { Weapon, WeaponTypeIconPath, WeaponType } from './weaponData';
 
 export interface WeaponAssetIndex {
   readonly icons: Readonly<Record<string, string | undefined>>;
@@ -16,7 +16,7 @@ export interface WeaponAssetIndex {
 export function buildWeaponAssetIndex(
   catalog: readonly Weapon[],
   modules: Readonly<Record<string, string>>,
-  typeIconPaths: Readonly<Partial<Record<WeaponType, WeaponIconPath>>>,
+  typeIconPaths: Readonly<Partial<Record<WeaponType, WeaponTypeIconPath>>>,
 ): WeaponAssetIndex {
   const icons: Record<string, string | undefined> = Object.create(null);
   const typeIcons: Partial<Record<WeaponType, string>> = {};
@@ -29,9 +29,8 @@ export function buildWeaponAssetIndex(
   const genericIconWeaponIds: string[] = [];
   const genericPaths = new Set(Object.values(typeIconPaths));
   const invalidAssetPaths = Object.keys(modules).filter(path => typeof modules[path] !== 'string' || !modules[path]).sort();
-  const resolve = (relativePath: WeaponIconPath): string | undefined => {
+  const resolve = (sourcePath: string): string | undefined => {
     // Exact source-key lookup. Do not decode %27 or transform the imported URL.
-    const sourcePath = `./assets/weapons/${relativePath}`;
     const url = modules[sourcePath];
     if (typeof url !== 'string' || !url) return undefined;
     used.add(sourcePath);
@@ -41,17 +40,17 @@ export function buildWeaponAssetIndex(
     // Deterministic first-entry wins; duplicates remain visible in diagnostics.
     if (seenIds.has(weapon.id)) { duplicateIds.add(weapon.id); continue; }
     seenIds.add(weapon.id);
-    if (genericPaths.has(weapon.iconPath)) {
+    if (genericPaths.has(weapon.iconPath as WeaponTypeIconPath) || /(?:^|\/)\w+_Icon\./.test(weapon.iconPath)) {
       genericIconWeaponIds.push(weapon.id);
       missingWeaponIds.push(weapon.id);
       continue;
     }
     paths.set(weapon.iconPath, [...(paths.get(weapon.iconPath) || []), weapon.id]);
-    const url = resolve(weapon.iconPath);
+    const url = resolve(`./assets/weapons/${weapon.iconPath}`);
     if (url) icons[weapon.id] = url;
     else missingWeaponIds.push(weapon.id);
   }
-  for (const [type, path] of Object.entries(typeIconPaths) as [WeaponType, WeaponIconPath][]) {
+  for (const [type, path] of Object.entries(typeIconPaths) as [WeaponType, WeaponTypeIconPath][]) {
     const url = resolve(path);
     if (url) typeIcons[type] = url;
     else missingTypeIcons.push(type);
@@ -71,7 +70,11 @@ const weaponModules = import.meta.glob<string>('./assets/weapons/**/*.{webp,png,
   import: 'default',
 });
 
-export const weaponAssets = buildWeaponAssetIndex(weaponCatalog, weaponModules, weaponTypeIconPaths);
+const typeModules = import.meta.glob<string>('./assets/gameicons/{Sword,Broadblade,Pistols,Gauntlets,Rectifier}_Icon.png', {
+  eager: true,
+  import: 'default',
+});
+export const weaponAssets = buildWeaponAssetIndex(weaponCatalog, { ...weaponModules, ...typeModules }, weaponTypeIconPaths);
 export const getWeaponIcon = (id: string): string | undefined => weaponAssets.icons[id];
 export const getWeaponTypeIcon = (type: WeaponType): string | undefined => weaponAssets.typeIcons[type];
 

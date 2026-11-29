@@ -94,8 +94,13 @@ export type BroadbladeWeaponId = typeof broadbladeWeapons[number]['id'];
 export const weaponCatalog: readonly Weapon[] = [...swordWeapons, ...broadbladeWeapons];
 export const getWeapon = (id: string): Weapon | undefined => weaponCatalog.find(weapon => weapon.id === id);
 
-// A type icon has no weapon ID, rarity, or secondary stat.
-export const weaponTypeIconPaths: Readonly<Partial<Record<WeaponType, WeaponIconPath>>> = {
-  Sword: 'sword/Sword_Icon.png',
-  Broadblade: 'broadblade/Broadblade_Icon.png',
+// Generic type artwork is separate from individual weapon records.
+export type WeaponTypeIconPath = `./assets/gameicons/${string}.png`;
+export const weaponTypes: readonly WeaponType[] = ['Sword', 'Broadblade', 'Pistols', 'Gauntlets', 'Rectifier'];
+export const weaponTypeIconPaths: Readonly<Record<WeaponType, WeaponTypeIconPath>> = {
+  Sword: './assets/gameicons/Sword_Icon.png',
+  Broadblade: './assets/gameicons/Broadblade_Icon.png',
+  Pistols: './assets/gameicons/Pistols_Icon.png',
+  Gauntlets: './assets/gameicons/Gauntlets_Icon.png',
+  Rectifier: './assets/gameicons/Rectifier_Icon.png',
 };

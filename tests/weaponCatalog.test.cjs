@@ -12,12 +12,17 @@ const modules = Object.fromEntries(weaponFiles.map(file => {
   const key = './assets/weapons/' + file.replaceAll('\\', '/');
   return [key, 'opaque:image/' + key + '#hash%2527'];
 }));
+for (const name of ['Sword', 'Broadblade', 'Pistols', 'Gauntlets', 'Rectifier']) {
+  const key = `./assets/gameicons/${name}_Icon.png`;
+  assert(fs.existsSync(path.join(root, 'src', key.slice(2))));
+  modules[key] = 'opaque:image/' + key;
+}
 function load(name) {
   if (cache.has(name)) return cache.get(name);
   const exports = {};
   cache.set(name, exports);
   let source = fs.readFileSync(path.join(root, 'src', `${name}.ts`), 'utf8');
-  if (name === 'weaponAssets') source = source.replace(/import\.meta\.glob<string>\([\s\S]*?\}\)/, JSON.stringify(modules)).replaceAll('import.meta.env.DEV', 'false');
+  if (name === 'weaponAssets') source = source.replace(/import\.meta\.glob<string>\([\s\S]*?\}\)/g, JSON.stringify(modules)).replaceAll('import.meta.env.DEV', 'false');
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   vm.runInNewContext(code, { exports, console, require: request => load(request.replace('./', '')) });
   return exports;
@@ -29,7 +34,7 @@ const { charactersData } = load('data');
 const { roverVariants } = load('roverData');
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('52 distinct records resolve exact source keys; both generic icons are separate', () => {
+test('52 distinct records resolve exact source keys; all five generic icons are separate', () => {
   assert.equal(weaponCatalog.length, 52);
   assert.equal(weaponCatalog.filter(weapon => weapon.type === 'Sword').length, 28);
   assert.equal(weaponCatalog.filter(weapon => weapon.type === 'Broadblade').length, 24);
@@ -42,12 +47,12 @@ test('52 distinct records resolve exact source keys; both generic icons are sepa
     assert.notEqual(weapon.iconPath, weaponTypeIconPaths.Sword);
     assert.notEqual(weapon.iconPath, weaponTypeIconPaths.Broadblade);
   }
-  assert.equal(getWeaponTypeIcon('Sword'), modules['./assets/weapons/sword/Sword_Icon.png']);
+  assert.equal(getWeaponTypeIcon('Sword'), modules['./assets/gameicons/Sword_Icon.png']);
   assert.equal(getWeaponIcon('Sword_Icon'), undefined);
   assert.equal(getWeaponIcon('missing'), undefined);
-  assert.equal(getWeaponTypeIcon('Broadblade'), modules['./assets/weapons/broadblade/Broadblade_Icon.png']);
+  assert.equal(getWeaponTypeIcon('Broadblade'), modules['./assets/gameicons/Broadblade_Icon.png']);
   assert.equal(getWeaponIcon('Broadblade_Icon'), undefined);
-  assert.equal(getWeaponTypeIcon('Pistols'), undefined);
+  for (const type of Object.keys(weaponTypeIconPaths)) assert.equal(getWeaponTypeIcon(type), modules[weaponTypeIconPaths[type]]);
   for (const key of ['missingWeaponIds', 'missingTypeIcons', 'duplicateIds', 'sharedIconPaths', 'genericIconWeaponIds', 'invalidAssetPaths']) assert.equal(weaponAssets[key].length, 0, key);
   // Other weapon batches may already have source files without catalog records.
   assert.equal(weaponAssets.unusedAssetPaths.filter(path => /\/(sword|broadblade)\//.test(path)).length, 0);
@@ -147,4 +152,23 @@ test('weapon files and the generic type icon are outside Echo resolver and scann
   assert(!resolver.includes('assets/weapons'));
   assert(!scanner.includes('weaponAssets'));
   assert(scanner.includes('echoDatabase.map'));
+});
+
+
+test('selection uses explicit model types, preserves compatible forms, and clears incompatible or obsolete IDs', () => {
+  const { characterWeaponType, compatibleWeaponId, filterWeapons } = load('weaponSelection');
+  for (const [model, expected] of [['Pistol', 'Pistols'], ['Gauntlet', 'Gauntlets'], ['Sword', 'Sword'], ['Broadblade', 'Broadblade'], ['Rectifier', 'Rectifier']]) assert.equal(characterWeaponType(model), expected);
+  assert.equal(characterWeaponType('Fusion'), undefined);
+  assert.equal(characterWeaponType('invented'), undefined);
+  assert.equal(compatibleWeaponId('azure-oath', 'Sword'), 'azure-oath');
+  assert.equal(compatibleWeaponId('azure-oath', 'Broadblade'), null);
+  assert.equal(compatibleWeaponId('azure-oath', undefined), 'azure-oath');
+  for (const id of [null, undefined, '', 'obsolete', 42]) assert.equal(compatibleWeaponId(id, 'Sword'), null);
+  assert.equal(filterWeapons('Pistols', '').length, 0);
+  assert.equal(filterWeapons('Sword', "  Bloodpact's  ")[0].id, 'bloodpacts-pledge');
+  assert.equal(filterWeapons('Broadblade', 'Broadblade#41')[0].id, 'broadblade-41');
+  assert.equal(filterWeapons('Sword', 'no-such-weapon').length, 0);
+  for (const association of swordResonatorAssociations) for (const id of association.characterIds) {
+    assert.equal(compatibleWeaponId('azure-oath', getAssociatedWeaponType(id)), 'azure-oath');
+  }
 });

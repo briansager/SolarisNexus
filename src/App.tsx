@@ -8,6 +8,8 @@ import { echoDatabase } from './echoData';
 import EchoCard from './components/EchoCard';
 import CharacterPicker from './components/CharacterPicker';
 import BuildScanner from './components/BuildScanner';
+import WeaponSection from './components/WeaponSection';
+import { characterWeaponType, compatibleWeaponId } from './weaponSelection';
 import logoImage from './assets/logo.png';
 import { applyScanResult, describeScan, validScanPatches } from './buildScan';
 import type { BuildScanResult } from './buildScan';
@@ -94,6 +96,9 @@ function App() {
   const [scannerOpen, setScannerOpen] = useState<boolean>(false);
   const [scanNotice, setScanNotice] = useState<string[]>([]);
 
+  const [selectedWeaponId, setSelectedWeaponId] = useState<string | null>(null);
+  const [weaponNotice, setWeaponNotice] = useState('');
+
   const currentCharacter = resolveCharacter(selectedCharId);
   const currentIcon = getCharacterIcon(selectedCharId);
 
@@ -104,6 +109,12 @@ function App() {
       const element = (elementRaw.charAt(0).toUpperCase() + elementRaw.slice(1)) as RoverElement;
       setRoverElements((prev) => ({ ...prev, [baseId]: element }));
     }
+    const nextType = characterWeaponType(resolveCharacter(id).weaponType);
+    const nextWeaponId = compatibleWeaponId(selectedWeaponId, nextType);
+    if (selectedWeaponId && !nextWeaponId) {
+      setWeaponNotice('Weapon selection cleared because it is incompatible with the new character.');
+    } else setWeaponNotice('');
+    setSelectedWeaponId(nextWeaponId);
     setSelectedCharId(id);
   };
 
@@ -243,6 +254,17 @@ function App() {
             </div>
           </div>
         </div>
+
+        <WeaponSection
+          selectedId={selectedWeaponId}
+          weaponType={characterWeaponType(currentCharacter.weaponType)}
+          notice={weaponNotice}
+          onSelect={id => {
+            const nextId = compatibleWeaponId(id, characterWeaponType(currentCharacter.weaponType));
+            setSelectedWeaponId(nextId);
+            setWeaponNotice(nextId ? 'Weapon selected. Scores are unchanged.' : 'Weapon selection cleared.');
+          }}
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4 flex flex-col gap-3">
