@@ -19,7 +19,7 @@ export interface Weapon {
   readonly iconPath: WeaponIconPath;
 }
 
-export const weaponCatalogSource = 'User-supplied Sword, Broadblade, Pistols and Gauntlets handoffs; game metadata not independently verified';
+export const weaponCatalogSource = 'User-supplied Sword, Broadblade, Pistols, Gauntlets and Rectifier handoffs; game metadata not independently verified';
 
 const atk = { suppliedLabel: 'ATK', statType: null, representation: 'unknown' } as const;
 const hp = { suppliedLabel: 'HP', statType: null, representation: 'unknown' } as const;
@@ -144,7 +144,40 @@ export const gauntletWeapons = [
 ] as const satisfies readonly Weapon[];
 
 export type GauntletWeaponId = typeof gauntletWeapons[number]['id'];
-export const weaponCatalog: readonly Weapon[] = [...swordWeapons, ...broadbladeWeapons, ...pistolWeapons, ...gauntletWeapons];
+// Firstlight uses a literal apostrophe in the actual source filename.
+export const rectifierWeapons = [
+  { id: 'augment', name: "Augment", type: 'Rectifier', rarity: 4, secondaryStat: critRate, iconPath: "rectifier/Weapon_Augment.png" },
+  { id: 'blooming-jadehaven', name: "Blooming Jadehaven", type: 'Rectifier', rarity: 5, secondaryStat: critRate, iconPath: "rectifier/Weapon_Blooming_Jadehaven.png" },
+  { id: 'boson-astrolabe', name: "Boson Astrolabe", type: 'Rectifier', rarity: 5, secondaryStat: energyRegen, iconPath: "rectifier/Weapon_Boson_Astrolabe.png" },
+  { id: 'call-of-the-abyss', name: "Call of the Abyss", type: 'Rectifier', rarity: 4, secondaryStat: energyRegen, iconPath: "rectifier/Weapon_Call_of_the_Abyss.png" },
+  { id: 'comet-flare', name: "Comet Flare", type: 'Rectifier', rarity: 4, secondaryStat: hp, iconPath: "rectifier/Weapon_Comet_Flare.png" },
+  { id: 'cosmic-ripples', name: "Cosmic Ripples", type: 'Rectifier', rarity: 5, secondaryStat: atk, iconPath: "rectifier/Weapon_Cosmic_Ripples.png" },
+  { id: 'firstlights-herald', name: "Firstlight's Herald", type: 'Rectifier', rarity: 5, secondaryStat: energyRegen, iconPath: "rectifier/Weapon_Firstlight's_Herald.png" },
+  { id: 'forged-dwarf-star', name: "Forged Dwarf Star", type: 'Rectifier', rarity: 5, secondaryStat: critRate, iconPath: "rectifier/Weapon_Forged_Dwarf_Star.png" },
+  { id: 'freeze-frame', name: "Freeze Frame", type: 'Rectifier', rarity: 5, secondaryStat: critRate, iconPath: "rectifier/Weapon_Freeze_Frame.png" },
+  { id: 'fusion-accretion', name: "Fusion Accretion", type: 'Rectifier', rarity: 4, secondaryStat: atk, iconPath: "rectifier/Weapon_Fusion_Accretion.png" },
+  { id: 'guardian-rectifier', name: "Guardian Rectifier", type: 'Rectifier', rarity: 3, secondaryStat: atk, iconPath: "rectifier/Weapon_Guardian_Rectifier.png" },
+  { id: 'jinzhou-keeper', name: "Jinzhou Keeper", type: 'Rectifier', rarity: 4, secondaryStat: atk, iconPath: "rectifier/Weapon_Jinzhou_Keeper.png" },
+  { id: 'lethean-elegy', name: "Lethean Elegy", type: 'Rectifier', rarity: 5, secondaryStat: critRate, iconPath: "rectifier/Weapon_Lethean_Elegy.png" },
+  { id: 'luminous-hymn', name: "Luminous Hymn", type: 'Rectifier', rarity: 5, secondaryStat: critRate, iconPath: "rectifier/Weapon_Luminous_Hymn.png" },
+  { id: 'oceans-gift', name: "Ocean's Gift", type: 'Rectifier', rarity: 4, secondaryStat: atk, iconPath: "rectifier/Weapon_Ocean%27s_Gift.png" },
+  { id: 'originite-type-v', name: "Originite: Type V", type: 'Rectifier', rarity: 3, secondaryStat: hp, iconPath: "rectifier/Weapon_Originite_Type_V.png" },
+  { id: 'radiant-dawn', name: "Radiant Dawn", type: 'Rectifier', rarity: 4, secondaryStat: critDmg, iconPath: "rectifier/Weapon_Radiant_Dawn.png" },
+  { id: 'rectifier-of-night', name: "Rectifier of Night", type: 'Rectifier', rarity: 3, secondaryStat: atk, iconPath: "rectifier/Weapon_Rectifier_of_Night.png" },
+  { id: 'rectifier-of-voyager', name: "Rectifier of Voyager", type: 'Rectifier', rarity: 3, secondaryStat: energyRegen, iconPath: "rectifier/Weapon_Rectifier_of_Voyager.png" },
+  { id: 'rectifier-25', name: "Rectifier#25", type: 'Rectifier', rarity: 4, secondaryStat: energyRegen, iconPath: "rectifier/Weapon_Rectifier25.png" },
+  { id: 'rime-draped-sprouts', name: "Rime-Draped Sprouts", type: 'Rectifier', rarity: 5, secondaryStat: critDmg, iconPath: "rectifier/Weapon_Rime-Draped_Sprouts.png" },
+  { id: 'stellar-symphony', name: "Stellar Symphony", type: 'Rectifier', rarity: 5, secondaryStat: energyRegen, iconPath: "rectifier/Weapon_Stellar_Symphony.png" },
+  { id: 'stringmaster', name: "Stringmaster", type: 'Rectifier', rarity: 5, secondaryStat: critRate, iconPath: "rectifier/Weapon_Stringmaster.png" },
+  { id: 'training-rectifier', name: "Training Rectifier", type: 'Rectifier', rarity: 1, secondaryStat: atk, iconPath: "rectifier/Weapon_Training_Rectifier.png" },
+  { id: 'tyro-rectifier', name: "Tyro Rectifier", type: 'Rectifier', rarity: 2, secondaryStat: atk, iconPath: "rectifier/Weapon_Tyro_Rectifier.png" },
+  { id: 'variation', name: "Variation", type: 'Rectifier', rarity: 4, secondaryStat: energyRegen, iconPath: "rectifier/Weapon_Variation.png" },
+  { id: 'waltz-in-masquerade', name: "Waltz in Masquerade", type: 'Rectifier', rarity: 4, secondaryStat: atk, iconPath: "rectifier/Weapon_Waltz_in_Masquerade.png" },
+  { id: 'whispers-of-sirens', name: "Whispers of Sirens", type: 'Rectifier', rarity: 5, secondaryStat: critDmg, iconPath: "rectifier/Weapon_Whispers_of_Sirens.png" },
+] as const satisfies readonly Weapon[];
+
+export type RectifierWeaponId = typeof rectifierWeapons[number]['id'];
+export const weaponCatalog: readonly Weapon[] = [...swordWeapons, ...broadbladeWeapons, ...pistolWeapons, ...gauntletWeapons, ...rectifierWeapons];
 export const getWeapon = (id: string): Weapon | undefined => weaponCatalog.find(weapon => weapon.id === id);
 
 // Generic type artwork is separate from individual weapon records.

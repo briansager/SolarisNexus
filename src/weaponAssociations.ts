@@ -68,11 +68,30 @@ export const gauntletResonatorAssociations = [
   { suppliedName: 'Zani', weaponType: 'Gauntlets', characterIds: ['zani'] },
 ] as const satisfies readonly WeaponTypeAssociation[];
 
+// The existing character display name is already Shorekeeper (ID: shorekeeper).
+export const rectifierResonatorAssociations = [
+  { suppliedName: 'Baizhi', weaponType: 'Rectifier', characterIds: ['baizhi'] },
+  { suppliedName: 'Buling', weaponType: 'Rectifier', characterIds: ['buling'] },
+  { suppliedName: 'Cantarella', weaponType: 'Rectifier', characterIds: ['cantarella'] },
+  { suppliedName: 'Denia', weaponType: 'Rectifier', characterIds: ['denia'] },
+  { suppliedName: 'Encore', weaponType: 'Rectifier', characterIds: ['encore'] },
+  { suppliedName: 'Hsin', weaponType: 'Rectifier', characterIds: ['hsin'] },
+  { suppliedName: 'Lucilla', weaponType: 'Rectifier', characterIds: ['lucilla'] },
+  { suppliedName: 'Phoebe', weaponType: 'Rectifier', characterIds: ['phoebe'] },
+  { suppliedName: 'Phrolova', weaponType: 'Rectifier', characterIds: ['phrolova'] },
+  { suppliedName: 'Shorekeeper', weaponType: 'Rectifier', characterIds: ['shorekeeper'] },
+  { suppliedName: 'Suisui', weaponType: 'Rectifier', characterIds: ['suisui'] },
+  { suppliedName: 'Verina', weaponType: 'Rectifier', characterIds: ['verina'] },
+  { suppliedName: 'Yinlin', weaponType: 'Rectifier', characterIds: ['yinlin'] },
+  { suppliedName: 'Zhezhi', weaponType: 'Rectifier', characterIds: ['zhezhi'] },
+] as const satisfies readonly WeaponTypeAssociation[];
+
 export const weaponTypeAssociations: readonly WeaponTypeAssociation[] = [
   ...swordResonatorAssociations,
   ...broadbladeResonatorAssociations,
   ...pistolResonatorAssociations,
   ...gauntletResonatorAssociations,
+  ...rectifierResonatorAssociations,
 ];
 
 export function getAssociatedWeaponType(characterId: string): WeaponType | undefined {
