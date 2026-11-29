@@ -24,28 +24,33 @@ function load(name) {
 }
 const { weaponCatalog, getWeapon, weaponTypeIconPaths } = load('weaponData');
 const { buildWeaponAssetIndex, weaponAssets, getWeaponIcon, getWeaponTypeIcon } = load('weaponAssets');
-const { swordResonatorAssociations, getAssociatedWeaponType } = load('weaponAssociations');
+const { swordResonatorAssociations, broadbladeResonatorAssociations, weaponTypeAssociations, getAssociatedWeaponType } = load('weaponAssociations');
 const { charactersData } = load('data');
 const { roverVariants } = load('roverData');
 const plain = value => JSON.parse(JSON.stringify(value));
 
-test('28 distinct Sword records resolve exact case-sensitive source keys; generic icon is separate', () => {
-  assert.equal(weaponCatalog.length, 28);
-  assert.equal(new Set(weaponCatalog.map(weapon => weapon.id)).size, 28);
+test('52 distinct records resolve exact source keys; both generic icons are separate', () => {
+  assert.equal(weaponCatalog.length, 52);
+  assert.equal(weaponCatalog.filter(weapon => weapon.type === 'Sword').length, 28);
+  assert.equal(weaponCatalog.filter(weapon => weapon.type === 'Broadblade').length, 24);
+  assert.equal(new Set(weaponCatalog.map(weapon => weapon.id)).size, 52);
   for (const weapon of weaponCatalog) {
-    assert.equal(weapon.type, 'Sword');
+    assert(['Sword', 'Broadblade'].includes(weapon.type));
     assert(weapon.rarity >= 1 && weapon.rarity <= 5);
     assert.equal(getWeapon(weapon.id), weapon);
     assert.equal(getWeaponIcon(weapon.id), modules[`./assets/weapons/${weapon.iconPath}`]);
     assert.notEqual(weapon.iconPath, weaponTypeIconPaths.Sword);
+    assert.notEqual(weapon.iconPath, weaponTypeIconPaths.Broadblade);
   }
   assert.equal(getWeaponTypeIcon('Sword'), modules['./assets/weapons/sword/Sword_Icon.png']);
   assert.equal(getWeaponIcon('Sword_Icon'), undefined);
   assert.equal(getWeaponIcon('missing'), undefined);
-  assert.equal(getWeaponTypeIcon('Broadblade'), undefined);
+  assert.equal(getWeaponTypeIcon('Broadblade'), modules['./assets/weapons/broadblade/Broadblade_Icon.png']);
+  assert.equal(getWeaponIcon('Broadblade_Icon'), undefined);
+  assert.equal(getWeaponTypeIcon('Pistols'), undefined);
   for (const key of ['missingWeaponIds', 'missingTypeIcons', 'duplicateIds', 'sharedIconPaths', 'genericIconWeaponIds', 'invalidAssetPaths']) assert.equal(weaponAssets[key].length, 0, key);
   // Other weapon batches may already have source files without catalog records.
-  assert.equal(weaponAssets.unusedAssetPaths.filter(path => path.includes('/sword/')).length, 0);
+  assert.equal(weaponAssets.unusedAssetPaths.filter(path => /\/(sword|broadblade)\//.test(path)).length, 0);
 });
 
 test('literal %27, colon and # exceptions resolve without decoding or rebuilding imported URLs', () => {
@@ -54,8 +59,12 @@ test('literal %27, colon and # exceptions resolve without decoding or rebuilding
     ['defiers-thorn', 'Weapon_Defier%27s_Thorn.png'],
     ['originite-type-ii', 'Weapon_Originite_Type_II.png'],
     ['sword-18', 'Weapon_Sword18.png'],
+    ['broadblade-41', 'Weapon_Broadblade41.png'],
+    ['originite-type-i', 'Weapon_Originite_Type_I.png'],
+    ['autumntrace', 'Weapon_Autumntrace.png'],
   ]) {
-    const key = `./assets/weapons/sword/${filename}`;
+    const folder = getWeapon(id).type === 'Sword' ? 'sword' : 'broadblade';
+    const key = `./assets/weapons/${folder}/${filename}`;
     assert.equal(getWeaponIcon(id), modules[key]);
     assert(getWeaponIcon(id).endsWith('#hash%2527'));
   }
@@ -65,9 +74,9 @@ test('literal %27, colon and # exceptions resolve without decoding or rebuilding
   assert.equal(index.icons[weapon.id], url);
 });
 
-test('ATK and HP representation stays unresolved; absent numeric data is not invented', () => {
+test('ATK, HP and DEF representation stays unresolved; absent numeric data is not invented', () => {
   for (const weapon of weaponCatalog) {
-    if (['ATK', 'HP'].includes(weapon.secondaryStat.suppliedLabel)) {
+    if (['ATK', 'HP', 'DEF'].includes(weapon.secondaryStat.suppliedLabel)) {
       assert.equal(weapon.secondaryStat.statType, null);
       assert.equal(weapon.secondaryStat.representation, 'unknown');
     } else assert(['Crit Rate', 'Crit DMG', 'Energy Regen'].includes(weapon.secondaryStat.statType));
@@ -109,6 +118,26 @@ test('17 supplied resonator associations resolve to 21 existing character/form I
   assert.equal(getAssociatedWeaponType('yangyang-xuanling'), 'Sword');
   assert.equal(getAssociatedWeaponType('rover-m-fusion'), undefined);
   assert.equal(getAssociatedWeaponType('invented-character'), undefined);
+});
+
+test('10 Broadblade associations match existing canonical characters without affecting Sword forms', () => {
+  assert.equal(broadbladeResonatorAssociations.length, 10);
+  assert.equal(weaponTypeAssociations.length, 27);
+  const ids = weaponTypeAssociations.flatMap(association => association.characterIds);
+  assert.equal(new Set(ids).size, 31);
+  for (const association of broadbladeResonatorAssociations) {
+    assert.equal(association.weaponType, 'Broadblade');
+    assert.equal(association.characterIds.length, 1);
+    const id = association.characterIds[0];
+    const character = charactersData.find(character => character.id === id);
+    assert(character, id);
+    assert.equal(character.name, association.suppliedName);
+    assert.equal(character.weaponType, 'Broadblade');
+    assert.equal(getAssociatedWeaponType(id), 'Broadblade');
+  }
+  assert.equal(getWeapon('autumntrace').name, 'Autumntrace');
+  assert.equal(getWeapon('broadblade-41').name, 'Broadblade#41');
+  assert(weaponCatalog.every(weapon => !weapon.name.includes('\u00ad')));
 });
 
 test('weapon files and the generic type icon are outside Echo resolver and scanner template candidates', () => {

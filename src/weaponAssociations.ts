@@ -29,7 +29,25 @@ export const swordResonatorAssociations = [
   { suppliedName: 'Yangyang: Xuanling', weaponType: 'Sword', characterIds: ['yangyang-xuanling'] },
 ] as const satisfies readonly WeaponTypeAssociation[];
 
+export const broadbladeResonatorAssociations = [
+  { suppliedName: 'Augusta', weaponType: 'Broadblade', characterIds: ['augusta'] },
+  { suppliedName: 'Calcharo', weaponType: 'Broadblade', characterIds: ['calcharo'] },
+  { suppliedName: 'Chisa', weaponType: 'Broadblade', characterIds: ['chisa'] },
+  { suppliedName: 'Jingran', weaponType: 'Broadblade', characterIds: ['jingran'] },
+  { suppliedName: 'Jinhsi', weaponType: 'Broadblade', characterIds: ['jinhsi'] },
+  { suppliedName: 'Jiyan', weaponType: 'Broadblade', characterIds: ['jiyan'] },
+  { suppliedName: 'Lumi', weaponType: 'Broadblade', characterIds: ['lumi'] },
+  { suppliedName: 'Lupa', weaponType: 'Broadblade', characterIds: ['lupa'] },
+  { suppliedName: 'Mornye', weaponType: 'Broadblade', characterIds: ['mornye'] },
+  { suppliedName: 'Taoqi', weaponType: 'Broadblade', characterIds: ['taoqi'] },
+] as const satisfies readonly WeaponTypeAssociation[];
+
+export const weaponTypeAssociations: readonly WeaponTypeAssociation[] = [
+  ...swordResonatorAssociations,
+  ...broadbladeResonatorAssociations,
+];
+
 export function getAssociatedWeaponType(characterId: string): WeaponType | undefined {
-  return (swordResonatorAssociations as readonly WeaponTypeAssociation[])
+  return weaponTypeAssociations
     .find(association => association.characterIds.includes(characterId))?.weaponType;
 }

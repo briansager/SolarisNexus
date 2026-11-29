@@ -6,7 +6,7 @@ export type WeaponIconPath = `${'sword' | 'broadblade' | 'pistol' | 'gauntlet' |
 
 type KnownSecondaryStat = Extract<StatType, 'Crit Rate' | 'Crit DMG' | 'Energy Regen'>;
 export type WeaponSecondaryStat =
-  | { readonly suppliedLabel: 'ATK' | 'HP'; readonly statType: null; readonly representation: 'unknown' }
+  | { readonly suppliedLabel: 'ATK' | 'HP' | 'DEF'; readonly statType: null; readonly representation: 'unknown' }
   | { readonly suppliedLabel: 'Crit. Rate' | 'Crit. DMG' | 'Energy Regen'; readonly statType: KnownSecondaryStat };
 
 export interface Weapon {
@@ -19,10 +19,11 @@ export interface Weapon {
   readonly iconPath: WeaponIconPath;
 }
 
-export const weaponCatalogSource = 'User-supplied Sword handoff; game metadata not independently verified';
+export const weaponCatalogSource = 'User-supplied Sword and Broadblade handoffs; game metadata not independently verified';
 
 const atk = { suppliedLabel: 'ATK', statType: null, representation: 'unknown' } as const;
 const hp = { suppliedLabel: 'HP', statType: null, representation: 'unknown' } as const;
+const def = { suppliedLabel: 'DEF', statType: null, representation: 'unknown' } as const;
 const critRate = { suppliedLabel: 'Crit. Rate', statType: 'Crit Rate' } as const;
 const critDmg = { suppliedLabel: 'Crit. DMG', statType: 'Crit DMG' } as const;
 const energyRegen = { suppliedLabel: 'Energy Regen', statType: 'Energy Regen' } as const;
@@ -61,10 +62,40 @@ export const swordWeapons = [
 ] as const satisfies readonly Weapon[];
 
 export type SwordWeaponId = typeof swordWeapons[number]['id'];
-export const weaponCatalog: readonly Weapon[] = swordWeapons;
+
+export const broadbladeWeapons = [
+  { id: 'ages-of-harvest', name: 'Ages of Harvest', type: 'Broadblade', rarity: 5, secondaryStat: critRate, iconPath: 'broadblade/Weapon_Ages_of_Harvest.png' },
+  { id: 'aureate-zenith', name: 'Aureate Zenith', type: 'Broadblade', rarity: 4, secondaryStat: critDmg, iconPath: 'broadblade/Weapon_Aureate_Zenith.png' },
+  { id: 'autumntrace', name: 'Autumntrace', type: 'Broadblade', rarity: 4, secondaryStat: critRate, iconPath: 'broadblade/Weapon_Autumntrace.png' },
+  { id: 'beguiling-melody', name: 'Beguiling Melody', type: 'Broadblade', rarity: 3, secondaryStat: atk, iconPath: 'broadblade/Weapon_Beguiling_Melody.png' },
+  { id: 'broadblade-of-night', name: 'Broadblade of Night', type: 'Broadblade', rarity: 3, secondaryStat: atk, iconPath: 'broadblade/Weapon_Broadblade_of_Night.png' },
+  { id: 'broadblade-of-voyager', name: 'Broadblade of Voyager', type: 'Broadblade', rarity: 3, secondaryStat: energyRegen, iconPath: 'broadblade/Weapon_Broadblade_of_Voyager.png' },
+  { id: 'broadblade-41', name: 'Broadblade#41', type: 'Broadblade', rarity: 4, secondaryStat: energyRegen, iconPath: 'broadblade/Weapon_Broadblade41.png' },
+  { id: 'dauntless-evernight', name: 'Dauntless Evernight', type: 'Broadblade', rarity: 4, secondaryStat: def, iconPath: 'broadblade/Weapon_Dauntless_Evernight.png' },
+  { id: 'discord', name: 'Discord', type: 'Broadblade', rarity: 4, secondaryStat: energyRegen, iconPath: 'broadblade/Weapon_Discord.png' },
+  { id: 'guardian-broadblade', name: 'Guardian Broadblade', type: 'Broadblade', rarity: 3, secondaryStat: atk, iconPath: 'broadblade/Weapon_Guardian_Broadblade.png' },
+  { id: 'helios-cleaver', name: 'Helios Cleaver', type: 'Broadblade', rarity: 4, secondaryStat: atk, iconPath: 'broadblade/Weapon_Helios_Cleaver.png' },
+  { id: 'kumokiri', name: 'Kumokiri', type: 'Broadblade', rarity: 5, secondaryStat: critRate, iconPath: 'broadblade/Weapon_Kumokiri.png' },
+  { id: 'lustrous-razor', name: 'Lustrous Razor', type: 'Broadblade', rarity: 5, secondaryStat: atk, iconPath: 'broadblade/Weapon_Lustrous_Razor.png' },
+  { id: 'meditations-on-mercy', name: 'Meditations on Mercy', type: 'Broadblade', rarity: 4, secondaryStat: atk, iconPath: 'broadblade/Weapon_Meditations_on_Mercy.png' },
+  { id: 'originite-type-i', name: 'Originite: Type I', type: 'Broadblade', rarity: 3, secondaryStat: def, iconPath: 'broadblade/Weapon_Originite_Type_I.png' },
+  { id: 'radiance-cleaver', name: 'Radiance Cleaver', type: 'Broadblade', rarity: 5, secondaryStat: critDmg, iconPath: 'broadblade/Weapon_Radiance_Cleaver.png' },
+  { id: 'starfield-calibrator', name: 'Starfield Calibrator', type: 'Broadblade', rarity: 5, secondaryStat: energyRegen, iconPath: 'broadblade/Weapon_Starfield_Calibrator.png' },
+  { id: 'thousandfold-deliverance', name: 'Thousandfold Deliverance', type: 'Broadblade', rarity: 5, secondaryStat: hp, iconPath: 'broadblade/Weapon_Thousandfold_Deliverance.png' },
+  { id: 'thunderflare-dominion', name: 'Thunderflare Dominion', type: 'Broadblade', rarity: 5, secondaryStat: critRate, iconPath: 'broadblade/Weapon_Thunderflare_Dominion.png' },
+  { id: 'training-broadblade', name: 'Training Broadblade', type: 'Broadblade', rarity: 1, secondaryStat: atk, iconPath: 'broadblade/Weapon_Training_Broadblade.png' },
+  { id: 'tyro-broadblade', name: 'Tyro Broadblade', type: 'Broadblade', rarity: 2, secondaryStat: atk, iconPath: 'broadblade/Weapon_Tyro_Broadblade.png' },
+  { id: 'verdant-summit', name: 'Verdant Summit', type: 'Broadblade', rarity: 5, secondaryStat: critDmg, iconPath: 'broadblade/Weapon_Verdant_Summit.png' },
+  { id: 'waning-redshift', name: 'Waning Redshift', type: 'Broadblade', rarity: 4, secondaryStat: atk, iconPath: 'broadblade/Weapon_Waning_Redshift.png' },
+  { id: 'wildfire-mark', name: 'Wildfire Mark', type: 'Broadblade', rarity: 5, secondaryStat: critDmg, iconPath: 'broadblade/Weapon_Wildfire_Mark.png' },
+] as const satisfies readonly Weapon[];
+
+export type BroadbladeWeaponId = typeof broadbladeWeapons[number]['id'];
+export const weaponCatalog: readonly Weapon[] = [...swordWeapons, ...broadbladeWeapons];
 export const getWeapon = (id: string): Weapon | undefined => weaponCatalog.find(weapon => weapon.id === id);
 
 // A type icon has no weapon ID, rarity, or secondary stat.
 export const weaponTypeIconPaths: Readonly<Partial<Record<WeaponType, WeaponIconPath>>> = {
   Sword: 'sword/Sword_Icon.png',
+  Broadblade: 'broadblade/Broadblade_Icon.png',
 };
