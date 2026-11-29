@@ -9,6 +9,8 @@ import EchoCard from './components/EchoCard';
 import CharacterPicker from './components/CharacterPicker';
 import BuildScanner from './components/BuildScanner';
 import WeaponSection from './components/WeaponSection';
+import SkillBar from './components/SkillBar';
+import { getSkillLevels, normalizeBuildSettings, reconcileBuildWeapon, selectBuildWeapon, updateSkillLevel, updateWeaponRank } from './buildSettings';
 import { CharacterReferenceDetails } from './components/ReferenceDetails';
 import { characterWeaponType, compatibleWeaponId } from './weaponSelection';
 import logoImage from './assets/logo.png';
@@ -97,7 +99,8 @@ function App() {
   const [scannerOpen, setScannerOpen] = useState<boolean>(false);
   const [scanNotice, setScanNotice] = useState<string[]>([]);
 
-  const [selectedWeaponId, setSelectedWeaponId] = useState<string | null>(null);
+  const [buildSettings, setBuildSettings] = useState(() => normalizeBuildSettings(undefined));
+  const selectedWeaponId = buildSettings.weapon?.weaponId ?? null;
   const [weaponNotice, setWeaponNotice] = useState('');
 
   const currentCharacter = resolveCharacter(selectedCharId);
@@ -115,7 +118,7 @@ function App() {
     if (selectedWeaponId && !nextWeaponId) {
       setWeaponNotice('Weapon selection cleared because it is incompatible with the new character.');
     } else setWeaponNotice('');
-    setSelectedWeaponId(nextWeaponId);
+    setBuildSettings(current => reconcileBuildWeapon(current, nextType));
     setSelectedCharId(id);
   };
 
@@ -144,8 +147,8 @@ function App() {
   return (
     <div className="min-h-screen bg-slate-900 text-slate-200 font-sans selection:bg-indigo-500/30 flex flex-col">
       <header className="sticky top-0 z-40 border-b border-slate-800 bg-slate-900/95 backdrop-blur">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 md:px-6">
-          <a href="/" className="flex items-center" aria-label="Solaris Nexus home">
+        <div className="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:h-16 sm:flex-nowrap sm:py-0 md:px-6">
+          <a href="/" className="flex shrink-0 items-center" aria-label="Solaris Nexus home">
             <img
               src={logoImage}
               alt="Solaris Nexus"
@@ -154,7 +157,7 @@ function App() {
             />
           </a>
 
-          <nav className="flex items-center gap-1 sm:gap-2">
+          <nav className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-2">
             <a
               href="/"
               aria-current="page"
@@ -256,15 +259,29 @@ function App() {
           </div>
         </div>
 
-        {currentCharacter.reference && <CharacterReferenceDetails key={currentCharacter.id} reference={currentCharacter.reference} />}
+        <SkillBar
+          key={`skills-${selectedCharId}`}
+          characterId={selectedCharId}
+          characterName={currentCharacter.name}
+          reference={currentCharacter.reference}
+          levels={getSkillLevels(buildSettings, selectedCharId)}
+          onLevelChange={(track, level) => setBuildSettings(current => updateSkillLevel(current, selectedCharId, track, level))}
+        />
+
+        {currentCharacter.reference && <CharacterReferenceDetails key={`reference-${selectedCharId}`} reference={currentCharacter.reference} />}
 
         <WeaponSection
           selectedId={selectedWeaponId}
+          rank={buildSettings.weapon?.rank ?? null}
+          onRankChange={rank => {
+            setBuildSettings(current => updateWeaponRank(current, rank));
+            setWeaponNotice(`Weapon rank ${rank}. Scores are unchanged.`);
+          }}
           weaponType={characterWeaponType(currentCharacter.weaponType)}
           notice={weaponNotice}
           onSelect={id => {
             const nextId = compatibleWeaponId(id, characterWeaponType(currentCharacter.weaponType));
-            setSelectedWeaponId(nextId);
+            setBuildSettings(current => selectBuildWeapon(current, id, characterWeaponType(currentCharacter.weaponType)));
             setWeaponNotice(nextId ? 'Weapon selected. Scores are unchanged.' : 'Weapon selection cleared.');
           }}
         />

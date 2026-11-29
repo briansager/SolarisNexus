@@ -20,3 +20,7 @@ export const hsinSkillAssetDiagnostics = {
 if (import.meta.env.DEV && hsinSkillAssetDiagnostics.missing.length) {
   console.warn('[character references] Missing Hsin skill artwork', hsinSkillAssetDiagnostics.missing);
 }
+
+/** Never reuse Hsin artwork for another character or virtual form. */
+export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined =>
+  characterId === 'hsin' ? getHsinSkillIcon(skillId) : undefined;

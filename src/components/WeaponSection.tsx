@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getWeapon, weaponTypes } from '../weaponData';
 import type { WeaponType } from '../weaponData';
 import { getWeaponIcon, getWeaponTypeIcon } from '../weaponAssets';
+import WeaponPassiveDetails from './WeaponPassiveDetails';
 import { WeaponReferenceDetails } from './ReferenceDetails';
 import { filterWeapons } from '../weaponSelection';
 
@@ -16,12 +17,14 @@ function Artwork({ src, size = 'h-12 w-12' }: { src?: string; size?: string }) {
 
 interface Props {
   selectedId: string | null;
+  rank: number | null;
+  onRankChange: (rank: number) => void;
   weaponType: WeaponType | undefined;
   notice: string;
   onSelect: (id: string | null) => void;
 }
 
-export default function WeaponSection({ selectedId, weaponType, notice, onSelect }: Props) {
+export default function WeaponSection({ selectedId, weaponType, notice, rank, onRankChange, onSelect }: Props) {
   const [open, setOpen] = useState(false);
   const selected = selectedId ? getWeapon(selectedId) : undefined;
   return <section aria-labelledby="weapon-heading" className="mb-6 rounded-lg border border-slate-700 bg-slate-800/50 p-3">
@@ -36,7 +39,15 @@ export default function WeaponSection({ selectedId, weaponType, notice, onSelect
       <button className={`${control} border-indigo-500 text-indigo-200`} onClick={() => setOpen(true)} aria-haspopup="dialog">{selected ? 'Change weapon' : 'Select weapon'}</button>
       {selected && <button className={control} onClick={() => onSelect(null)}>Clear selection</button>}
     </div>
-    {selected?.reference && <WeaponReferenceDetails key={selected.id} reference={selected.reference} name={selected.name} />}
+    {selected && <>
+      <label className="mt-3 flex items-center gap-3 text-sm text-slate-300">Weapon Rank
+        <select value={rank ?? 1} onChange={event => onRankChange(Number(event.target.value))} className="min-h-11 rounded border border-slate-600 bg-slate-900 px-3 text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+          {[1, 2, 3, 4, 5].map(value => <option value={value} key={value}>Rank {value}</option>)}
+        </select>
+      </label>
+      <WeaponPassiveDetails reference={selected.reference} rank={rank ?? 1} />
+    </>}
+    {selected?.reference && <WeaponReferenceDetails key={selected.id} reference={selected.reference} name={selected.name} selectedRank={rank ?? 1} />}
     {!weaponType && <p className="mt-2 text-xs text-amber-200">Compatibility unverified for this character.</p>}
     <p className="mt-2 text-xs text-slate-400">Catalog selection only. Weapons do not affect scores or character totals.</p>
     <p role="status" className="text-sm text-indigo-200">{notice}</p>
@@ -44,7 +55,7 @@ export default function WeaponSection({ selectedId, weaponType, notice, onSelect
   </section>;
 }
 
-function WeaponPicker({ weaponType, selectedId, onSelect, onClose }: Omit<Props, 'notice'> & { onClose: () => void }) {
+function WeaponPicker({ weaponType, selectedId, onSelect, onClose }: Omit<Props, 'notice' | 'rank' | 'onRankChange'> & { onClose: () => void }) {
   const [query, setQuery] = useState('');
   const [browseType, setBrowseType] = useState<WeaponType>(weaponType ?? 'Sword');
   const dialog = useRef<HTMLDivElement>(null);
