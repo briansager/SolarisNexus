@@ -1,84 +1,99 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { CharacterReference, ReferenceSkill } from '../referenceTypes';
+import type { WeaponType } from '../weaponData';
 import type { SkillLevels, SkillTrackId } from '../buildSettings';
-import { getTrackReference, scalingForLevel, skillTracks } from '../buildSettings';
-import { getCharacterSkillIcon } from '../characterReferenceAssets';
+import { getTrackReference, scalingForLevel, skillTracks, skillPresentation } from '../buildSettings';
+import { getCharacterSkillIcon, getNormalAttackIcon } from '../characterReferenceAssets';
+import SkillDetailsPanel from './SkillDetailsPanel';
 
 const focusStyle = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300';
 const selectStyle = `mt-1 min-h-11 w-full min-w-0 rounded border border-slate-600 bg-slate-800 px-2 text-sm ${focusStyle}`;
 
+type DetailTarget = SkillTrackId | 'other' | { skillId: string };
+
 interface Props {
   characterId: string;
   characterName: string;
+  weaponType?: WeaponType;
+  chainLevel: number;
   reference?: CharacterReference;
   levels: SkillLevels;
   onLevelChange: (id: SkillTrackId, level: number) => void;
 }
 
-export default function SkillBar({ characterId, characterName, reference, levels, onLevelChange }: Props) {
-  const [active, setActive] = useState<SkillTrackId | 'other' | null>(null);
+export default function SkillBar({ characterId, characterName, weaponType, chainLevel, reference, levels, onLevelChange }: Props) {
+  const [active, setActive] = useState<DetailTarget | null>(null);
   const [notice, setNotice] = useState('');
   const trigger = useRef<HTMLButtonElement | null>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
   const panelId = useId();
   const titleId = useId();
-  useEffect(() => { if (active) heading.current?.focus(); }, [active]);
+  const activeTrack = typeof active === 'string' && active !== 'other' ? active : undefined;
+  const secondaryId = active && typeof active === 'object' ? active.skillId : undefined;
   const close = () => { setActive(null); trigger.current?.focus(); };
-  return <section aria-label="Skills" className="mb-4 min-w-0 rounded-lg border border-slate-700 bg-slate-950/50 p-3 sm:p-4">
-    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <h2 className="text-xs font-semibold uppercase tracking-widest text-slate-400">Skills</h2>
-      <p className="text-xs text-slate-500">Build settings · not included in scores</p>
-    </div>
-    <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-5">
-      {skillTracks.map(track => {
-        const skill = getTrackReference(reference, track.id);
-        const icon = skill ? getCharacterSkillIcon(characterId, skill.id) : undefined;
-        return <div key={track.id} className="flex min-w-0 flex-col items-center">
-          <button type="button" aria-label={`${track.label} details`} aria-expanded={active === track.id} aria-controls={active === track.id ? panelId : undefined}
-            className={`flex h-20 w-20 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 hover:border-amber-300/60 ${focusStyle}`}
-            onClick={event => { trigger.current = event.currentTarget; setActive(track.id); }}>
-            {icon ? <img key={icon} src={icon} alt="" className="h-16 w-16 object-contain" onError={event => { event.currentTarget.hidden = true; }} /> : <span aria-hidden="true" className="text-3xl text-slate-500">?</span>}
-          </button>
-          <p className="mt-2 flex min-h-9 items-center text-center text-xs text-slate-400">{track.label}</p>
-          <div className="flex items-center gap-1">
-            <button type="button" disabled={levels[track.id] <= 1} aria-label={`Decrease ${track.label} level`}
-              className={`h-11 w-11 rounded border border-slate-600 text-lg text-slate-300 hover:border-amber-300/70 disabled:cursor-not-allowed disabled:opacity-30 ${focusStyle}`}
-              onClick={() => { const next = Math.max(1, levels[track.id] - 1); onLevelChange(track.id, next); setNotice(`${track.label} level ${next}.`); }}>−</button>
-            <output aria-label={`${track.label} level`} aria-live="off" className="w-9 text-center text-xl font-semibold tabular-nums text-amber-200">{levels[track.id]}</output>
-            <button type="button" disabled={levels[track.id] >= 10} aria-label={`Increase ${track.label} level`}
-              className={`h-11 w-11 rounded border border-slate-600 text-lg text-slate-300 hover:border-amber-300/70 disabled:cursor-not-allowed disabled:opacity-30 ${focusStyle}`}
-              onClick={() => { const next = Math.min(10, levels[track.id] + 1); onLevelChange(track.id, next); setNotice(`${track.label} level ${next}.`); }}>+</button>
-          </div>
-        </div>;
-      })}
-    </div>
-    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-      <button type="button" className={`min-h-11 rounded text-indigo-300 hover:text-indigo-100 ${focusStyle}`}
-        aria-expanded={active === 'other'} aria-controls={active === 'other' ? panelId : undefined}
-        onClick={event => { trigger.current = event.currentTarget; setActive('other'); }}>Outro &amp; inherent details</button>
-      <span className="text-slate-500">Levels 1–10 · missing reference data stays unavailable</span>
+  const inspect = (button: HTMLButtonElement, target: DetailTarget) => { trigger.current = button; setActive(target); };
+  const utilities = reference?.skills.filter(skill => skill.category === 'Outro Skill' || skill.category === 'Tune Break') ?? [];
+  return <section aria-label="Skills" className={`forte-workspace ${active ? 'has-details' : ''}`}>
+    <div className="forte-stage">
+      <div className="forte-branches">
+        {skillTracks.map((track, index) => {
+          const skill = getTrackReference(reference, track.id);
+          const icon = (skill ? getCharacterSkillIcon(characterId, skill.id) : undefined) ?? (track.id === 'basic-attack' ? getNormalAttackIcon(weaponType) : undefined);
+          return <div key={track.id} className={`forte-branch branch-${index}`}>
+            <div className="branch-upgrades">
+              {(['upper', 'lower'] as const).map(position => {
+                const node = reference?.nodes?.find(row => row.category === track.category && row.position === position && row.kind === 'inherent');
+                const knownSkill = node?.kind === 'inherent' ? reference?.skills.find(row => row.id === node.skillId) : undefined;
+                const nodeIcon = knownSkill ? getCharacterSkillIcon(characterId, knownSkill.id) : undefined;
+                return <div className="upgrade-position" key={position}>
+                  {knownSkill ? <button type="button" className="tree-node diamond small-node" aria-label={`${knownSkill.name} inherent details (${position} Forte node)`}
+                    aria-expanded={secondaryId === knownSkill.id} aria-controls={secondaryId === knownSkill.id ? panelId : undefined}
+                    onClick={event => inspect(event.currentTarget, { skillId: knownSkill.id })}>
+                    <span className="node-face">{nodeIcon ? <img src={nodeIcon} alt="" /> : <span>?</span>}</span>
+                  </button> : <span className={`tree-node unavailable-node ${track.id === 'forte-circuit' ? 'diamond' : 'circle'}`} role="img" aria-label={`${track.label} ${position} upgrade node: data unavailable`}><span className="node-face">—</span></span>}
+                </div>;
+              })}
+            </div>
+            <button type="button" className="tree-node diamond main-node" aria-label={`${track.label} details`} aria-expanded={active === track.id} aria-controls={active === track.id ? panelId : undefined}
+              onClick={event => inspect(event.currentTarget, track.id)}>
+              <span className="node-face">{icon ? <img key={icon} src={icon} alt="" /> : <span aria-hidden="true">?</span>}</span>
+            </button>
+            <div className="branch-caption">
+              <p className="skill-level">Lv. <output aria-live="off" aria-label={`${track.label} level`}>{levels[track.id]}</output><span>/10</span></p>
+              <h2>{track.label}</h2>
+              <div className="level-controls">
+                <button type="button" disabled={levels[track.id] <= 1} aria-label={`Decrease ${track.label} level`} onClick={() => { const next = Math.max(1, levels[track.id] - 1); onLevelChange(track.id, next); setNotice(`${track.label} level ${next}.`); }}>−</button>
+                <button type="button" disabled={levels[track.id] >= 10} aria-label={`Increase ${track.label} level`} onClick={() => { const next = Math.min(10, levels[track.id] + 1); onLevelChange(track.id, next); setNotice(`${track.label} level ${next}.`); }}>+</button>
+              </div>
+            </div>
+          </div>;
+        })}
+      </div>
+      {utilities.length > 0 && <div className="forte-utilities">{utilities.map(skill => {
+        const icon = getCharacterSkillIcon(characterId, skill.id);
+        return <div key={skill.id}><button type="button" className="tree-node circle utility-node" aria-label={`${skill.category} details`} aria-expanded={secondaryId === skill.id}
+          onClick={event => inspect(event.currentTarget, { skillId: skill.id })}><span className="node-face">{icon ? <img src={icon} alt="" /> : <span>?</span>}</span></button><span>{skill.category}</span></div>;
+      })}</div>}
+      <button type="button" className={`forte-reference ${focusStyle}`} onClick={event => inspect(event.currentTarget, 'other')} aria-expanded={active === 'other'}>Additional skill details</button>
     </div>
     <p role="status" className="sr-only">{notice}</p>
-    {active && <div id={panelId} role="region" aria-labelledby={titleId} className="mt-3 min-w-0 rounded-lg border border-slate-700 bg-slate-900 p-3"
-      onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); close(); } }}>
-      <div className="flex items-start justify-between gap-2">
-        <h3 id={titleId} ref={heading} tabIndex={-1} className="rounded text-sm font-semibold text-amber-100 outline-none">{characterName} · {active === 'other' ? 'Outro & inherent details' : `${skillTracks.find(track => track.id === active)?.label} · Level ${levels[active]}`}</h3>
-        <button type="button" onClick={close} aria-label="Close skill details" className={`min-h-11 shrink-0 rounded border border-slate-600 px-3 text-xs ${focusStyle}`}>Close</button>
-      </div>
-      <p className="my-2 text-xs text-slate-500">Additional node data unavailable. Node positions, effects, and unlock requirements are not assumed.</p>
-      {reference && <p className="mb-3 text-xs text-slate-500">User-supplied reference, not independently verified. Form and mode previews do not change build settings.</p>}
-      <SkillDetails key={`${characterId}-${active}`} reference={reference} track={active} level={active === 'other' ? undefined : levels[active]} />
-    </div>}
+    {active && <SkillDetailsPanel id={panelId} titleId={titleId} onClose={close} title={`${characterName} · ${activeTrack ? `${skillTracks.find(track => track.id === activeTrack)?.label} · Level ${levels[activeTrack]}` : 'Additional skills'}`}>
+      <p className="my-3 text-xs text-slate-400">Unidentified upper nodes are layout placeholders. Their effects, artwork and unlock settings are unavailable. Known inherent nodes open reference details only.</p>
+      {characterId === 'hsin' && <p className="mb-3 text-xs text-slate-400">Hsin's inherent skills remain available below; their upper/lower positions and Tune Break data are not established in the supplied reference.</p>}
+      <p className="mb-3 text-xs text-slate-500">User-supplied reference. Form and mode previews do not change build settings. Skill levels do not affect scores.</p>
+      <SkillDetails key={`${characterId}-${activeTrack ?? secondaryId ?? 'other'}`} characterId={characterId} reference={reference} track={activeTrack ?? 'other'} initialSkillId={secondaryId} chainLevel={chainLevel} level={activeTrack ? levels[activeTrack] : undefined} />
+    </SkillDetailsPanel>}
   </section>;
 }
 
-function SkillDetails({ reference, track, level }: { reference?: CharacterReference; track: SkillTrackId | 'other'; level?: number }) {
-  const [secondary, setSecondary] = useState('');
+function SkillDetails({ characterId, reference, track, level, initialSkillId, chainLevel }: { characterId: string; reference?: CharacterReference; track: SkillTrackId | 'other'; level?: number; initialSkillId?: string; chainLevel: number }) {
+  const [secondary, setSecondary] = useState(initialSkillId ?? '');
   const [form, setForm] = useState('All');
   const [mode, setMode] = useState('All');
   const [actionIndex, setActionIndex] = useState(0);
-  const secondarySkills = reference?.skills.filter(skill => skill.category === 'Outro Skill' || skill.category === 'Inherent Skill') ?? [];
+  const secondarySkills = reference?.skills.filter(skill => skill.category === 'Outro Skill' || skill.category === 'Inherent Skill' || skill.category === 'Tune Break') ?? [];
   const skill = track === 'other' ? secondarySkills.find(skill => skill.id === secondary) ?? secondarySkills[0] : getTrackReference(reference, track);
+  const presentation = skillPresentation(reference, skill?.id ?? '', chainLevel);
+  const detailIcon = skill ? getCharacterSkillIcon(characterId, skill.id) : undefined;
   const forms = [...new Set(skill?.actions.flatMap(action => action.form ? [action.form] : []) ?? [])];
   const modes = [...new Set(skill?.actions.flatMap(action => action.mode ? [action.mode] : []) ?? [])];
   const actions = skill?.actions.filter(action => (form === 'All' || action.form === form) && (mode === 'All' || action.mode === mode)) ?? [];
@@ -91,9 +106,14 @@ function SkillDetails({ reference, track, level }: { reference?: CharacterRefere
         {secondarySkills.map(row => <option key={row.id} value={row.id}>{row.category}: {row.name}</option>)}
       </select>
     </label>}
-    <h4 className="mb-2 text-sm font-semibold">{skill.name}</h4>
+    <h4 className="mb-2 text-sm font-semibold">{detailIcon && <img src={detailIcon} alt="" className="mr-2 inline h-8 w-8 object-contain" />}{skill.name}</h4>
     <p className="mb-2 text-xs text-slate-400">Upgrade category: {skill.category}</p>
-    <SkillDescription skill={skill} />
+    {presentation.replacement && <p className="my-2 text-xs text-indigo-200">S{presentation.replacement.sequence} replaces {skill.name}. Showing the replacement only; the base effect is inactive and is not stacked.</p>}
+    <SkillDescription skill={{ ...skill, descriptions: presentation.descriptions }} />
+    {presentation.replacement && <details className="my-2 text-xs text-slate-400">
+      <summary className={`min-h-11 cursor-pointer rounded py-3 text-indigo-300 ${focusStyle}`}>Base {skill.name} description (inactive)</summary>
+      <SkillDescription skill={skill} />
+    </details>}
     {skill.actions.length > 0 && <div className="my-3 grid min-w-0 gap-2 sm:grid-cols-2">
       {forms.length > 0 && <label className="min-w-0 text-xs text-slate-400">Form preview
         <select className={selectStyle} value={form} onChange={event => { setForm(event.target.value); setActionIndex(0); }}>
@@ -116,6 +136,8 @@ function SkillDetails({ reference, track, level }: { reference?: CharacterRefere
       <p className="font-semibold">{action.name}</p>
       <p className="my-1 text-xs text-indigo-200">Damage classification: {action.damageClassification ?? 'not explicitly supplied'}</p>
       {level !== undefined && <p className="break-words text-amber-100">{scaling ? `Level ${level}: ${scaling}` : `Scaling for level ${level} is unavailable.`}</p>}
+      {action.scalingBase && <p className="text-xs text-indigo-200">Scaling base: {action.scalingBase}. This is not ATK scaling.</p>}
+      {action.sourceNotes?.map(note => <p key={note} className="my-2 text-xs text-amber-200">Source uncertainty: {note}</p>)}
       {action.fixedScaling && <p>Supplied fixed scaling: {action.fixedScaling}</p>}
       {action.cooldownSeconds !== undefined && <p className="mt-1 text-xs text-slate-400">Cooldown: {action.cooldownSeconds}s</p>}
     </div>}

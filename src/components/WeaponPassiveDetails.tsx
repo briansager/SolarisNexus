@@ -10,7 +10,7 @@ export default function WeaponPassiveDetails({ reference, rank }: { reference?: 
     <dl className="mt-2 grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
       {reference.passive.effects.map(effect => <div key={effect.parameter} className="flex items-start justify-between gap-2">
         <dt className="text-slate-300">{effect.description}</dt>
-        <dd className="shrink-0 font-semibold tabular-nums text-amber-100">{values[effect.parameter]}%</dd>
+        <dd className="shrink-0 font-semibold tabular-nums text-amber-100">{values[effect.parameter] !== undefined ? `${values[effect.parameter]}%` : 'Unavailable'}</dd>
       </div>)}
     </dl>
     <details className="mt-2 text-xs text-slate-300">

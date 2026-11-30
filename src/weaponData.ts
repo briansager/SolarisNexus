@@ -1,3 +1,4 @@
+import { everbrightPolestarReference } from './everbrightPolestarReference';
 import { bloomingJadehavenReference } from './bloomingJadehavenReference';
 import type { WeaponReference } from './referenceTypes';
 import type { StatType } from './types';
@@ -42,7 +43,7 @@ export const swordWeapons = [
   { id: 'emerald-of-genesis', name: 'Emerald of Genesis', type: 'Sword', rarity: 5, secondaryStat: critRate, iconPath: 'sword/Weapon_Emerald_of_Genesis.png' },
   { id: 'emerald-sentence', name: 'Emerald Sentence', type: 'Sword', rarity: 5, secondaryStat: critRate, iconPath: 'sword/Weapon_Emerald_Sentence.png' },
   { id: 'endless-collapse', name: 'Endless Collapse', type: 'Sword', rarity: 4, secondaryStat: atk, iconPath: 'sword/Weapon_Endless_Collapse.png' },
-  { id: 'everbright-polestar', name: 'Everbright Polestar', type: 'Sword', rarity: 5, secondaryStat: critRate, iconPath: 'sword/Weapon_Everbright_Polestar.png' },
+  { id: 'everbright-polestar', reference: everbrightPolestarReference, name: 'Everbright Polestar', type: 'Sword', rarity: 5, secondaryStat: critRate, iconPath: 'sword/Weapon_Everbright_Polestar.png' },
   { id: 'fables-of-wisdom', name: 'Fables of Wisdom', type: 'Sword', rarity: 4, secondaryStat: atk, iconPath: 'sword/Weapon_Fables_of_Wisdom.png' },
   { id: 'feather-edge', name: 'Feather Edge', type: 'Sword', rarity: 4, secondaryStat: critRate, iconPath: 'sword/Weapon_Feather_Edge.png' },
   { id: 'frostburn', name: 'Frostburn', type: 'Sword', rarity: 5, secondaryStat: critRate, iconPath: 'sword/Weapon_Frostburn.png' },

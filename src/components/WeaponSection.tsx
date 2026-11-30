@@ -29,7 +29,7 @@ export default function WeaponSection({ selectedId, weaponType, notice, rank, on
   const selected = selectedId ? getWeapon(selectedId) : undefined;
   return <section aria-labelledby="weapon-heading" className="mb-6 rounded-lg border border-slate-700 bg-slate-800/50 p-3">
     <div className="flex flex-wrap items-center gap-3">
-      <Artwork key={selectedId ?? weaponType} src={selected ? getWeaponIcon(selected.id) : weaponType ? getWeaponTypeIcon(weaponType) : undefined} />
+      <Artwork key={selectedId ?? weaponType} size="h-36 w-36 sm:h-48 sm:w-48" src={selected ? getWeaponIcon(selected.id) : weaponType ? getWeaponTypeIcon(weaponType) : undefined} />
       <div className="min-w-0 flex-1 basis-36">
         <h2 id="weapon-heading" className="text-xs font-bold uppercase tracking-widest text-slate-400">Weapon</h2>
         <p className="break-words font-semibold text-white">{selected?.name ?? 'No weapon selected'}</p>

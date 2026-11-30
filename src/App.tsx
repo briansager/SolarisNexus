@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useReducer, useRef, useState } from 'react';
+import { initialWorkspace, workspaceReducer, workspaceSections } from './workspaceNavigation';
+import { getWeapon } from './weaponData';
 import { charactersData } from './data';
 import { roverVariants } from './roverData';
 import { calculateBuildScore, getActiveSonataSets, getScoreTier } from './scoring';
@@ -10,14 +12,15 @@ import CharacterPicker from './components/CharacterPicker';
 import BuildScanner from './components/BuildScanner';
 import WeaponSection from './components/WeaponSection';
 import SkillBar from './components/SkillBar';
-import { getSkillLevels, normalizeBuildSettings, reconcileBuildWeapon, selectBuildWeapon, updateSkillLevel, updateWeaponRank } from './buildSettings';
+import ResonanceChain from './components/ResonanceChain';
+import { getChainLevel, updateChainLevel, getSkillLevels, normalizeBuildSettings, reconcileBuildWeapon, selectBuildWeapon, updateSkillLevel, updateWeaponRank } from './buildSettings';
 import { CharacterReferenceDetails } from './components/ReferenceDetails';
 import { characterWeaponType, compatibleWeaponId } from './weaponSelection';
 import logoImage from './assets/logo.png';
 import { applyScanResult, describeScan, validScanPatches } from './buildScan';
 import type { BuildScanResult } from './buildScan';
 
-const gradeIconModules = import.meta.glob('./assets/**/*.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
+const gradeIconModules = import.meta.glob('./assets/gameicons/{S_triple,S_double,S_single,A,B,dash}.png', { eager: true, import: 'default' });
 
 function getGradeIcon(filename: string): string {
   for (const key in gradeIconModules) {
@@ -95,8 +98,14 @@ function App() {
     'rover-m': 'Aero',
     'rover-f': 'Aero',
   });
-  const [pickerOpen, setPickerOpen] = useState<boolean>(false);
-  const [scannerOpen, setScannerOpen] = useState<boolean>(false);
+  const [workspace, navigate] = useReducer(workspaceReducer, initialWorkspace);
+  const sectionHeading = useRef<HTMLHeadingElement>(null);
+  const characterSwitch = useRef<HTMLButtonElement>(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    sectionHeading.current?.focus();
+  }, [workspace.section]);
   const [scanNotice, setScanNotice] = useState<string[]>([]);
 
   const [buildSettings, setBuildSettings] = useState(() => normalizeBuildSettings(undefined));
@@ -120,6 +129,7 @@ function App() {
     } else setWeaponNotice('');
     setBuildSettings(current => reconcileBuildWeapon(current, nextType));
     setSelectedCharId(id);
+    navigate({ type: 'character-changed' });
   };
 
   const totalScore = calculateBuildScore(echoes, currentCharacter.weights);
@@ -140,137 +150,61 @@ function App() {
     setEchoes(current => applyScanResult(current, { echoes: patches }));
     setSelectedIndex(patches[0].index);
     setScanNotice(patches.map(describeScan));
-    setScannerOpen(false);
+    navigate({ type: 'close-scanner' });
     return true;
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-200 font-sans selection:bg-indigo-500/30 flex flex-col">
-      <header className="sticky top-0 z-40 border-b border-slate-800 bg-slate-900/95 backdrop-blur">
-        <div className="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:h-16 sm:flex-nowrap sm:py-0 md:px-6">
-          <a href="/" className="flex shrink-0 items-center" aria-label="Solaris Nexus home">
-            <img
-              src={logoImage}
-              alt="Solaris Nexus"
-              className="h-9 md:h-10 w-auto object-contain select-none drop-shadow-[0_0_10px_rgba(99,102,241,0.35)]"
-              draggable={false}
-            />
-          </a>
-
-          <nav className="flex min-w-0 flex-wrap items-center gap-1 sm:gap-2">
-            <a
-              href="/"
-              aria-current="page"
-              className="rounded-md bg-slate-800/70 px-3 py-2 text-sm font-medium text-slate-100 ring-1 ring-slate-700"
-            >
-              Tracker
-            </a>
-            <button
-              onClick={() => setScannerOpen(true)}
-              className="rounded-md px-3 py-2 text-sm font-medium text-indigo-300 hover:text-indigo-200 hover:bg-slate-800/50 transition-colors"
-            >
-              Import Build
-            </button>
-            <a href="/about" className="rounded-md px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-100 hover:bg-slate-800/50 transition-colors">
-              About
-            </a>
-            <a href="/login" className="rounded-md px-3 py-2 text-sm font-medium text-slate-300 hover:text-slate-100 hover:bg-slate-800/50 transition-colors">
-              Login
-            </a>
-
-            <div className="relative ml-1">
-              <label htmlFor="language-select" className="sr-only">Language</label>
-              <select
-                id="language-select"
-                defaultValue="en"
-                className="cursor-pointer appearance-none rounded-md border border-slate-700 bg-slate-800/70 px-3 py-2 pr-8 text-sm font-medium text-slate-200 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              >
-                <option value="en">EN</option>
-                <option value="ja">JA</option>
-                <option value="zh">ZH</option>
-                <option value="ko">KO</option>
-              </select>
-              <svg className="pointer-events-none absolute right-2 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
-              </svg>
-            </div>
-          </nav>
-        </div>
+    <div className="workspace-shell min-h-screen text-slate-200 font-sans">
+      <header className="workspace-header">
+        <img src={logoImage} alt="Solaris Nexus" className="h-8 w-auto" />
+        <button ref={characterSwitch} type="button" className="character-switch" onClick={() => navigate({ type: 'open-character' })} aria-haspopup="dialog" aria-label="Change character">
+          <img src={currentIcon} alt="" className="h-11 w-11 rounded-full border border-slate-500 object-cover" />
+          <span className="min-w-0 text-left"><strong className="block truncate">{currentCharacter.name}</strong><span className="text-xs text-slate-400">{currentCharacter.element} · {currentCharacter.weaponType} · Change ▾</span></span>
+        </button>
       </header>
-
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-6 md:py-8">
-        {scanNotice.length > 0 && (
-          <div role="status" aria-live="polite" className="mb-6 rounded-lg border border-indigo-500/50 bg-indigo-950/50 p-4 text-sm text-indigo-100">
-            <p className="font-bold">Recognized fields applied — review your build</p>
-            <ul className="mt-2 list-disc pl-5">{scanNotice.map(notice => <li key={notice}>{notice}</li>)}</ul>
-            <p className="mt-2 text-indigo-200">Other compatible values were kept. Check the Sonata selection if an Echo changed. Unrecognized fields still need review.</p>
+      <div className="workspace-layout">
+        <nav className="workspace-navigation" aria-label="Character sections">
+          {workspaceSections.map(section => <button key={section.id} type="button" aria-current={workspace.section === section.id ? 'page' : undefined}
+            onClick={() => navigate({ type: 'section', section: section.id })} title={section.label}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={section.path} /></svg>
+            <span>{section.label}</span>
+          </button>)}
+        </nav>
+        <main className="workspace-main">
+          <div className="workspace-title"><div><p className="text-xs uppercase tracking-widest text-slate-400">{currentCharacter.name}</p>
+            <h1 ref={sectionHeading} tabIndex={-1} className="text-2xl font-semibold outline-none">{workspaceSections.find(section => section.id === workspace.section)?.label}</h1></div>
+            {workspace.section === 'echoes' && <button type="button" className="workspace-action" onClick={() => navigate({ type: 'open-scanner' })}>Import Build</button>}
           </div>
-        )}
-        <div className="mb-6 flex flex-col gap-4 border-b border-slate-700/50 pb-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex w-full items-center gap-4 md:w-auto">
-            <button
-              onClick={() => setPickerOpen(true)}
-              className="group relative flex-shrink-0 focus:outline-none"
-              aria-label="Change character"
-              title="Change character"
-            >
-              <img
-                src={currentIcon}
-                alt={currentCharacter.name}
-                className="w-14 h-14 object-cover rounded-full border-2 border-slate-600 bg-slate-800 shadow-md transition-all group-hover:border-indigo-400 group-hover:ring-2 group-hover:ring-indigo-400/40 group-focus-visible:ring-2 group-focus-visible:ring-indigo-400/60"
-              />
-              <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-slate-800 border border-slate-600 text-slate-300 text-[10px] flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-500 transition-colors">
-                ▾
-              </span>
-            </button>
-
-            <div className="flex-1 min-w-0">
-              <button
-                onClick={() => setPickerOpen(true)}
-                className="text-lg font-bold text-white hover:text-indigo-300 transition-colors text-left"
-              >
-                {currentCharacter.name}
-                <span className="ml-2 text-xs font-normal text-slate-400">
-                  {currentCharacter.element} · {currentCharacter.weaponType}
-                </span>
-              </button>
-              <p className="text-xs text-slate-400 mt-1 truncate">
-                {currentCharacter.recommendedSets} • {currentCharacter.mainStat4}
-              </p>
+          {workspace.section === 'overview' && <section aria-label="Build overview" className="space-y-5">
+            <div className="overview-grid">
+              <div><span>Weapon</span><strong>{selectedWeaponId ? getWeapon(selectedWeaponId)?.name : 'No weapon selected'}</strong><p>{buildSettings.weapon ? `Rank ${buildSettings.weapon.rank}` : 'Choose a weapon in Weapon'}</p></div>
+              <div><span>Skill levels</span><strong>{Object.values(getSkillLevels(buildSettings, selectedCharId)).join(' / ')}</strong><p>Normal · Skill · Forte · Liberation · Intro</p></div>
+              <div><span>Echo score</span><strong>{totalScore.toFixed(2)}</strong><p>{tier.label} · {echoes.length} Echo slots</p></div>
             </div>
-          </div>
-
-          <div className="flex w-full gap-3 justify-end md:w-auto items-center">
-            <div className="bg-slate-800 px-4 py-1.5 rounded-full border border-slate-700 flex items-center gap-3 shadow-sm h-12">
-              <span className="text-sm text-slate-400">Grade</span>
-              <img 
-                src={gradeIconSrc} 
-                alt={tier.label} 
-                className="h-8 w-auto object-contain drop-shadow-md"
-              />
-            </div>
-
-            <div className="bg-slate-800 px-5 py-2 rounded-full border border-slate-700 flex items-center gap-3 shadow-sm h-12">
-              <span className="text-sm text-slate-400">Total Score</span>
-              <span className="text-2xl font-bold text-green-400">
-                {totalScore.toFixed(2)}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <SkillBar
+            <p className="text-sm text-slate-400">Echo score uses the existing Echo weights. Skill levels, chain settings and weapons do not calculate character totals or damage.</p>
+            <p className="text-xs text-slate-500">Build settings are kept while this page is open.</p>
+            {currentCharacter.reference && <CharacterReferenceDetails key={`reference-${selectedCharId}`} reference={currentCharacter.reference} characterName={currentCharacter.name} />}
+          </section>}
+          {workspace.section === 'forte' && <SkillBar
           key={`skills-${selectedCharId}`}
           characterId={selectedCharId}
           characterName={currentCharacter.name}
+          weaponType={characterWeaponType(currentCharacter.weaponType)}
+          chainLevel={getChainLevel(buildSettings, selectedCharId)}
           reference={currentCharacter.reference}
           levels={getSkillLevels(buildSettings, selectedCharId)}
           onLevelChange={(track, level) => setBuildSettings(current => updateSkillLevel(current, selectedCharId, track, level))}
-        />
-
-        {currentCharacter.reference && <CharacterReferenceDetails key={`reference-${selectedCharId}`} reference={currentCharacter.reference} />}
-
-        <WeaponSection
+        />}
+          {workspace.section === 'chain' && (currentCharacter.reference?.chain ? <ResonanceChain
+          key={`chain-${selectedCharId}`}
+          characterId={selectedCharId}
+          characterName={currentCharacter.name}
+          reference={currentCharacter.reference}
+          level={getChainLevel(buildSettings, selectedCharId)}
+          onChange={level => setBuildSettings(current => updateChainLevel(current, selectedCharId, level))}
+        /> : <p className="rounded-lg border border-slate-700 p-5 text-sm text-slate-400">Resonance Chain data and artwork are unavailable for this character.</p>)}
+          {workspace.section === 'weapon' && <WeaponSection
           selectedId={selectedWeaponId}
           rank={buildSettings.weapon?.rank ?? null}
           onRankChange={rank => {
@@ -284,9 +218,11 @@ function App() {
             setBuildSettings(current => selectBuildWeapon(current, id, characterWeaponType(currentCharacter.weaponType)));
             setWeaponNotice(nextId ? 'Weapon selected. Scores are unchanged.' : 'Weapon selection cleared.');
           }}
-        />
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        />}
+          {workspace.section === 'echoes' && <>
+            <div className="mb-5 flex flex-wrap items-center gap-3"><span className="text-sm text-slate-400">Echo score</span><strong className="text-2xl text-emerald-300">{totalScore.toFixed(2)}</strong><img src={gradeIconSrc} alt={tier.label} className="h-9 w-auto" /></div>
+            {scanNotice.length > 0 && <div role="status" className="mb-4 rounded border border-indigo-500 p-3 text-sm"><p>Recognized fields applied — review your build</p><ul className="list-disc pl-5">{scanNotice.map(notice => <li key={notice}>{notice}</li>)}</ul><p>Unrecognized fields still need review.</p></div>}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-4 flex flex-col gap-3">
             <h2 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 px-2">
               Equipped Echoes
@@ -298,6 +234,7 @@ function App() {
               return (
                 <button
                   key={index}
+                  aria-pressed={isSelected}
                   onClick={() => setSelectedIndex(index)}
                   className={`flex items-center gap-4 p-3 rounded-lg border transition-all text-left
                     ${
@@ -369,21 +306,23 @@ function App() {
             />
           </div>
         </div>
-      </main>
+          </>}
+        </main>
+      </div>
 
-      {pickerOpen && (
+      {workspace.characterPicker && (
         <CharacterPicker
           selectedCharId={selectedCharId}
           roverElements={roverElements}
           onSelect={handleSelectCharacter}
-          onClose={() => setPickerOpen(false)}
+          onClose={() => { navigate({ type: 'close-character' }); characterSwitch.current?.focus(); }}
         />
       )}
 
-      {scannerOpen && (
+      {workspace.scanner && (
         <BuildScanner
           onComplete={handleBuildImported}
-          onClose={() => setScannerOpen(false)}
+          onClose={() => navigate({ type: 'close-scanner' })}
         />
       )}
     </div>

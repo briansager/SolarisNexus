@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import type { CharacterReference, Provenance, UpgradeCost, WeaponReference } from '../referenceTypes';
 import { totalUpgradeCosts } from '../referenceTypes';
+import { getWeapon } from '../weaponData';
 import WeaponPassiveDetails from './WeaponPassiveDetails';
 
 const summaryStyle = 'cursor-pointer rounded py-2 font-semibold text-indigo-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400';
@@ -34,19 +35,19 @@ function Costs({ costs, title }: { costs: readonly UpgradeCost[]; title: string 
   </details>;
 }
 
-export function CharacterReferenceDetails({ reference }: { reference: CharacterReference }) {
+export function CharacterReferenceDetails({ reference, characterName }: { reference: CharacterReference; characterName: string }) {
   return <details className={`${blockStyle} mb-4`}>
-    <summary className={summaryStyle}>Hsin character details</summary>
+    <summary className={summaryStyle}>{characterName} character details</summary>
     <h2 className="my-2 text-lg font-bold">{reference.title}</h2>
     <p className="text-xs text-slate-300">{reference.roles.join(' · ')}</p>
-    <p className="mt-2 text-sm">Supplied weapon recommendation: Blooming Jadehaven. Previewing does not equip it.</p>
+    <p className="mt-2 text-sm">Supplied weapon recommendation: {getWeapon(reference.recommendedWeaponId)?.name ?? reference.recommendedWeaponId}. Previewing does not equip it.</p>
     <SourceNote provenance={reference.provenance} />
     <details className={blockStyle}>
-      <summary className={summaryStyle}>Hsin base-stat checkpoints</summary>
+      <summary className={summaryStyle}>{characterName} base-stat checkpoints</summary>
       <p className="mb-2 text-xs text-slate-400">Only supplied checkpoints. Equal levels before and after ascension are different states. No intermediate levels or baseline Crit/ER values are available.</p>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <caption className="sr-only">Hsin base stats by ascension phase and level</caption>
+          <caption className="sr-only">{characterName} base stats by ascension phase and level</caption>
           <thead><tr>{['Phase', 'Level', 'HP', 'ATK', 'DEF'].map(label => <th className="p-2" scope="col" key={label}>{label}</th>)}</tr></thead>
           <tbody>{reference.checkpoints.map(row => <tr key={`${row.ascension}-${row.level}`} className="border-t border-slate-700">
             <th className="p-2" scope="row">{row.ascension}✦</th><td className="p-2">{row.level}/{row.levelCap}</td><td className="p-2">{number(row.baseHp)}</td><td className="p-2">{number(row.baseAtk)}</td><td className="p-2">{number(row.baseDef)}</td>
@@ -54,7 +55,7 @@ export function CharacterReferenceDetails({ reference }: { reference: CharacterR
         </table>
       </div>
     </details>
-    <Costs costs={reference.ascensionCosts} title="Hsin ascension costs" />
+    <Costs costs={reference.ascensionCosts} title={`${characterName} ascension costs`} />
     <details className={blockStyle}>
       <summary className={summaryStyle}>Forms and core mechanics</summary>
       <Descriptions lines={reference.mechanics} />

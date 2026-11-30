@@ -37,12 +37,14 @@ export function totalUpgradeCosts(costs: readonly UpgradeCost[]): MaterialTotals
   }
   return { shellCredit, materials };
 }
-export type DamageClassification = 'Resonance Skill DMG';
+export type DamageClassification = 'Resonance Skill DMG' | 'Resonance Liberation DMG' | 'Tune Rupture DMG';
 export interface ReferenceAction {
   readonly name: string;
-  readonly form?: 'Answering' | 'Illumining';
+  readonly form?: 'Answering' | 'Illumining' | 'Aemeath' | 'Mech';
   readonly state?: 'Mechanism Dominion';
-  readonly mode?: 'Unison' | 'Electro Flare';
+  readonly mode?: 'Unison' | 'Electro Flare' | 'Tune Rupture' | 'Fusion Burst';
+  readonly scalingBase?: 'Tune AMP';
+  readonly sourceNotes?: readonly string[];
   /** Absent means not explicitly established by supplied wording. Never infer from track. */
   readonly damageClassification?: DamageClassification;
   /** Literal supplied multi-hit expressions; display only, never eval. */
@@ -53,16 +55,30 @@ export interface ReferenceAction {
 }
 export interface ReferenceSkill {
   readonly id: string;
-  readonly category: 'Basic Attack' | 'Resonance Skill' | 'Resonance Liberation' | 'Forte Circuit' | 'Intro Skill' | 'Outro Skill' | 'Inherent Skill';
+  readonly category: 'Basic Attack' | 'Resonance Skill' | 'Resonance Liberation' | 'Forte Circuit' | 'Intro Skill' | 'Outro Skill' | 'Inherent Skill' | 'Tune Break';
   readonly name: string;
   readonly actions: readonly ReferenceAction[];
   readonly descriptions: readonly string[];
 }
 export interface ReferenceMode {
-  readonly id: 'Unison' | 'Electro Flare';
+  readonly id: 'Unison' | 'Electro Flare' | 'Tune Rupture' | 'Fusion Burst';
   readonly descriptions: readonly string[];
 }
+export type SkillTreeNode =
+  | { readonly id: string; readonly category: ReferenceSkill['category']; readonly position: 'upper' | 'lower'; readonly kind: 'inherent'; readonly skillId: string }
+  | { readonly id: string; readonly category: ReferenceSkill['category']; readonly position: 'upper' | 'lower'; readonly kind: 'stat'; readonly suppliedSymbol: 'star' | 'crossed-swords' };
+export interface ResonanceChainNode {
+  readonly sequence: 1 | 2 | 3 | 4 | 5 | 6;
+  readonly id: string;
+  readonly name: string;
+  readonly descriptions: readonly string[];
+  readonly unresolved?: readonly string[];
+  readonly replacesSkillId?: string;
+  readonly replacementDescriptions?: readonly string[];
+}
 export interface CharacterReference {
+  readonly nodes?: readonly SkillTreeNode[];
+  readonly chain?: readonly ResonanceChainNode[];
   readonly provenance: Provenance;
   readonly title: string;
   readonly roles: readonly string[];
@@ -77,13 +93,15 @@ export interface CharacterReference {
 export interface PassiveRank {
   readonly rank: 1 | 2 | 3 | 4 | 5;
   readonly allAttributeDmgBonusPercent: PercentPoints;
-  readonly resonanceSkillDmgAmplificationPercent: PercentPoints;
-  readonly electroResIgnoredPercent: PercentPoints;
-  readonly electroFlareDmgTakenAmplificationPercent: PercentPoints;
+  readonly resonanceSkillDmgAmplificationPercent?: PercentPoints;
+  readonly electroResIgnoredPercent?: PercentPoints;
+  readonly electroFlareDmgTakenAmplificationPercent?: PercentPoints;
+  readonly defIgnoredPercent?: PercentPoints;
+  readonly fusionResIgnoredPercent?: PercentPoints;
 }
 export interface PassiveEffect {
   readonly parameter: Exclude<keyof PassiveRank, 'rank'>;
-  readonly kind: 'attribute-dmg-bonus' | 'damage-amplification' | 'resistance-ignored' | 'damage-taken-amplification';
+  readonly kind: 'attribute-dmg-bonus' | 'damage-amplification' | 'resistance-ignored' | 'defense-ignored' | 'damage-taken-amplification';
   readonly description: string;
   readonly trigger: string;
   readonly recipient: string;

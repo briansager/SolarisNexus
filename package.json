@@ -8,10 +8,12 @@
     "build": "tsc && vite build",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
+    "test:aemeath": "node --test tests/aemeathReference.test.cjs",
     "test:settings": "node --test tests/buildSettings.test.cjs",
     "test:references": "node --test tests/referenceData.test.cjs",
     "test:scanner": "node --test tests/buildScan.test.cjs",
-    "test:weapons": "node --test tests/weaponCatalog.test.cjs"
+    "test:weapons": "node --test tests/weaponCatalog.test.cjs",
+    "test:navigation": "node --test tests/workspaceNavigation.test.cjs"
   },
   "dependencies": {
     "react": "^18.2.0",

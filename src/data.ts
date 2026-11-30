@@ -1,3 +1,4 @@
+import { aemeathReference } from './aemeathReference';
 import { hsinReference } from './hsinReference';
 import type { Character } from './types';
 
@@ -6,7 +7,7 @@ export const charactersData: Character[] = [
   // 5-STAR CHARACTERS
   // ============================================
   {
-    id: 'aemeath', name: 'Aemeath', rarity: 5, element: 'Fusion', weaponType: 'Sword',
+    id: 'aemeath', reference: aemeathReference, name: 'Aemeath', rarity: 5, element: 'Fusion', weaponType: 'Sword',
     bestWeapon: 'Everbright Polestar', bestEcho: 'Sigillum', recommendedSets: '5-pc Trailblazing Star',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Fusion DMG or ATK%', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }

@@ -12,8 +12,8 @@ function load(name) {
   cache.set(name, exports);
   let source = fs.readFileSync(path.join(root, 'src', name + '.ts'), 'utf8');
   if (name === 'characterReferenceAssets') {
-    const files = fs.readdirSync(path.join(root, 'src/assets/characters/5star/Hsin'));
-    const modules = Object.fromEntries(files.map(file => ['./assets/characters/5star/Hsin/' + file, 'opaque:' + file]));
+    const folders = ['assets/characters/5star/Hsin','assets/characters/5star/Aemeath','assets/characters/normal attacks'];
+    const modules = Object.fromEntries(folders.flatMap(folder => fs.readdirSync(path.join(root, 'src', folder)).map(file => ['./' + folder + '/' + file, 'opaque:' + file])));
     source = source.replace(/import\.meta\.glob<string>\([\s\S]*?\}\)/g, JSON.stringify(modules)).replaceAll('import.meta.env.DEV', 'false');
   }
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -100,11 +100,11 @@ test('forms, modes, exact multi-hit expressions and actual damage classification
   assert.equal(skill('herself-a-thousand-lanterns').actions[0].fixedScaling, "100% of Hsin's ATK");
 });
 
-test('only seven filename-established skill icons are mapped; generic Rectifier art remains ambiguous', () => {
+test('seven Hsin-specific icons remain mapped while shared Normal Attack art is resolved separately', () => {
   const { hsinSkillIconPaths, hsinSkillAssetDiagnostics, getHsinSkillIcon } = load('characterReferenceAssets');
   assert.equal(Object.keys(hsinSkillIconPaths).length, 7);
   assert.equal(hsinSkillAssetDiagnostics.missing.length, 0);
-  assert.deepEqual(plain(hsinSkillAssetDiagnostics.unmapped), ['./assets/characters/5star/Hsin/Skill_Rectifier.png']);
+  assert.deepEqual(plain(hsinSkillAssetDiagnostics.unmapped), []);
   assert.equal(getHsinSkillIcon('manifold-bloom'), undefined);
   assert.equal(getHsinSkillIcon('forms-turn-heart-abides'), 'opaque:Skill_Forms_Turn%2C_Heart_Abides.png');
 });

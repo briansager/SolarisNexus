@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { charactersData } from '../data';
 import { roverVariants } from '../roverData';
 import type { RoverElement, RoverGender } from '../types';
@@ -61,6 +61,20 @@ export default function CharacterPicker({
   onSelect,
   onClose,
 }: CharacterPickerProps) {
+  const dialog = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const trap = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const controls = Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not(:disabled), input, select, [tabindex="0"]') ?? []).filter(element => element.getClientRects().length);
+      const first = controls[0], last = controls[controls.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && (document.activeElement === first || !dialog.current?.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (document.activeElement === last || !dialog.current?.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', trap);
+    return () => { document.removeEventListener('keydown', trap); if (previous?.isConnected) previous.focus(); };
+  }, []);
   const [search, setSearch] = useState('');
   const [elementFilter, setElementFilter] = useState<string>('All');
   const [roverStep, setRoverStep] = useState<{ gender: RoverGender } | null>(null);
@@ -145,6 +159,7 @@ export default function CharacterPicker({
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
       onClick={onClose}
+      ref={dialog}
       role="dialog"
       aria-modal="true"
       aria-label="Character picker"

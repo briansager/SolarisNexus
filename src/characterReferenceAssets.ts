@@ -1,4 +1,4 @@
-/** Exact source keys only; Skill_Rectifier has no established skill identity. */
+/** Exact source keys; shared Normal Attack defaults are resolved separately. */
 export const hsinSkillIconPaths: Readonly<Record<string, string>> = {
   'heartward-by-moon': './assets/characters/5star/Hsin/Skill_Heartward_by_Moon.png',
   'nexus-alight': './assets/characters/5star/Hsin/Skill_Nexus_Alight.png',
@@ -8,19 +8,52 @@ export const hsinSkillIconPaths: Readonly<Record<string, string>> = {
   'tides-of-succession': './assets/characters/5star/Hsin/Skill_Tides_of_Succession.png',
   'gleaning-simple-joys': './assets/characters/5star/Hsin/Skill_Gleaning_Simple_Joys.png',
 };
-const modules = import.meta.glob<string>('./assets/characters/5star/Hsin/**/*.{png,webp,jpg,jpeg}', {
-  eager: true,
-  import: 'default',
-});
+export const aemeathSkillIconPaths: Readonly<Record<string, string>> = {
+  'shared-voyage': './assets/characters/5star/Aemeath/Skill_Shared_Voyage.png',
+  'to-sculpt-the-silence': './assets/characters/5star/Aemeath/Skill_To_Sculpt_the_Silence.png',
+  'towards-the-daybreak': './assets/characters/5star/Aemeath/Skill_Towards_the_Daybreak.png',
+  'overture-of-departure': './assets/characters/5star/Aemeath/Skill_Overture_of_Departure.png',
+  'silent-protection': './assets/characters/5star/Aemeath/Skill_Silent_Protection.png',
+  'before-all-sounds': './assets/characters/5star/Aemeath/Skill_Before_All_Sounds.png',
+  'between-the-stars': './assets/characters/5star/Aemeath/Skill_Between_the_Stars.png',
+  'unlanded-melody': './assets/characters/5star/Aemeath/Skill_Tune_Break_Sword.png',
+};
+export const normalAttackIconPaths = {
+  Broadblade: './assets/characters/normal attacks/Skill_Broadblade.png',
+  Gauntlets: './assets/characters/normal attacks/Skill_Gauntlets.png',
+  Rectifier: './assets/characters/normal attacks/Skill_Rectifier.png',
+  Sword: './assets/characters/normal attacks/Skill_Sword.png',
+  Pistols: './assets/characters/normal attacks/Skill_Pistols.png',
+} as const;
+export const aemeathChainIconPaths: Readonly<Record<string, string>> = {
+  'gilded-glimmer-of-the-first-dawn': './assets/characters/5star/Aemeath/Sequence_Node_Gilded_Glimmer_of_the_First_Dawn.png',
+  'downy-notes-of-snowfluff': './assets/characters/5star/Aemeath/Sequence_Node_Downy_Notes_of_Snowfluff.png',
+  'fervor-sightly-burns-bright-as-new': './assets/characters/5star/Aemeath/Sequence_Node_Fervor_Sightly_Burns_Bright_as_New.png',
+  'ethereal-waltz-on-binary-tides': './assets/characters/5star/Aemeath/Sequence_Node_Ethereal_Waltz_on_Binary_Tides.png',
+  'voyage-to-the-astral-shore': './assets/characters/5star/Aemeath/Sequence_Node_Voyage_to_the_Astral_Shore.png',
+  'a-zephyr-kissed-journey-to-you': './assets/characters/5star/Aemeath/Sequence_Node_A_Zephyr-Kissed_Journey_to_You.png',
+};
+const modules = import.meta.glob<string>([
+  './assets/characters/5star/{Hsin,Aemeath}/**/*.{png,webp,jpg,jpeg}',
+  './assets/characters/normal attacks/*.{png,webp,jpg,jpeg}',
+], { eager: true, import: 'default' });
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
+export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {
+  const paths = characterId === 'hsin' ? hsinSkillIconPaths : characterId === 'aemeath' ? aemeathSkillIconPaths : undefined;
+  return paths ? modules[paths[skillId]] : undefined;
+};
+export const getNormalAttackIcon = (type: keyof typeof normalAttackIconPaths | undefined): string | undefined =>
+  type ? modules[normalAttackIconPaths[type]] : undefined;
+export const getChainNodeIcon = (characterId: string, nodeId: string): string | undefined =>
+  characterId === 'aemeath' ? modules[aemeathChainIconPaths[nodeId]] : undefined;
 export const hsinSkillAssetDiagnostics = {
   missing: Object.entries(hsinSkillIconPaths).filter(([, path]) => !modules[path]).map(([id]) => id),
-  unmapped: Object.keys(modules).filter(path => !Object.values(hsinSkillIconPaths).includes(path)),
+  unmapped: Object.keys(modules).filter(path => path.includes('/Hsin/') && !Object.values(hsinSkillIconPaths).includes(path)),
 };
-if (import.meta.env.DEV && hsinSkillAssetDiagnostics.missing.length) {
-  console.warn('[character references] Missing Hsin skill artwork', hsinSkillAssetDiagnostics.missing);
+export const referenceAssetDiagnostics = {
+  missing: [...Object.values(hsinSkillIconPaths), ...Object.values(aemeathSkillIconPaths), ...Object.values(aemeathChainIconPaths), ...Object.values(normalAttackIconPaths)].filter(path => !modules[path]),
+  unmapped: Object.keys(modules).filter(path => path.includes('/Aemeath/') && ![...Object.values(aemeathSkillIconPaths), ...Object.values(aemeathChainIconPaths)].includes(path)),
+};
+if (import.meta.env.DEV && referenceAssetDiagnostics.missing.length) {
+  console.warn('[character references] Missing artwork', referenceAssetDiagnostics.missing);
 }
-
-/** Never reuse Hsin artwork for another character or virtual form. */
-export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined =>
-  characterId === 'hsin' ? getHsinSkillIcon(skillId) : undefined;
