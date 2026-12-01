@@ -1,6 +1,10 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { initialWorkspace, workspaceReducer, workspaceSections } from './workspaceNavigation';
 import { getWeapon } from './weaponData';
+import { getCharacterIcon } from './characterAssets';
+import { loadBuildLibrary, saveBuildLibrary } from './buildStorage';
+import type { StoredCharacterBuild } from './buildStorage';
+import { isSelectableCharacterId } from './characterRoster';
 import { charactersData } from './data';
 import { roverVariants } from './roverData';
 import { calculateBuildScore, getActiveSonataSets, getScoreTier } from './scoring';
@@ -29,25 +33,6 @@ function getGradeIcon(filename: string): string {
     }
   }
   return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-family='sans-serif' font-size='20' fill='%2364748b' text-anchor='middle' dominant-baseline='middle'%3EN/A%3C/text%3E%3C/svg%3E";
-}
-
-const icons = import.meta.glob('./assets/*-icon.{png,jpg,jpeg,webp}', { eager: true, import: 'default' });
-const defaultIcon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231e293b'/%3E%3Ctext x='50' y='50' font-family='sans-serif' font-size='40' fill='%2364748b' text-anchor='middle' dominant-baseline='middle'%3E%3F%3C/text%3E%3C/svg%3E";
-
-function baseCharacterId(id: string): string {
-  if (id.startsWith('rover-m')) return 'rover-m';
-  if (id.startsWith('rover-f')) return 'rover-f';
-  return id;
-}
-
-function getCharacterIcon(id: string): string {
-  const base = baseCharacterId(id);
-  const exts = ['png', 'jpg', 'jpeg', 'webp'];
-  for (const ext of exts) {
-    const key = `./assets/${base}-icon.${ext}`;
-    if (icons[key]) return icons[key] as string;
-  }
-  return defaultIcon;
 }
 
 function resolveCharacter(virtualId: string): Character {
@@ -91,31 +76,45 @@ const initialEchoes: Echo[] = [
 ];
 
 function App() {
-  const [echoes, setEchoes] = useState<Echo[]>(initialEchoes);
-  const [selectedIndex, setSelectedIndex] = useState<number>(0);
-  const [selectedCharId, setSelectedCharId] = useState<string>('rover-m-aero');
-  const [roverElements, setRoverElements] = useState<Record<string, RoverElement>>({
+  const [restored] = useState(loadBuildLibrary);
+  const savedBuilds = useRef<Record<string, StoredCharacterBuild>>(restored?.builds ?? Object.create(null));
+  const [hasSelectedCharacter, setHasSelectedCharacter] = useState(!!restored?.lastCharacterId);
+  const restoredBuild = restored?.lastCharacterId ? restored.builds[restored.lastCharacterId] : undefined;
+  const [echoes, setEchoes] = useState<Echo[]>(restoredBuild?.echoes ?? initialEchoes);
+  const [selectedIndex, setSelectedIndex] = useState<number>(restoredBuild?.selectedIndex ?? 0);
+  const [selectedCharId, setSelectedCharId] = useState<string>(restored?.lastCharacterId ?? 'rover-m-aero');
+  const [roverElements, setRoverElements] = useState<Record<string, RoverElement>>(restored?.roverElements ?? {
     'rover-m': 'Aero',
     'rover-f': 'Aero',
   });
   const [workspace, navigate] = useReducer(workspaceReducer, initialWorkspace);
   const sectionHeading = useRef<HTMLHeadingElement>(null);
-  const characterSwitch = useRef<HTMLButtonElement>(null);
+
   const firstRender = useRef(true);
   useEffect(() => {
     if (firstRender.current) { firstRender.current = false; return; }
     sectionHeading.current?.focus();
-  }, [workspace.section]);
+  }, [workspace.section, workspace.characterPicker, selectedCharId]);
   const [scanNotice, setScanNotice] = useState<string[]>([]);
 
-  const [buildSettings, setBuildSettings] = useState(() => normalizeBuildSettings(undefined));
+  const [buildSettings, setBuildSettings] = useState(() => restored ? { ...restored.settings, weapon: restoredBuild?.weapon ?? null } : normalizeBuildSettings(undefined));
   const selectedWeaponId = buildSettings.weapon?.weaponId ?? null;
   const [weaponNotice, setWeaponNotice] = useState('');
+  const [savingUnavailable, setSavingUnavailable] = useState(false);
+  useEffect(() => {
+    if (!hasSelectedCharacter) return;
+    savedBuilds.current = { ...savedBuilds.current, [selectedCharId]: { echoes, selectedIndex, weapon: buildSettings.weapon } };
+    setSavingUnavailable(!saveBuildLibrary({ version: 1, lastCharacterId: selectedCharId, roverElements, settings: buildSettings, builds: savedBuilds.current }));
+  }, [echoes, selectedIndex, selectedCharId, roverElements, buildSettings, hasSelectedCharacter]);
+
 
   const currentCharacter = resolveCharacter(selectedCharId);
   const currentIcon = getCharacterIcon(selectedCharId);
 
   const handleSelectCharacter = (id: string) => {
+    if (!isSelectableCharacterId(id)) return;
+    if (hasSelectedCharacter) savedBuilds.current = { ...savedBuilds.current, [selectedCharId]: { echoes, selectedIndex, weapon: buildSettings.weapon } };
+    const saved = savedBuilds.current[id];
     const m = id.match(/^(rover-[mf])-(\w+)$/);
     if (m) {
       const [, baseId, elementRaw] = m;
@@ -123,11 +122,14 @@ function App() {
       setRoverElements((prev) => ({ ...prev, [baseId]: element }));
     }
     const nextType = characterWeaponType(resolveCharacter(id).weaponType);
-    const nextWeaponId = compatibleWeaponId(selectedWeaponId, nextType);
-    if (selectedWeaponId && !nextWeaponId) {
+    const nextWeaponId = compatibleWeaponId(saved ? saved.weapon?.weaponId : selectedWeaponId, nextType);
+    if (!saved && selectedWeaponId && !nextWeaponId) {
       setWeaponNotice('Weapon selection cleared because it is incompatible with the new character.');
-    } else setWeaponNotice('');
-    setBuildSettings(current => reconcileBuildWeapon(current, nextType));
+    } else setWeaponNotice(saved ? 'Saved build restored.' : '');
+    setBuildSettings(current => reconcileBuildWeapon(saved ? { ...current, weapon: saved.weapon } : current, nextType));
+    if (saved) { setEchoes(saved.echoes); setSelectedIndex(saved.selectedIndex); }
+    setHasSelectedCharacter(true);
+    setScanNotice([]);
     setSelectedCharId(id);
     navigate({ type: 'character-changed' });
   };
@@ -154,15 +156,21 @@ function App() {
     return true;
   };
 
+  if (workspace.characterPicker) return <>
+    <CharacterPicker selectedCharId={hasSelectedCharacter ? selectedCharId : null} roverElements={roverElements} onSelect={handleSelectCharacter} />
+    {savingUnavailable && <p role="status" className="saving-notice">Local saving is unavailable. Changes are kept for this visit only.</p>}
+  </>;
+
   return (
     <div className="workspace-shell min-h-screen text-slate-200 font-sans">
       <header className="workspace-header">
         <img src={logoImage} alt="Solaris Nexus" className="h-8 w-auto" />
-        <button ref={characterSwitch} type="button" className="character-switch" onClick={() => navigate({ type: 'open-character' })} aria-haspopup="dialog" aria-label="Change character">
+        <button type="button" className="character-switch" onClick={() => navigate({ type: 'open-character' })} aria-label="Change character">
           <img src={currentIcon} alt="" className="h-11 w-11 rounded-full border border-slate-500 object-cover" />
           <span className="min-w-0 text-left"><strong className="block truncate">{currentCharacter.name}</strong><span className="text-xs text-slate-400">{currentCharacter.element} · {currentCharacter.weaponType} · Change ▾</span></span>
         </button>
       </header>
+      {savingUnavailable && <p role="status" className="saving-notice">Local saving is unavailable. Changes are kept for this visit only.</p>}
       <div className="workspace-layout">
         <nav className="workspace-navigation" aria-label="Character sections">
           {workspaceSections.map(section => <button key={section.id} type="button" aria-current={workspace.section === section.id ? 'page' : undefined}
@@ -183,7 +191,7 @@ function App() {
               <div><span>Echo score</span><strong>{totalScore.toFixed(2)}</strong><p>{tier.label} · {echoes.length} Echo slots</p></div>
             </div>
             <p className="text-sm text-slate-400">Echo score uses the existing Echo weights. Skill levels, chain settings and weapons do not calculate character totals or damage.</p>
-            <p className="text-xs text-slate-500">Build settings are kept while this page is open.</p>
+            <p className="text-xs text-slate-500">Builds are saved on this device unless local saving is unavailable.</p>
             {currentCharacter.reference && <CharacterReferenceDetails key={`reference-${selectedCharId}`} reference={currentCharacter.reference} characterName={currentCharacter.name} />}
           </section>}
           {workspace.section === 'forte' && <SkillBar
@@ -309,15 +317,6 @@ function App() {
           </>}
         </main>
       </div>
-
-      {workspace.characterPicker && (
-        <CharacterPicker
-          selectedCharId={selectedCharId}
-          roverElements={roverElements}
-          onSelect={handleSelectCharacter}
-          onClose={() => { navigate({ type: 'close-character' }); characterSwitch.current?.focus(); }}
-        />
-      )}
 
       {workspace.scanner && (
         <BuildScanner

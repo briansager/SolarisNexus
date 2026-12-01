@@ -13,7 +13,8 @@
     "test:references": "node --test tests/referenceData.test.cjs",
     "test:scanner": "node --test tests/buildScan.test.cjs",
     "test:weapons": "node --test tests/weaponCatalog.test.cjs",
-    "test:navigation": "node --test tests/workspaceNavigation.test.cjs"
+    "test:navigation": "node --test tests/workspaceNavigation.test.cjs",
+    "test:entry": "node --test tests/characterEntry.test.cjs"
   },
   "dependencies": {
     "react": "^18.2.0",

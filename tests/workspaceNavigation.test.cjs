@@ -35,3 +35,12 @@ test('character selection retains the section while closing transient UI; cancel
   }
   assert.deepEqual(plain(reduce(reduce(initial, { type: 'open-scanner' }), { type: 'close-scanner' })), { section: 'echoes', characterPicker: false, scanner: false });
 });
+
+
+test('fresh visits render character selection immediately, before any workspace section', () => {
+  assert.equal(initial.characterPicker, true);
+  assert.equal(initial.scanner, false);
+  const chosen = reduce(initial, { type: 'character-changed' });
+  assert.equal(chosen.characterPicker, false);
+  assert.equal(reduce(chosen, { type: 'open-character' }).characterPicker, true);
+});

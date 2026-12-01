@@ -8,7 +8,7 @@ export const workspaceSections = [
 ] as const;
 export type WorkspaceSection = typeof workspaceSections[number]['id'];
 interface WorkspaceState { section: WorkspaceSection; characterPicker: boolean; scanner: boolean; }
-export const initialWorkspace: WorkspaceState = { section: 'overview', characterPicker: false, scanner: false };
+export const initialWorkspace: WorkspaceState = { section: 'overview', characterPicker: true, scanner: false };
 type WorkspaceAction = { type: 'section'; section: WorkspaceSection } | { type: 'open-character' | 'close-character' | 'character-changed' | 'open-scanner' | 'close-scanner' };
 export function workspaceReducer(state: WorkspaceState, action: WorkspaceAction): WorkspaceState {
   switch (action.type) {
