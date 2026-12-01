@@ -6,10 +6,11 @@ import type { BuildSettings } from './buildSettings';
 import { characterWeaponType } from './weaponSelection';
 import { isSelectableCharacterId, roverElementOrder } from './characterRoster';
 import { baseCharacterId } from './characterIdentity';
-import type { Echo, RoverElement, StatType } from './types';
+import { isAmount } from './echoModel';
+import type { BuildObservation, Echo, RoverElement, StatType } from './types';
 
 export const buildStorageKey = 'solarisnexus.character-builds.v1';
-export interface StoredCharacterBuild { echoes: Echo[]; selectedIndex: number; weapon: BuildSettings['weapon']; }
+export interface StoredCharacterBuild { echoes: Echo[]; selectedIndex: number; weapon: BuildSettings['weapon']; observed?: BuildObservation; }
 export interface BuildLibrary {
   version: 1;
   lastCharacterId: string | null;
@@ -24,16 +25,28 @@ const amount = (value: unknown): value is number => typeof value === 'number' &&
 function normalizeEcho(value: unknown): Echo | undefined {
   if (!record(value)) return;
   const echo = echoDatabase.find(row => row.id === value.echoId);
-  if (!echo || value.cost !== echo.cost || !stat(value.mainStat) || typeof value.setId !== 'string' ||
+  if (!echo || value.cost !== echo.cost || (value.mainStat !== undefined && !stat(value.mainStat)) || typeof value.setId !== 'string' ||
     (value.setId !== '' && !sonataData.some(row => row.id === value.setId)) || !Array.isArray(value.subStats) || value.subStats.length > 5 ||
     !value.subStats.every(row => record(row) && stat(row.type) && amount(row.value)) ||
-    (value.flatAtk !== undefined && !amount(value.flatAtk))) return;
+    (value.flatAtk !== undefined && !amount(value.flatAtk)) ||
+    (value.mainStatValue !== undefined && !amount(value.mainStatValue)) ||
+    (value.secondaryMainStat !== undefined && (!record(value.secondaryMainStat) || !['ATK', 'HP', 'DEF'].includes(String(value.secondaryMainStat.type)) || !amount(value.secondaryMainStat.value)))) return;
   return {
-    echoId: echo.id, cost: echo.cost, setId: value.setId, mainStat: value.mainStat,
+    echoId: echo.id, cost: echo.cost, setId: value.setId, mainStat: value.mainStat as StatType | undefined,
+    ...(isAmount(value.mainStatValue) ? { mainStatValue: value.mainStatValue } : {}),
+    ...(record(value.secondaryMainStat) ? { secondaryMainStat: { type: value.secondaryMainStat.type as 'ATK' | 'HP' | 'DEF', value: value.secondaryMainStat.value as number } } : {}),
     ...(value.flatAtk !== undefined ? { flatAtk: value.flatAtk as number } : {}),
     ...(typeof value.iconId === 'string' && echoDatabase.some(row => row.id === value.iconId) ? { iconId: value.iconId } : {}),
     subStats: value.subStats.map(row => ({ type: row.type as StatType, value: row.value as number })),
   };
+}
+function normalizeObservation(value: Record<string, unknown>): BuildObservation {
+  const result: BuildObservation = {};
+  for (const key of ['characterLevel', 'weaponLevel', 'weaponAscension'] as const) {
+    const number = value[key];
+    if (typeof number === 'number' && Number.isInteger(number) && number >= 0 && number <= (key === 'weaponAscension' ? 6 : 90)) result[key] = number;
+  }
+  return result;
 }
 /** Validate untrusted stored values without touching the underlying saved text. */
 export function normalizeBuildLibrary(value: unknown): BuildLibrary | undefined {
@@ -45,7 +58,7 @@ export function normalizeBuildLibrary(value: unknown): BuildLibrary | undefined 
     if (echoes.some(row => !row)) continue;
     const character = charactersData.find(row => row.id === baseCharacterId(id));
     const weapon = reconcileBuildWeapon(normalizeBuildSettings({ weapon: build.weapon }), characterWeaponType(character?.weaponType ?? '')).weapon;
-    builds[id] = { echoes: echoes as Echo[], selectedIndex: typeof build.selectedIndex === 'number' && Number.isInteger(build.selectedIndex) && build.selectedIndex >= 0 && build.selectedIndex < 5 ? build.selectedIndex : 0, weapon };
+    builds[id] = { echoes: echoes as Echo[], selectedIndex: typeof build.selectedIndex === 'number' && Number.isInteger(build.selectedIndex) && build.selectedIndex >= 0 && build.selectedIndex < 5 ? build.selectedIndex : 0, weapon, ...(record(build.observed) ? { observed: normalizeObservation(build.observed) } : {}) };
   }
   const roverElements: Record<string, RoverElement> = { 'rover-m': 'Aero', 'rover-f': 'Aero' };
   if (record(value.roverElements)) for (const id of ['rover-m', 'rover-f']) {

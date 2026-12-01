@@ -9,13 +9,14 @@ export const workspaceSections = [
 export type WorkspaceSection = typeof workspaceSections[number]['id'];
 interface WorkspaceState { section: WorkspaceSection; characterPicker: boolean; scanner: boolean; }
 export const initialWorkspace: WorkspaceState = { section: 'overview', characterPicker: true, scanner: false };
-type WorkspaceAction = { type: 'section'; section: WorkspaceSection } | { type: 'open-character' | 'close-character' | 'character-changed' | 'open-scanner' | 'close-scanner' };
+type WorkspaceAction = { type: 'section'; section: WorkspaceSection } | { type: 'open-entry-scanner' | 'open-character' | 'close-character' | 'character-changed' | 'open-scanner' | 'close-scanner' };
 export function workspaceReducer(state: WorkspaceState, action: WorkspaceAction): WorkspaceState {
   switch (action.type) {
     case 'section': return { section: action.section, characterPicker: false, scanner: false };
     case 'open-character': return { ...state, characterPicker: true, scanner: false };
     case 'close-character': return { ...state, characterPicker: false };
     case 'character-changed': return { ...state, characterPicker: false, scanner: false };
+    case 'open-entry-scanner': return { ...state, scanner: true };
     case 'open-scanner': return { section: 'echoes', characterPicker: false, scanner: true };
     case 'close-scanner': return { ...state, scanner: false };
   }

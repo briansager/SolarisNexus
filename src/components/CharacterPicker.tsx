@@ -10,10 +10,11 @@ interface Props {
   selectedCharId: string | null;
   roverElements: Record<string, RoverElement>;
   onSelect: (id: string) => void;
+  onScan: () => void;
 }
 
 /** Full-page roster; choosing Rover retains the existing explicit form/gender step. */
-export default function CharacterPicker({ selectedCharId, roverElements, onSelect }: Props) {
+export default function CharacterPicker({ selectedCharId, roverElements, onSelect, onScan }: Props) {
   const [search, setSearch] = useState('');
   const [element, setElement] = useState('All');
   const [roverGender, setRoverGender] = useState<RoverGender | null>(null);
@@ -30,7 +31,7 @@ export default function CharacterPicker({ selectedCharId, roverElements, onSelec
     <header className="roster-brand"><img src={logoImage} alt="Solaris Nexus" /></header>
     <main className="roster-page">
       {!roverGender ? <>
-        <div className="roster-intro"><p className="roster-eyebrow">Your build starts here</p><h1>Choose a character</h1><p>Select a Resonator to open their build workspace.</p></div>
+        <div className="roster-intro"><p className="roster-eyebrow">Your build starts here</p><h1>Choose a character</h1><p>Select a Resonator to open their build workspace.</p><button type="button" className="workspace-action roster-scan" onClick={onScan}>Scan build</button><p className="text-xs">Or import a supported official Discord build card.</p></div>
         <div className="roster-filters">
           <div className="roster-search"><label htmlFor="character-search">Search characters</label><input id="character-search" type="search" placeholder="Search name…" value={search} onChange={event => setSearch(event.target.value)} /><button type="button" className="workspace-action" onClick={reset}>Reset filters</button></div>
           <fieldset><legend>Element</legend><div className="element-filters">

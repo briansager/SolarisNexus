@@ -10,7 +10,6 @@ import { roverVariants } from './roverData';
 import { calculateBuildScore, getActiveSonataSets, getScoreTier } from './scoring';
 import type { Character, Echo, RoverElement } from './types';
 import { sonataData } from './sonataData';
-import { echoDatabase } from './echoData';
 import EchoCard from './components/EchoCard';
 import CharacterPicker from './components/CharacterPicker';
 import BuildScanner from './components/BuildScanner';
@@ -21,8 +20,9 @@ import { getChainLevel, updateChainLevel, getSkillLevels, normalizeBuildSettings
 import { CharacterReferenceDetails } from './components/ReferenceDetails';
 import { characterWeaponType, compatibleWeaponId } from './weaponSelection';
 import logoImage from './assets/logo.png';
-import { applyScanResult, describeScan, validScanPatches } from './buildScan';
-import type { BuildScanResult } from './buildScan';
+import { applyOfficialScan } from './officialBuildScan';
+import type { OfficialBuildScan } from './officialBuildScan';
+import type { BuildObservation } from './types';
 
 const gradeIconModules = import.meta.glob('./assets/gameicons/{S_triple,S_double,S_single,A,B,dash}.png', { eager: true, import: 'default' });
 
@@ -78,9 +78,12 @@ const initialEchoes: Echo[] = [
 function App() {
   const [restored] = useState(loadBuildLibrary);
   const savedBuilds = useRef<Record<string, StoredCharacterBuild>>(restored?.builds ?? Object.create(null));
+  const scanRevision = useRef(0);
+  const renderedScanRevision = scanRevision.current;
   const [hasSelectedCharacter, setHasSelectedCharacter] = useState(!!restored?.lastCharacterId);
   const restoredBuild = restored?.lastCharacterId ? restored.builds[restored.lastCharacterId] : undefined;
   const [echoes, setEchoes] = useState<Echo[]>(restoredBuild?.echoes ?? initialEchoes);
+  const [observed, setObserved] = useState<BuildObservation | undefined>(restoredBuild?.observed);
   const [selectedIndex, setSelectedIndex] = useState<number>(restoredBuild?.selectedIndex ?? 0);
   const [selectedCharId, setSelectedCharId] = useState<string>(restored?.lastCharacterId ?? 'rover-m-aero');
   const [roverElements, setRoverElements] = useState<Record<string, RoverElement>>(restored?.roverElements ?? {
@@ -102,10 +105,11 @@ function App() {
   const [weaponNotice, setWeaponNotice] = useState('');
   const [savingUnavailable, setSavingUnavailable] = useState(false);
   useEffect(() => {
-    if (!hasSelectedCharacter) return;
-    savedBuilds.current = { ...savedBuilds.current, [selectedCharId]: { echoes, selectedIndex, weapon: buildSettings.weapon } };
+    // A pending effect from before Apply must not overwrite the installed snapshot.
+    if (!hasSelectedCharacter || renderedScanRevision !== scanRevision.current) return;
+    savedBuilds.current = { ...savedBuilds.current, [selectedCharId]: { echoes, selectedIndex, weapon: buildSettings.weapon, observed } };
     setSavingUnavailable(!saveBuildLibrary({ version: 1, lastCharacterId: selectedCharId, roverElements, settings: buildSettings, builds: savedBuilds.current }));
-  }, [echoes, selectedIndex, selectedCharId, roverElements, buildSettings, hasSelectedCharacter]);
+  }, [echoes, selectedIndex, selectedCharId, roverElements, buildSettings, hasSelectedCharacter, observed, renderedScanRevision]);
 
 
   const currentCharacter = resolveCharacter(selectedCharId);
@@ -113,7 +117,7 @@ function App() {
 
   const handleSelectCharacter = (id: string) => {
     if (!isSelectableCharacterId(id)) return;
-    if (hasSelectedCharacter) savedBuilds.current = { ...savedBuilds.current, [selectedCharId]: { echoes, selectedIndex, weapon: buildSettings.weapon } };
+    if (hasSelectedCharacter) savedBuilds.current = { ...savedBuilds.current, [selectedCharId]: { echoes, selectedIndex, weapon: buildSettings.weapon, observed } };
     const saved = savedBuilds.current[id];
     const m = id.match(/^(rover-[mf])-(\w+)$/);
     if (m) {
@@ -128,6 +132,7 @@ function App() {
     } else setWeaponNotice(saved ? 'Saved build restored.' : '');
     setBuildSettings(current => reconcileBuildWeapon(saved ? { ...current, weapon: saved.weapon } : current, nextType));
     if (saved) { setEchoes(saved.echoes); setSelectedIndex(saved.selectedIndex); }
+    setObserved(saved?.observed);
     setHasSelectedCharacter(true);
     setScanNotice([]);
     setSelectedCharId(id);
@@ -144,20 +149,27 @@ function App() {
     const newEchoes = [...echoes];
     newEchoes[index] = newEcho;
     setEchoes(newEchoes);
+    setSelectedIndex(index);
   };
 
-  const handleBuildImported = (result: BuildScanResult) => {
-    const patches = validScanPatches(result, echoes);
-    if (!patches.length) return false;
-    setEchoes(current => applyScanResult(current, { echoes: patches }));
-    setSelectedIndex(patches[0].index);
-    setScanNotice(patches.map(describeScan));
-    navigate({ type: 'close-scanner' });
-    return true;
+  const handleBuildImported = (result: OfficialBuildScan) => {
+    const currentBuilds = hasSelectedCharacter ? { ...savedBuilds.current, [selectedCharId]: { echoes, selectedIndex, weapon: buildSettings.weapon, observed } } : savedBuilds.current;
+    const next = applyOfficialScan({ version: 1, lastCharacterId: hasSelectedCharacter ? selectedCharId : null, roverElements, settings: buildSettings, builds: currentBuilds }, result, initialEchoes);
+    const id = next.lastCharacterId!; const build = next.builds[id];
+    scanRevision.current++;
+    savedBuilds.current = next.builds;
+    setSavingUnavailable(!saveBuildLibrary(next));
+    setSelectedCharId(id); setHasSelectedCharacter(true); setEchoes(build.echoes); setSelectedIndex(build.selectedIndex);
+    setObserved(build.observed); setBuildSettings(next.settings); setRoverElements(next.roverElements);
+    setWeaponNotice('Reviewed scan applied. Weapon rank uses your confirmed value, its existing value, or the stated new-selection default.');
+    setScanNotice([`Applied reviewed fields to ${resolveCharacter(id).name}: ${result.echoes.filter(row => row.echoId && !row.skip).length} Echo slots, ${Object.keys(result.skills).length} skill levels, ${Object.values(result.observed).filter(value => value !== undefined).length} displayed level/ascension fields${result.weaponId ? ', weapon selection' : ''}. Unknown settings were kept where compatible; new Echo identities have no borrowed stats.`]);
+    navigate({ type: 'section', section: 'echoes' });
   };
+  const scanner = workspace.scanner ? <BuildScanner previousCharacterName={hasSelectedCharacter ? currentCharacter.name : undefined} onComplete={handleBuildImported} onClose={() => navigate({ type: 'close-scanner' })} /> : null;
 
   if (workspace.characterPicker) return <>
-    <CharacterPicker selectedCharId={hasSelectedCharacter ? selectedCharId : null} roverElements={roverElements} onSelect={handleSelectCharacter} />
+    <CharacterPicker selectedCharId={hasSelectedCharacter ? selectedCharId : null} roverElements={roverElements} onSelect={handleSelectCharacter} onScan={() => navigate({ type: 'open-entry-scanner' })} />
+    {scanner}
     {savingUnavailable && <p role="status" className="saving-notice">Local saving is unavailable. Changes are kept for this visit only.</p>}
   </>;
 
@@ -222,6 +234,7 @@ function App() {
           weaponType={characterWeaponType(currentCharacter.weaponType)}
           notice={weaponNotice}
           onSelect={id => {
+            if (id !== selectedWeaponId) setObserved(current => current ? { ...current, weaponLevel: undefined, weaponAscension: undefined } : undefined);
             const nextId = compatibleWeaponId(id, characterWeaponType(currentCharacter.weaponType));
             setBuildSettings(current => selectBuildWeapon(current, id, characterWeaponType(currentCharacter.weaponType)));
             setWeaponNotice(nextId ? 'Weapon selected. Scores are unchanged.' : 'Weapon selection cleared.');
@@ -230,100 +243,14 @@ function App() {
           {workspace.section === 'echoes' && <>
             <div className="mb-5 flex flex-wrap items-center gap-3"><span className="text-sm text-slate-400">Echo score</span><strong className="text-2xl text-emerald-300">{totalScore.toFixed(2)}</strong><img src={gradeIconSrc} alt={tier.label} className="h-9 w-auto" /></div>
             {scanNotice.length > 0 && <div role="status" className="mb-4 rounded border border-indigo-500 p-3 text-sm"><p>Recognized fields applied — review your build</p><ul className="list-disc pl-5">{scanNotice.map(notice => <li key={notice}>{notice}</li>)}</ul><p>Unrecognized fields still need review.</p></div>}
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-4 flex flex-col gap-3">
-            <h2 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 px-2">
-              Equipped Echoes
-            </h2>
-
-            {echoes.map((echo, index) => {
-              const echoData = echoDatabase.find((e) => e.id === echo.echoId);
-              const isSelected = selectedIndex === index;
-              return (
-                <button
-                  key={index}
-                  aria-pressed={isSelected}
-                  onClick={() => setSelectedIndex(index)}
-                  className={`flex items-center gap-4 p-3 rounded-lg border transition-all text-left
-                    ${
-                      isSelected
-                        ? 'bg-indigo-900/40 border-indigo-500/50 shadow-[0_0_15px_rgba(99,102,241,0.2)]'
-                        : 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-800'
-                    }`}
-                >
-                  <div
-                    className={`w-12 h-12 rounded flex items-center justify-center font-bold text-lg border
-                    ${
-                      echo.cost === 4
-                        ? 'bg-amber-900/30 border-amber-500/50 text-amber-200'
-                        : echo.cost === 3
-                        ? 'bg-blue-900/30 border-blue-500/50 text-blue-200'
-                        : 'bg-emerald-900/30 border-emerald-500/50 text-emerald-200'
-                    }`}
-                  >
-                    {echo.cost}
-                  </div>
-                  <div className="flex-1 overflow-hidden">
-                    <p
-                      className={`text-sm font-bold truncate ${
-                        isSelected ? 'text-white' : 'text-slate-300'
-                      }`}
-                    >
-                      {echoData?.name || 'Unknown Echo'}
-                    </p>
-                    <p className="text-xs text-slate-500 truncate">{echo.mainStat}</p>
-                  </div>
-                </button>
-              );
-            })}
-
-            <div className="mt-4 p-4 rounded-lg bg-slate-800/30 border border-slate-700/30">
-              <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">
-                Active Sonata Sets
-              </h3>
-              <div className="flex flex-col gap-2">
-                {activeSets.map((set) => {
-                  const setData = sonataData.find((s) => s.id === set.setId);
-                  return (
-                    <div key={set.setId} className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-indigo-400"></span>
-                      <span className="text-sm text-indigo-200">
-                        {setData?.name || set.setId}
-                      </span>
-                      <span className="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded ml-auto">
-                        {set.pieces}-pc
-                      </span>
-                    </div>
-                  );
-                })}
-                {activeSets.length === 0 && (
-                  <span className="text-xs text-slate-500 italic">
-                    No active set bonuses
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-8">
-            <EchoCard
-              echo={echoes[selectedIndex]}
-              index={selectedIndex}
-              character={currentCharacter}
-              onChange={handleEchoChange}
-            />
-          </div>
-        </div>
+            {observed && <p className="mb-4 text-xs text-slate-400">Imported reference: {observed.characterLevel !== undefined ? `character Lv. ${observed.characterLevel}` : 'character level unknown'} · {observed.weaponLevel !== undefined ? `weapon Lv. ${observed.weaponLevel}` : 'weapon level unknown'}. These levels do not affect scores.</p>}
+            <div className="equipped-echo-grid">{echoes.map((echo, index) => <EchoCard key={index} echo={echo} index={index} character={currentCharacter} onChange={handleEchoChange} />)}</div>
+            <div className="echo-active-sets" aria-label="Active Sonata sets">{activeSets.map(set => <span key={set.setId}>{sonataData.find(row => row.id === set.setId)?.name ?? set.setId} · {set.pieces}-pc</span>)}</div>
           </>}
         </main>
       </div>
 
-      {workspace.scanner && (
-        <BuildScanner
-          onComplete={handleBuildImported}
-          onClose={() => navigate({ type: 'close-scanner' })}
-        />
-      )}
+      {scanner}
     </div>
   );
 }

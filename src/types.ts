@@ -11,12 +11,18 @@ export interface SubStat {
   value: number;
 }
 
+export interface SecondaryMainStat { type: 'ATK' | 'HP' | 'DEF'; value: number; }
+export interface BuildObservation { characterLevel?: number; weaponLevel?: number; weaponAscension?: number; }
+
 export interface Echo {
   echoId: string;
   iconId?: string; // NEW: Tracks the visual icon match
   cost: 1 | 3 | 4;
   setId: string;
-  mainStat: StatType;
+  mainStat?: StatType;
+  mainStatValue?: number;
+  secondaryMainStat?: SecondaryMainStat;
+  /** Legacy saves/scanners only. New values use secondaryMainStat. */
   flatAtk?: number;
   subStats: SubStat[];
 }

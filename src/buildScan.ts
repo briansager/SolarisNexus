@@ -90,7 +90,8 @@ export function hasRecognizedFields(patch: ScannedEcho): boolean {
     patch.flatAtk !== undefined || Boolean(patch.subStats?.length);
 }
 
-function compatibleMainStat(type: StatType, cost: 1 | 3 | 4): boolean {
+function compatibleMainStat(type: StatType | undefined, cost: 1 | 3 | 4): boolean {
+  if (!type) return false;
   const flat = ['ATK', 'HP', 'DEF'].includes(type);
   return cost === 1 ? flat : !flat;
 }

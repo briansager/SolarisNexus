@@ -1,3 +1,4 @@
+import { secondaryMainStat } from './echoModel';
 import type { Echo, StatWeights } from './types';
 
 export function calculateEchoScore(echo: Echo, weights: StatWeights): number {
@@ -12,7 +13,8 @@ export function calculateEchoScore(echo: Echo, weights: StatWeights): number {
 
   // 3. Add Flat ATK (Cost 3 & 4 base ATK)
   // We use `weights['ATK'] || 0` to satisfy TypeScript strict mode
-  const flatAtkScore = echo.flatAtk ? echo.flatAtk * (weights['ATK'] || 0) : 0;
+  const secondary = secondaryMainStat(echo);
+  const flatAtkScore = secondary?.type === 'ATK' ? secondary.value * (weights['ATK'] || 0) : 0;
 
   return total + subStatScore + flatAtkScore;
 }

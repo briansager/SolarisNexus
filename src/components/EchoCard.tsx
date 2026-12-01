@@ -1,216 +1,76 @@
-import type { Echo, StatType, SubStat, Character } from '../types';
+import { useEffect, useRef, useState } from 'react';
+import type { Echo, StatType, Character } from '../types';
 import { echoDatabase } from '../echoData';
 import { sonataData } from '../sonataData';
 import { calculateEchoScore } from '../scoring';
-import HoverSelect from './HoverSelect';
-
 import { getEchoIcon, getSonataIcon } from '../iconAssets';
+import { allEchoStats, flatStats, isAmount, mainStatOptions, secondaryMainStat, statLabel, statValue } from '../echoModel';
 
-const ALL_STATS: StatType[] = [
-  'ATK', 'ATK%', 'HP', 'HP%', 'DEF', 'DEF%',
-  'Crit Rate', 'Crit DMG', 'Energy Regen', 'Healing Bonus',
-  'Aero DMG Bonus', 'Glacio DMG Bonus', 'Fusion DMG Bonus', 'Electro DMG Bonus', 'Spectro DMG Bonus', 'Havoc DMG Bonus',
-  'Basic Attack DMG Bonus', 'Heavy Attack DMG Bonus', 'Resonance Skill DMG Bonus', 'Resonance Liberation DMG Bonus'
-];
-
-const COST_1_MAIN_STATS: StatType[] = ['ATK', 'HP', 'DEF'];
-
-interface EchoCardProps {
-  echo: Echo;
-  index: number;
-  character: Character;
-  onChange: (index: number, newEcho: Echo) => void;
+interface Props { echo: Echo; index: number; character: Character; showScore?: boolean; onChange: (index: number, echo: Echo) => void; }
+export default function EchoCard({ echo, index, character, onChange, showScore = true }: Props) {
+  const [field, setField] = useState<string | null>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const data = echoDatabase.find(row => row.id === echo.echoId);
+  const secondary = secondaryMainStat(echo);
+  const open = (button: HTMLButtonElement, target: string) => { trigger.current = button; setField(target); };
+  const close = () => { setField(null); trigger.current?.focus(); };
+  return <article className="equipped-echo" aria-label={`Echo slot ${index + 1}: ${data?.name ?? 'Unknown'}`}>
+    <div className="echo-card-top"><span>Slot {index + 1}</span>{showScore && <span className="echo-score">Score {calculateEchoScore(echo, character.weights).toFixed(2)}</span>}<button type="button" className="echo-edit" onClick={event => open(event.currentTarget, 'echo')}>Edit<span className="sr-only"> Echo slot {index + 1}</span></button></div>
+    <div className="echo-art-area"><button className="echo-artwork" type="button" aria-label={`Change Echo in slot ${index + 1}`} onClick={event => open(event.currentTarget, 'echo')}><img src={getEchoIcon(echo.echoId)} alt={data?.name ?? 'Unknown Echo'} /></button>
+      <button type="button" className="echo-set" aria-label={`Slot ${index + 1} Sonata: ${sonataData.find(row => row.id === echo.setId)?.name ?? 'Unknown'}`} onClick={event => open(event.currentTarget, 'set')}><img src={getSonataIcon(echo.setId)} alt="" />{!echo.setId && '?'}</button>
+      <button type="button" className="echo-cost" aria-label={`Slot ${index + 1} cost ${echo.cost}`} onClick={event => open(event.currentTarget, 'cost')}>{echo.cost}</button>
+    </div>
+    <h2>{data?.name ?? 'Unknown Echo'}</h2>
+    <button type="button" className="echo-primary echo-field" aria-label={`Edit slot ${index + 1} primary main stat`} onClick={event => open(event.currentTarget, 'main')}><span>{statLabel(echo.mainStat)}</span><strong>{statValue(echo.mainStat, echo.mainStatValue)}</strong></button>
+    <button type="button" className="echo-secondary echo-field" aria-label={`Edit slot ${index + 1} secondary main stat`} onClick={event => open(event.currentTarget, 'secondary')}><span>{secondary?.type ?? 'Secondary stat'}</span><strong>{secondary?.value ?? 'Unknown'}</strong></button>
+    <div className="echo-substats">{Array.from({ length: 5 }, (_, row) => { const stat = echo.subStats[row]; return <button type="button" className="echo-field" key={row} aria-label={`Edit slot ${index + 1} substat ${row + 1}`} onClick={event => open(event.currentTarget, `sub-${row}`)}><span>{stat ? statLabel(stat.type) : `Substat ${row + 1}`}</span><span>{stat ? statValue(stat.type, stat.value) : 'Unknown'}</span></button>; })}</div>
+    {field && <EchoEditor echo={echo} index={index} initialField={field} onClose={close} onSave={next => { onChange(index, next); close(); }} />}
+  </article>;
 }
 
-export default function EchoCard({ echo, index, character, onChange }: EchoCardProps) {
-  const currentScore = calculateEchoScore(echo, character.weights);
-  const availableEchoes = echoDatabase.filter(e => e.cost === echo.cost);
-  const selectedEchoData = echoDatabase.find(e => e.id === echo.echoId);
-  const validSonataSets = sonataData.filter(set => selectedEchoData?.sonataSets.includes(set.id));
-
-  const echoIconSrc = getEchoIcon(echo.echoId);
-  const sonataIconSrc = getSonataIcon(echo.setId);
-
-  const handleCostChange = (newCostStr: string) => {
-    const newCost = Number(newCostStr) as 1 | 3 | 4;
-    const firstEchoOfCost = echoDatabase.find(e => e.cost === newCost);
-    if (firstEchoOfCost) {
-      onChange(index, { 
-        ...echo, 
-        cost: newCost, 
-        echoId: firstEchoOfCost.id, 
-        setId: firstEchoOfCost.sonataSets[0] || '',
-        mainStat: newCost === 1 ? 'ATK' : 'Crit Rate', 
-        flatAtk: newCost === 1 ? undefined : 100 
-      });
-    }
+function EchoEditor({ echo, index, initialField, onClose, onSave }: { echo: Echo; index: number; initialField: string; onClose: () => void; onSave: (echo: Echo) => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [identity, setIdentity] = useState(echo.echoId);
+  const [cost, setCost] = useState(echo.cost);
+  const [setId, setSetId] = useState(echo.setId);
+  const [main, setMain] = useState<StatType | ''>(echo.mainStat ?? '');
+  const [mainValue, setMainValue] = useState(echo.mainStatValue?.toString() ?? '');
+  const secondary = secondaryMainStat(echo);
+  const [secondaryType, setSecondaryType] = useState(secondary?.type ?? '');
+  const [secondaryValue, setSecondaryValue] = useState(secondary?.value.toString() ?? '');
+  const [rows, setRows] = useState(() => Array.from({ length: 5 }, (_, i) => ({ type: echo.subStats[i]?.type ?? '', value: echo.subStats[i]?.value.toString() ?? '' })));
+  const [error, setError] = useState('');
+  const selected = echoDatabase.find(row => row.id === identity);
+  const updateRow = (row: number, field: 'type' | 'value', value: string) => setRows(current => current.map((item, i) => i === row ? { ...item, [field]: value } : item));
+  useEffect(() => {
+    const overflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    dialog.current?.showModal(); dialog.current?.querySelector<HTMLElement>(`[data-field="${initialField}"]`)?.focus();
+    return () => { document.body.style.overflow = overflow; };
+  }, [initialField]);
+  const save = () => {
+    if (!selected || selected.cost !== cost) { setError('Choose an Echo matching the selected cost.'); return; }
+    const values = [mainValue, secondaryValue, ...rows.map(row => row.value)];
+    if (values.some(value => value.trim() !== '' && !isAmount(Number(value)))) { setError('Enter zero or a positive decimal number, or leave an unknown value blank.'); return; }
+    if ((!main && mainValue.trim() !== '') || (!!secondaryType !== (secondaryValue.trim() !== '')) || rows.some(row => !!row.type !== (row.value.trim() !== ''))) { setError('Choose a type and enter a value together. Leave both empty for unknown data.'); return; }
+    if (main && !mainStatOptions(cost, cost === echo.cost ? echo.mainStat : undefined).includes(main)) { setError('Choose a primary main-stat type compatible with the selected cost.'); return; }
+    if (setId && !selected.sonataSets.includes(setId)) { setError('Choose a compatible Sonata set.'); return; }
+    const next: Echo = { echoId: identity, cost, setId, ...(main ? { mainStat: main } : {}), ...(mainValue.trim() !== '' ? { mainStatValue: Number(mainValue) } : {}), ...(secondaryType && secondaryValue.trim() !== '' ? { secondaryMainStat: { type: secondaryType as 'ATK' | 'HP' | 'DEF', value: Number(secondaryValue) } } : {}), subStats: rows.filter(row => row.type && row.value.trim() !== '').map(row => ({ type: row.type as StatType, value: Number(row.value) })) };
+    onSave(next);
   };
-
-  const handleEchoChange = (newEchoId: string) => {
-    const newEchoData = echoDatabase.find(e => e.id === newEchoId);
-    onChange(index, { ...echo, echoId: newEchoId, setId: newEchoData?.sonataSets[0] || '' });
-  };
-
-  const handleMainStatChange = (newStat: StatType) => onChange(index, { ...echo, mainStat: newStat });
-  const handleFlatAtkChange = (val: string) => onChange(index, { ...echo, flatAtk: parseFloat(val) || 0 });
-
-  const handleSubStatChange = (subIndex: number, field: keyof SubStat, newValue: string | number) => {
-    const newSubStats = [...echo.subStats];
-    newSubStats[subIndex] = { ...newSubStats[subIndex], [field]: newValue };
-    onChange(index, { ...echo, subStats: newSubStats });
-  };
-
-  const mainStatsList = echo.cost === 1 ? COST_1_MAIN_STATS : ALL_STATS.filter(s => !COST_1_MAIN_STATS.includes(s));
-  
-  const echoOptions = availableEchoes.map(e => ({ value: e.id, label: e.name }));
-  const costOptions = [
-    { value: '1', label: 'Cost 1' },
-    { value: '3', label: 'Cost 3' },
-    { value: '4', label: 'Cost 4' }
-  ];
-  const setOptions = validSonataSets.map(s => ({ value: s.id, label: s.name }));
-  const mainStatOptions = mainStatsList.map(s => ({ value: s, label: s }));
-
-  return (
-    <div className="bg-[#1a1f2e] rounded-xl border border-slate-700/50 shadow-2xl overflow-hidden flex flex-col h-full">
-      
-      {/* HEADER */}
-      <div className="bg-[#232938] p-4 border-b border-slate-700/50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div className="flex items-center gap-3">
-          {echoIconSrc ? (
-            <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-700 overflow-hidden flex-shrink-0">
-              <img src={echoIconSrc} alt={selectedEchoData?.name} className="w-full h-full object-cover" />
-            </div>
-          ) : (
-            <div className="w-12 h-12 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center flex-shrink-0 text-slate-500 text-xs">
-              ?
-            </div>
-          )}
-          <div>
-            <h2 className="text-lg font-bold text-amber-100 flex items-center gap-2">
-              <span className="bg-amber-900/50 text-amber-200 px-2 py-0.5 rounded text-xs border border-amber-700/50">
-                COST {echo.cost}
-              </span>
-              {selectedEchoData?.name}
-            </h2>
-          </div>
-        </div>
-        
-        <div className="text-right border-l border-slate-600/50 pl-4">
-          <p className="text-xs text-slate-400 mb-0.5">Echo Score</p>
-          <p className="text-xl font-bold text-green-400 font-mono">{currentScore.toFixed(2)}</p>
-        </div>
-      </div>
-
-      <div className="p-5 flex-1 flex flex-col gap-6">
-        
-        {/* SELECTORS */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label className="text-[10px] text-slate-500 font-bold uppercase tracking-widest block mb-1">Select Echo</label>
-            <HoverSelect value={echo.echoId} options={echoOptions} onChange={handleEchoChange} />
-          </div>
-          <div>
-            <label className="text-[10px] text-slate-500 font-bold uppercase tracking-widest block mb-1">Cost Filter</label>
-            <HoverSelect value={echo.cost.toString()} options={costOptions} onChange={handleCostChange} />
-          </div>
-        </div>
-
-        <div className="flex gap-4">
-          <div className="flex-1">
-            <label className="text-[10px] text-slate-500 font-bold uppercase tracking-widest block mb-1">Main Stat</label>
-            <HoverSelect 
-              value={echo.mainStat} 
-              options={mainStatOptions} 
-              onChange={(val) => handleMainStatChange(val as StatType)} 
-              className="border-amber-700/30 text-amber-100 font-bold" 
-            />
-          </div>
-          
-          {echo.cost !== 1 && (
-            <div className="w-1/3">
-              <label className="text-[10px] text-slate-500 font-bold uppercase tracking-widest block mb-1">Base ATK</label>
-              <input 
-                type="number" 
-                aria-label="Base ATK"
-                value={echo.flatAtk ?? ''}
-                onChange={(e) => handleFlatAtkChange(e.target.value)} 
-                className="w-full bg-[#2a3040] text-sm text-white rounded-md p-2.5 border border-slate-600/50 outline-none focus:border-indigo-400 font-mono text-right" 
-              />
-            </div>
-          )}
-        </div>
-
-        {/* SONATA SELECTION */}
-        <div className="bg-[#151923] p-4 rounded-lg border border-slate-700/50 flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <label className="text-[10px] text-slate-500 font-bold uppercase tracking-widest block">Sonata Effect</label>
-            {sonataIconSrc && (
-               <div className="w-6 h-6 rounded-full overflow-hidden border border-slate-700 opacity-80">
-                 <img src={sonataIconSrc} alt="Sonata Icon" className="w-full h-full object-cover" />
-               </div>
-            )}
-          </div>
-          <HoverSelect value={echo.setId} options={setOptions} onChange={(val) => onChange(index, { ...echo, setId: val })} className="text-indigo-200" />
-          
-          {/* Sonata Icon Quick-Picker */}
-          {validSonataSets.length > 1 && (
-            <div className="mt-2">
-              <label className="text-[10px] text-slate-500 font-bold uppercase tracking-widest block mb-2">Available Sets</label>
-              <div className="flex flex-wrap gap-3">
-                {validSonataSets.map((set) => {
-                  const setIcon = getSonataIcon(set.id);
-                  const isSelected = echo.setId === set.id;
-                  return (
-                    <button
-                      key={set.id}
-                      onClick={() => onChange(index, { ...echo, setId: set.id })}
-                      title={set.name}
-                      className={`w-10 h-10 rounded-full border-2 overflow-hidden transition-all flex-shrink-0 flex items-center justify-center bg-slate-800
-                        ${isSelected ? 'border-indigo-400 scale-110 shadow-[0_0_10px_rgba(99,102,241,0.4)] opacity-100' : 'border-slate-700 opacity-50 hover:opacity-100 hover:scale-105'}`}
-                    >
-                      {setIcon ? (
-                        <img src={setIcon} alt={set.name} className="w-full h-full object-cover" />
-                      ) : (
-                        <span className="text-[10px] text-slate-400 font-bold">{set.name.charAt(0)}</span>
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* SUB STATS */}
-        <div className="mt-2">
-          <div className="flex justify-between items-end mb-2">
-             <label className="text-[10px] text-slate-500 font-bold uppercase tracking-widest block">Sub Stats (5 Max)</label>
-             <span className="text-[10px] text-slate-600 italic">Assumes Echo is +25</span>
-          </div>
-          <div className="bg-[#151923] rounded-lg border border-slate-700/50 divide-y divide-slate-700/30">
-            {echo.subStats.map((stat, i) => (
-              <div key={i} className="flex items-center gap-2 p-2 hover:bg-[#1f2433] transition-colors">
-                <span className="text-slate-500 text-xs w-4 text-center">+</span>
-                <select aria-label={`Substat ${i + 1} type`} value={stat.type} onChange={(e) => handleSubStatChange(i, 'type', e.target.value)} className="flex-1 bg-transparent text-sm text-slate-300 outline-none cursor-pointer appearance-none">
-                  {ALL_STATS.map(s => <option key={s} value={s} className="bg-[#1a1f2e]">{s}</option>)}
-                </select>
-                <div className="flex items-center bg-[#2a3040] rounded border border-slate-600/50 focus-within:border-indigo-400 w-24">
-                  <input 
-                    type="number" 
-                    step="0.1" 
-                    aria-label={`Substat ${i + 1} value`}
-                    value={stat.value} 
-                    onChange={(e) => handleSubStatChange(i, 'value', parseFloat(e.target.value) || 0)} 
-                    className="w-full bg-transparent text-sm p-1.5 text-right font-mono text-white outline-none" 
-                  />
-                  <span className="text-slate-500 text-xs px-2">%</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+  return <dialog ref={dialog} className="echo-editor" aria-labelledby={`echo-editor-${index}`} onCancel={event => { event.preventDefault(); event.stopPropagation(); onClose(); }}>
+    <div className="editor-heading"><h2 id={`echo-editor-${index}`}>Edit Echo slot {index + 1}</h2><button type="button" className="workspace-action" onClick={onClose}>Cancel</button></div>
+    <p className="text-xs text-slate-400 my-3">Changes apply only after Save. Blank values remain unknown. Percentage stat types keep their % units; ATK, HP and DEF without % are flat.</p>
+    <div className="echo-editor-grid">
+      <label>Cost<select data-field="cost" aria-label="Echo cost" value={cost} onChange={event => { setCost(Number(event.target.value) as Echo['cost']); setIdentity(''); setSetId(''); setMain(''); setMainValue(''); }}>{[1, 3, 4].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
+      <label>Echo identity<select data-field="echo" aria-label="Echo identity" value={identity} onChange={event => { const next = echoDatabase.find(row => row.id === event.target.value); setIdentity(event.target.value); if (!next?.sonataSets.includes(setId)) setSetId(''); }}><option value="">Choose Echo</option>{echoDatabase.filter(row => row.cost === cost).map(row => <option value={row.id} key={row.id}>{row.name}</option>)}</select></label>
+      <label className="editor-wide">Sonata set<select data-field="set" aria-label="Sonata set" value={setId} onChange={event => setSetId(event.target.value)}><option value="">Unknown / no set selected</option>{sonataData.filter(row => selected?.sonataSets.includes(row.id)).map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label>
+      <label>Primary main-stat type<select data-field="main" aria-label="Primary main-stat type" value={main} onChange={event => setMain(event.target.value as StatType | '')}><option value="">Unknown</option>{mainStatOptions(cost, cost === echo.cost ? echo.mainStat : undefined).map(type => <option key={type}>{type}</option>)}</select></label>
+      <label>Primary main-stat value<input aria-label="Primary main-stat value" inputMode="decimal" value={mainValue} onChange={event => setMainValue(event.target.value)} /></label>
+      <label>Secondary flat main-stat type<select data-field="secondary" aria-label="Secondary main-stat type" value={secondaryType} onChange={event => setSecondaryType(event.target.value)}><option value="">Unknown</option>{flatStats.map(type => <option key={type}>{type}</option>)}</select></label>
+      <label>Secondary flat main-stat value<input aria-label="Secondary main-stat value" inputMode="decimal" value={secondaryValue} onChange={event => setSecondaryValue(event.target.value)} /></label>
+      {rows.map((row, i) => <div className="editor-stat-row editor-wide" key={i}><label>Substat {i + 1} type<select data-field={`sub-${i}`} aria-label={`Substat ${i + 1} type`} value={row.type} onChange={event => updateRow(i, 'type', event.target.value)}><option value="">Unknown</option>{allEchoStats.map(type => <option key={type}>{type}</option>)}</select></label><label>Value<input aria-label={`Substat ${i + 1} value`} inputMode="decimal" value={row.value} onChange={event => updateRow(i, 'value', event.target.value)} /></label></div>)}
     </div>
-  );
+    {error && <p role="alert" className="my-3 text-sm text-red-300">{error}</p>}
+    <div className="editor-footer"><button type="button" className="workspace-action" onClick={onClose}>Cancel changes</button><button type="button" className="workspace-action" onClick={save}>Save Echo</button></div>
+  </dialog>;
 }

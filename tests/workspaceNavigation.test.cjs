@@ -44,3 +44,10 @@ test('fresh visits render character selection immediately, before any workspace 
   assert.equal(chosen.characterPicker, false);
   assert.equal(reduce(chosen, { type: 'open-character' }).characterPicker, true);
 });
+
+
+test('entry scanning preserves the roster until a reviewed result is applied; cancellation stays on the roster',()=>{
+  const scanning=reduce(initial,{type:'open-entry-scanner'});assert.equal(scanning.characterPicker,true);assert.equal(scanning.scanner,true);
+  const cancelled=reduce(scanning,{type:'close-scanner'});assert.equal(cancelled.characterPicker,true);assert.equal(cancelled.scanner,false);
+  const applied=reduce(scanning,{type:'section',section:'echoes'});assert.equal(applied.characterPicker,false);assert.equal(applied.section,'echoes');assert.equal(applied.scanner,false);
+});
