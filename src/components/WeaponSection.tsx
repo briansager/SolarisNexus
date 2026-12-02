@@ -1,3 +1,5 @@
+import { checkpointKey, weaponCheckpoint } from '../weaponProgression';
+import type { BuildObservation } from '../types';
 import { useEffect, useRef, useState } from 'react';
 import { getWeapon, weaponTypes } from '../weaponData';
 import type { WeaponType } from '../weaponData';
@@ -16,6 +18,8 @@ function Artwork({ src, size = 'h-12 w-12' }: { src?: string; size?: string }) {
 }
 
 interface Props {
+  observed?: BuildObservation;
+  onCheckpointChange?: (key: string) => void;
   selectedId: string | null;
   rank: number | null;
   onRankChange: (rank: number) => void;
@@ -24,9 +28,10 @@ interface Props {
   onSelect: (id: string | null) => void;
 }
 
-export default function WeaponSection({ selectedId, weaponType, notice, rank, onRankChange, onSelect }: Props) {
+export default function WeaponSection({ selectedId, weaponType, notice, rank, onRankChange, onSelect, observed, onCheckpointChange }: Props) {
   const [open, setOpen] = useState(false);
   const selected = selectedId ? getWeapon(selectedId) : undefined;
+  const checkpoint = weaponCheckpoint(selectedId, observed?.weaponLevel, observed?.weaponAscension);
   return <section aria-labelledby="weapon-heading" className="mb-6 rounded-lg border border-slate-700 bg-slate-800/50 p-3">
     <div className="flex flex-wrap items-center gap-3">
       <Artwork key={selectedId ?? weaponType} size="h-36 w-36 sm:h-48 sm:w-48" src={selected ? getWeaponIcon(selected.id) : weaponType ? getWeaponTypeIcon(weaponType) : undefined} />
@@ -41,13 +46,23 @@ export default function WeaponSection({ selectedId, weaponType, notice, rank, on
     </div>
     {selected && <>
       <label className="mt-3 flex items-center gap-3 text-sm text-slate-300">Weapon Rank
-        <select value={rank ?? 1} onChange={event => onRankChange(Number(event.target.value))} className="min-h-11 rounded border border-slate-600 bg-slate-900 px-3 text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
-          {[1, 2, 3, 4, 5].map(value => <option value={value} key={value}>Rank {value}</option>)}
+        <select value={rank ?? ''} onChange={event => onRankChange(Number(event.target.value))} className="min-h-11 rounded border border-slate-600 bg-slate-900 px-3 text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
+          {rank === null && <option value="">Unknown — select rank</option>}{[1, 2, 3, 4, 5].map(value => <option value={value} key={value}>Rank {value}</option>)}
         </select>
       </label>
-      <WeaponPassiveDetails reference={selected.reference} rank={rank ?? 1} />
+      {selected.reference ? <div className="my-3 text-sm">
+        <label className="block">Weapon level / ascension checkpoint
+          <select aria-label="Weapon level and ascension checkpoint" className={`${control} mt-2 block max-w-full bg-slate-900`} value={checkpoint ? checkpointKey(checkpoint) : ''} onChange={event => onCheckpointChange?.(event.target.value)}>
+            <option value="">Unknown / no supported checkpoint selected</option>
+            {selected.reference.checkpoints.map(row => <option key={checkpointKey(row)} value={checkpointKey(row)}>Lv. {row.level}/{row.levelCap} · Phase {row.ascension}</option>)}
+          </select>
+        </label>
+        {checkpoint ? <p className="mt-2 text-amber-100">Base ATK {checkpoint.baseAtk} · Crit. Rate {checkpoint.critRatePercent}%</p> : <p className="mt-2 text-slate-400">{observed?.weaponLevel !== undefined ? `Imported Lv. ${observed.weaponLevel}; phase ${observed.weaponAscension ?? 'unknown'}. ` : ''}No matching checkpoint selected; stats remain unknown.</p>}
+        <p className="mt-1 text-xs text-slate-400">Only supplied checkpoints are supported. Level, ascension phase, and rank are independent. No interpolation.</p>
+      </div> : <p className="mt-3 text-sm text-slate-400">Level/ascension statistics unavailable for this weapon.{observed?.weaponLevel !== undefined ? ` Imported level: ${observed.weaponLevel}; phase: ${observed.weaponAscension ?? 'unknown'}.` : ''}</p>}
+      {rank === null ? <p className="text-sm text-amber-200">Rank unknown. Choose a rank to show its passive values.</p> : <WeaponPassiveDetails reference={selected.reference} rank={rank} />}
     </>}
-    {selected?.reference && <WeaponReferenceDetails key={selected.id} reference={selected.reference} name={selected.name} selectedRank={rank ?? 1} />}
+    {selected?.reference && <WeaponReferenceDetails key={selected.id} reference={selected.reference} name={selected.name} selectedRank={rank ?? undefined} />}
     {!weaponType && <p className="mt-2 text-xs text-amber-200">Compatibility unverified for this character.</p>}
     <p className="mt-2 text-xs text-slate-400">Catalog selection only. Weapons do not affect scores or character totals.</p>
     <p role="status" className="text-sm text-indigo-200">{notice}</p>

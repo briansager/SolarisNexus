@@ -162,7 +162,7 @@ export async function recognizeOfficialCard(image: HTMLImageElement, control: Re
     }
   }
   control.progress('parsing', 100); check();
-  result.notes.push('Weapon rank is not displayed as a rank on this layout. An unchanged weapon keeps its rank; a new selection starts at Rank 1 unless you enter a rank.');
+  result.notes.push('Weapon rank is not displayed as a rank on this layout. An unchanged weapon keeps its rank; a new scanned weapon keeps rank unknown until you confirm it.');
   result.notes.push('Chain activation and weapon ascension indicators could not be reliably distinguished. They remain unknown unless you confirm them.');
   if (!result.characterId) result.notes.push('Choose the character/form before applying.');
   return result;

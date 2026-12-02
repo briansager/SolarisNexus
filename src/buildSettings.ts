@@ -15,7 +15,7 @@ export type SkillLevels = Readonly<Record<SkillTrackId, number>>;
 export interface BuildSettings {
   readonly chainLevels: Readonly<Record<string, number>>;
   readonly skillLevels: Readonly<Record<string, SkillLevels>>;
-  readonly weapon: { readonly weaponId: string; readonly rank: number } | null;
+  readonly weapon: { readonly weaponId: string; readonly rank: number | null } | null;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -45,7 +45,7 @@ export function normalizeBuildSettings(value: unknown): BuildSettings {
   }
   const selected = isRecord(record.weapon) ? record.weapon : {};
   const weaponId = compatibleWeaponId(selected.weaponId, undefined);
-  return { skillLevels, chainLevels, weapon: weaponId ? { weaponId, rank: normalizeWeaponRank(selected.rank) } : null };
+  return { skillLevels, chainLevels, weapon: weaponId ? { weaponId, rank: selected.rank === null ? null : normalizeWeaponRank(selected.rank) } : null };
 }
 
 export function getSkillLevels(settings: BuildSettings, characterId: string): SkillLevels {
@@ -81,7 +81,7 @@ export function scalingForLevel(action: ReferenceAction, level: number): string 
 }
 
 export const passiveForRank = (reference: WeaponReference | undefined, rank: unknown) =>
-  reference?.passive.ranks.find(row => row.rank === normalizeWeaponRank(rank));
+  rank === null ? undefined : reference?.passive.ranks.find(row => row.rank === normalizeWeaponRank(rank));
 
 
 export const normalizeChainLevel = (value: unknown): number =>
@@ -95,6 +95,8 @@ export function updateChainLevel(settings: BuildSettings, characterId: string, v
 /** Replacement text takes precedence; base text stays available for inactive reference only. */
 export function skillPresentation(reference: CharacterReference | undefined, skillId: string, chainLevel: number) {
   const base = reference?.skills.find(skill => skill.id === skillId);
-  const replacement = reference?.chain?.find(node => node.sequence <= normalizeChainLevel(chainLevel) && node.replacesSkillId === skillId && node.replacementDescriptions);
+  const replacement = reference?.chain?.filter(node => node.sequence <= normalizeChainLevel(chainLevel) && node.replacesSkillId === skillId && node.replacementDescriptions).sort((a, b) => b.sequence - a.sequence)[0];
   return { base, descriptions: replacement?.replacementDescriptions ?? base?.descriptions ?? [], replacement };
 }
+
+export const activeChainSequences = (level: unknown): number[] => Array.from({ length: normalizeChainLevel(level) }, (_, i) => i + 1);

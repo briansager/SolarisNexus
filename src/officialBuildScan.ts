@@ -1,3 +1,4 @@
+import { validateWeaponObservation, weaponCheckpoint, hasWeaponCheckpoints } from './weaponProgression';
 import { charactersData } from './data';
 import { weaponCatalog } from './weaponData';
 import { echoDatabase } from './echoData';
@@ -113,6 +114,7 @@ export function applyOfficialScan(library: BuildLibrary, scan: OfficialBuildScan
     const type = characterWeaponType(character?.weaponType ?? '');
     if (!compatibleWeaponId(scan.weaponId, type)) throw new Error('The selected weapon is incompatible with the confirmed character.');
     settings = selectBuildWeapon(settings, scan.weaponId, type);
+    if (scan.weaponId !== previous?.weapon?.weaponId && scan.weaponRank === undefined && settings.weapon) settings = { ...settings, weapon: { ...settings.weapon, rank: null } };
     if (scan.weaponRank !== undefined) {
       if (!Number.isInteger(scan.weaponRank) || scan.weaponRank < 1 || scan.weaponRank > 5) throw new Error('Choose a weapon rank from 1 through 5, or leave it unknown.');
       settings = updateWeaponRank(settings, scan.weaponRank);
@@ -126,6 +128,8 @@ export function applyOfficialScan(library: BuildLibrary, scan: OfficialBuildScan
     if (!Number.isInteger(value) || value < (key === 'weaponAscension' ? 0 : 1) || value > (key === 'weaponAscension' ? 6 : 90)) throw new Error('Enter a valid displayed level or ascension, or leave it unknown.');
     if (key === 'characterLevel' || scan.weaponId) observed[key] = value;
   }
+  if (scan.weaponId && hasWeaponCheckpoints(scan.weaponId) && scan.observed.weaponAscension === undefined && observed.weaponAscension !== undefined && !weaponCheckpoint(scan.weaponId, observed.weaponLevel, observed.weaponAscension)) delete observed.weaponAscension;
+  if (scan.weaponId) validateWeaponObservation(scan.weaponId, observed);
   const roverElements = { ...library.roverElements };
   const rover = id.match(/^(rover-[mf])-(.+)$/);
   if (rover) { const element = roverElementOrder.find(value => value.toLowerCase() === rover[2]); if (element) roverElements[rover[1]] = element; }

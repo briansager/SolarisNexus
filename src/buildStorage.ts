@@ -44,7 +44,7 @@ function normalizeObservation(value: Record<string, unknown>): BuildObservation 
   const result: BuildObservation = {};
   for (const key of ['characterLevel', 'weaponLevel', 'weaponAscension'] as const) {
     const number = value[key];
-    if (typeof number === 'number' && Number.isInteger(number) && number >= 0 && number <= (key === 'weaponAscension' ? 6 : 90)) result[key] = number;
+    if (typeof number === 'number' && Number.isInteger(number) && number >= (key === 'weaponAscension' ? 0 : 1) && number <= (key === 'weaponAscension' ? 6 : 90)) result[key] = number;
   }
   return result;
 }

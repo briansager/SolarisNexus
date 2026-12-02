@@ -79,7 +79,7 @@ test('reviewed full build applies to the detected character in one immutable sna
   assert.deepEqual(plain(before),copy);
   assert.deepEqual(plain(next.builds.aemeath.echoes.map(row=>row.echoId)),result.echoes.map(row=>row.echoId));
   assert.deepEqual(plain(next.builds.aemeath.echoes.map(row=>row.secondaryMainStat)),result.echoes.map(row=>row.secondaryMainStat));
-  assert.equal(next.builds.aemeath.weapon.rank,1); // Explicit new-selection default, not recognized rarity.
+  assert.equal(next.builds.aemeath.weapon.rank,null); // An unrecognized new rank stays unknown.
   assert.equal(settings.getSkillLevels(next.settings,'hsin')['resonance-skill'],2);
   assert.deepEqual(Object.values(settings.getSkillLevels(next.settings,'aemeath')),[10,10,10,10,10]);
   assert.equal(settings.getChainLevel(next.settings,'aemeath'),0); // Unset default, never inferred from six decorations.

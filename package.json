@@ -15,7 +15,8 @@
     "test:weapons": "node --test tests/weaponCatalog.test.cjs",
     "test:navigation": "node --test tests/workspaceNavigation.test.cjs",
     "test:entry": "node --test tests/characterEntry.test.cjs",
-    "test:official-scan": "node --test tests/officialBuildScan.test.cjs"
+    "test:official-scan": "node --test tests/officialBuildScan.test.cjs",
+    "test:history": "node --test tests/importHistory.test.cjs"
   },
   "dependencies": {
     "react": "^18.2.0",

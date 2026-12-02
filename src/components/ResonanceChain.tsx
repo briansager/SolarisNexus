@@ -1,12 +1,13 @@
+import { activeChainSequences } from '../buildSettings';
 import { useEffect, useId, useRef, useState } from 'react';
-import type { CharacterReference } from '../referenceTypes';
+import type { CharacterReference, ResonanceChainNode } from '../referenceTypes';
 import { getChainNodeIcon } from '../characterReferenceAssets';
 
 const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300';
 interface Props {
   characterId: string;
   characterName: string;
-  reference: CharacterReference;
+  reference?: CharacterReference;
   level: number;
   onChange: (level: number) => void;
 }
@@ -17,11 +18,11 @@ export default function ResonanceChain({ characterId, characterName, reference, 
   const trigger = useRef<HTMLButtonElement | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const id = useId();
-  const node = reference.chain?.find(row => row.sequence === inspected);
+  const nodes: readonly ResonanceChainNode[] = reference?.chain?.length ? reference.chain : Array.from({length:6}, (_, i) => ({sequence:(i + 1) as ResonanceChainNode['sequence'],id:`unavailable-${i + 1}`,name:'Description unavailable',descriptions:['No character-specific sequence description or artwork is supplied. The selected chain level is stored as a setting only.']}));
+  const node = nodes.find(row => row.sequence === inspected);
   useEffect(() => { if (inspected !== null) heading.current?.focus(); }, [inspected]);
   const close = () => { setInspected(null); trigger.current?.focus(); };
-  const base = reference.skills.find(skill => skill.id === node?.replacesSkillId);
-  if (!reference.chain?.length) return null;
+  const base = reference?.skills.find(skill => skill.id === node?.replacesSkillId);
   return <section aria-label="Resonance Chain" className="mb-4 rounded-lg border border-slate-700 bg-slate-950/50 p-3">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="text-xs font-semibold uppercase tracking-widest text-slate-400">Resonance Chain</h2>
@@ -34,9 +35,9 @@ export default function ResonanceChain({ characterId, characterName, reference, 
     </div>
     <p role="status" className="my-2 text-xs text-slate-400">{level === 0 ? 'S0 — no active nodes.' : `S${level} — nodes 1 through ${level} active.`} Reference settings only; scores are unchanged.</p>
     <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
-      {reference.chain.map(row => {
+      {nodes.map(row => {
         const icon = getChainNodeIcon(characterId, row.id);
-        const active = row.sequence <= level;
+        const active = activeChainSequences(level).includes(row.sequence);
         return <div key={row.id} className="flex flex-col items-center">
           <button type="button" aria-label={`Inspect S${row.sequence}: ${row.name}`} aria-describedby={`${id}-${row.sequence}`} aria-expanded={inspected === row.sequence}
             className={`flex h-16 w-16 items-center justify-center rounded-full border ${active ? 'border-amber-300 bg-amber-950/40' : 'border-slate-600 bg-slate-900 opacity-60'} ${focus}`}

@@ -1,8 +1,14 @@
+import { readGuestDocument } from './buildProvider';
+import { useBuildRepository } from './useBuildRepository';
+import BuildHistoryPanel from './components/BuildHistoryPanel';
+import { planDirectImport } from './directImport';
+import { setWeaponCheckpoint } from './weaponProgression';
+import type { BuildLibrary } from './buildStorage';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { initialWorkspace, workspaceReducer, workspaceSections } from './workspaceNavigation';
 import { getWeapon } from './weaponData';
 import { getCharacterIcon } from './characterAssets';
-import { loadBuildLibrary, saveBuildLibrary } from './buildStorage';
+import { loadBuildLibrary } from './buildStorage';
 import type { StoredCharacterBuild } from './buildStorage';
 import { isSelectableCharacterId } from './characterRoster';
 import { charactersData } from './data';
@@ -76,7 +82,8 @@ const initialEchoes: Echo[] = [
 ];
 
 function App() {
-  const [restored] = useState(loadBuildLibrary);
+  const [boot] = useState(() => { try { return { document: readGuestDocument(window.localStorage), error: '' }; } catch (cause) { return { document: null, error: cause instanceof Error ? cause.message : 'Saved builds could not be read.' }; } });
+  const [restored] = useState(() => boot.document?.library ?? loadBuildLibrary());
   const savedBuilds = useRef<Record<string, StoredCharacterBuild>>(restored?.builds ?? Object.create(null));
   const scanRevision = useRef(0);
   const renderedScanRevision = scanRevision.current;
@@ -99,17 +106,19 @@ function App() {
     sectionHeading.current?.focus();
   }, [workspace.section, workspace.characterPicker, selectedCharId]);
   const [scanNotice, setScanNotice] = useState<string[]>([]);
+  const [lastScan, setLastScan] = useState<OfficialBuildScan | null>(null);
+  const [detailsScan, setDetailsScan] = useState<OfficialBuildScan | null>(null);
 
   const [buildSettings, setBuildSettings] = useState(() => restored ? { ...restored.settings, weapon: restoredBuild?.weapon ?? null } : normalizeBuildSettings(undefined));
   const selectedWeaponId = buildSettings.weapon?.weaponId ?? null;
   const [weaponNotice, setWeaponNotice] = useState('');
-  const [savingUnavailable, setSavingUnavailable] = useState(false);
+  const repository = useBuildRepository(boot.document, { version: 1, lastCharacterId: restored?.lastCharacterId ?? null, roverElements, settings: buildSettings, builds: savedBuilds.current }, boot.error);
   useEffect(() => {
     // A pending effect from before Apply must not overwrite the installed snapshot.
     if (!hasSelectedCharacter || renderedScanRevision !== scanRevision.current) return;
     savedBuilds.current = { ...savedBuilds.current, [selectedCharId]: { echoes, selectedIndex, weapon: buildSettings.weapon, observed } };
-    setSavingUnavailable(!saveBuildLibrary({ version: 1, lastCharacterId: selectedCharId, roverElements, settings: buildSettings, builds: savedBuilds.current }));
-  }, [echoes, selectedIndex, selectedCharId, roverElements, buildSettings, hasSelectedCharacter, observed, renderedScanRevision]);
+    repository.save({ version: 1, lastCharacterId: selectedCharId, roverElements, settings: buildSettings, builds: savedBuilds.current }, 'manual', selectedCharId);
+  }, [echoes, selectedIndex, selectedCharId, roverElements, buildSettings, hasSelectedCharacter, observed, renderedScanRevision, repository.save]);
 
 
   const currentCharacter = resolveCharacter(selectedCharId);
@@ -152,25 +161,38 @@ function App() {
     setSelectedIndex(index);
   };
 
-  const handleBuildImported = (result: OfficialBuildScan) => {
-    const currentBuilds = hasSelectedCharacter ? { ...savedBuilds.current, [selectedCharId]: { echoes, selectedIndex, weapon: buildSettings.weapon, observed } } : savedBuilds.current;
-    const next = applyOfficialScan({ version: 1, lastCharacterId: hasSelectedCharacter ? selectedCharId : null, roverElements, settings: buildSettings, builds: currentBuilds }, result, initialEchoes);
-    const id = next.lastCharacterId!; const build = next.builds[id];
+  const installLibrary = (library: BuildLibrary) => {
+    const id = library.lastCharacterId;
+    const build = id ? library.builds[id] : undefined;
     scanRevision.current++;
-    savedBuilds.current = next.builds;
-    setSavingUnavailable(!saveBuildLibrary(next));
-    setSelectedCharId(id); setHasSelectedCharacter(true); setEchoes(build.echoes); setSelectedIndex(build.selectedIndex);
-    setObserved(build.observed); setBuildSettings(next.settings); setRoverElements(next.roverElements);
-    setWeaponNotice('Reviewed scan applied. Weapon rank uses your confirmed value, its existing value, or the stated new-selection default.');
-    setScanNotice([`Applied reviewed fields to ${resolveCharacter(id).name}: ${result.echoes.filter(row => row.echoId && !row.skip).length} Echo slots, ${Object.keys(result.skills).length} skill levels, ${Object.values(result.observed).filter(value => value !== undefined).length} displayed level/ascension fields${result.weaponId ? ', weapon selection' : ''}. Unknown settings were kept where compatible; new Echo identities have no borrowed stats.`]);
-    navigate({ type: 'section', section: 'echoes' });
+    savedBuilds.current = library.builds;
+    setSelectedCharId(id ?? 'rover-m-aero'); setHasSelectedCharacter(!!id);
+    setEchoes(build?.echoes ?? initialEchoes); setSelectedIndex(build?.selectedIndex ?? 0);
+    setObserved(build?.observed); setBuildSettings({ ...library.settings, weapon: build?.weapon ?? null }); setRoverElements(library.roverElements);
+    navigate(id ? { type: 'section', section: 'echoes' } : { type: 'open-character' });
   };
-  const scanner = workspace.scanner ? <BuildScanner previousCharacterName={hasSelectedCharacter ? currentCharacter.name : undefined} onComplete={handleBuildImported} onClose={() => navigate({ type: 'close-scanner' })} /> : null;
+  const handleBuildImported = (result: OfficialBuildScan, automatic = false): boolean => {
+    const currentBuilds = hasSelectedCharacter ? { ...savedBuilds.current, [selectedCharId]: { echoes, selectedIndex, weapon: buildSettings.weapon, observed } } : savedBuilds.current;
+    const before: BuildLibrary = { version: 1, lastCharacterId: hasSelectedCharacter ? selectedCharId : null, roverElements, settings: buildSettings, builds: currentBuilds };
+    const plan = planDirectImport(result, before);
+    if (automatic && (plan.requiresIdentity || !plan.usable)) return false;
+    const confirmed = automatic ? plan.scan : result;
+    const next = applyOfficialScan(before, confirmed, initialEchoes);
+    repository.save(next, 'screenshot-import', next.lastCharacterId!, before);
+    installLibrary(next); setLastScan(result); setDetailsScan(null);
+    setWeaponNotice('Imported weapon fields applied. Unknown scanned rank is kept unknown for a new weapon; existing rank is preserved.');
+    setScanNotice([`Build imported for ${resolveCharacter(next.lastCharacterId!).name}. ${confirmed.echoes.filter(row => row.echoId && !row.skip).length} Echo slots updated.`, ...plan.attention]);
+    return true;
+  };
+  const undoImport = () => { try { installLibrary(repository.undo()); setScanNotice(['Import undone. The pre-import character snapshot was restored.']); setLastScan(null); } catch (cause) { setScanNotice([cause instanceof Error ? cause.message : 'Undo failed.']); } };
+  const restoreBuild = (id: string) => { try { installLibrary(repository.restore(id)); setScanNotice(['Saved revision restored as a new revision.']); setLastScan(null); } catch (cause) { setScanNotice([cause instanceof Error ? cause.message : 'Restore failed.']); } };
+  const storagePanel = <BuildHistoryPanel document={repository.document} status={repository.status} error={repository.error} onUndo={undoImport} onRestore={restoreBuild} onExport={repository.exportRecovery} />;
+  const scanner = workspace.scanner ? <BuildScanner initialScan={detailsScan} previousCharacterName={hasSelectedCharacter ? currentCharacter.name : undefined} onComplete={handleBuildImported} onClose={() => { setDetailsScan(null); navigate({ type: 'close-scanner' }); }} /> : null;
 
   if (workspace.characterPicker) return <>
-    <CharacterPicker selectedCharId={hasSelectedCharacter ? selectedCharId : null} roverElements={roverElements} onSelect={handleSelectCharacter} onScan={() => navigate({ type: 'open-entry-scanner' })} />
+    <CharacterPicker selectedCharId={hasSelectedCharacter ? selectedCharId : null} roverElements={roverElements} onSelect={handleSelectCharacter} onScan={() => { setDetailsScan(null); navigate({ type: 'open-entry-scanner' }); }} />
     {scanner}
-    {savingUnavailable && <p role="status" className="saving-notice">Local saving is unavailable. Changes are kept for this visit only.</p>}
+    {storagePanel}
   </>;
 
   return (
@@ -182,7 +204,7 @@ function App() {
           <span className="min-w-0 text-left"><strong className="block truncate">{currentCharacter.name}</strong><span className="text-xs text-slate-400">{currentCharacter.element} · {currentCharacter.weaponType} · Change ▾</span></span>
         </button>
       </header>
-      {savingUnavailable && <p role="status" className="saving-notice">Local saving is unavailable. Changes are kept for this visit only.</p>}
+      {storagePanel}
       <div className="workspace-layout">
         <nav className="workspace-navigation" aria-label="Character sections">
           {workspaceSections.map(section => <button key={section.id} type="button" aria-current={workspace.section === section.id ? 'page' : undefined}
@@ -194,11 +216,11 @@ function App() {
         <main className="workspace-main">
           <div className="workspace-title"><div><p className="text-xs uppercase tracking-widest text-slate-400">{currentCharacter.name}</p>
             <h1 ref={sectionHeading} tabIndex={-1} className="text-2xl font-semibold outline-none">{workspaceSections.find(section => section.id === workspace.section)?.label}</h1></div>
-            {workspace.section === 'echoes' && <button type="button" className="workspace-action" onClick={() => navigate({ type: 'open-scanner' })}>Import Build</button>}
+            {workspace.section === 'echoes' && <button type="button" className="workspace-action" onClick={() => { setDetailsScan(null); navigate({ type: 'open-scanner' }); }}>Import Build</button>}
           </div>
           {workspace.section === 'overview' && <section aria-label="Build overview" className="space-y-5">
             <div className="overview-grid">
-              <div><span>Weapon</span><strong>{selectedWeaponId ? getWeapon(selectedWeaponId)?.name : 'No weapon selected'}</strong><p>{buildSettings.weapon ? `Rank ${buildSettings.weapon.rank}` : 'Choose a weapon in Weapon'}</p></div>
+              <div><span>Weapon</span><strong>{selectedWeaponId ? getWeapon(selectedWeaponId)?.name : 'No weapon selected'}</strong><p>{buildSettings.weapon ? `Rank ${buildSettings.weapon.rank ?? 'unknown'}` : 'Choose a weapon in Weapon'}</p></div>
               <div><span>Skill levels</span><strong>{Object.values(getSkillLevels(buildSettings, selectedCharId)).join(' / ')}</strong><p>Normal · Skill · Forte · Liberation · Intro</p></div>
               <div><span>Echo score</span><strong>{totalScore.toFixed(2)}</strong><p>{tier.label} · {echoes.length} Echo slots</p></div>
             </div>
@@ -216,16 +238,18 @@ function App() {
           levels={getSkillLevels(buildSettings, selectedCharId)}
           onLevelChange={(track, level) => setBuildSettings(current => updateSkillLevel(current, selectedCharId, track, level))}
         />}
-          {workspace.section === 'chain' && (currentCharacter.reference?.chain ? <ResonanceChain
+          {workspace.section === 'chain' && <ResonanceChain
           key={`chain-${selectedCharId}`}
           characterId={selectedCharId}
           characterName={currentCharacter.name}
           reference={currentCharacter.reference}
           level={getChainLevel(buildSettings, selectedCharId)}
           onChange={level => setBuildSettings(current => updateChainLevel(current, selectedCharId, level))}
-        /> : <p className="rounded-lg border border-slate-700 p-5 text-sm text-slate-400">Resonance Chain data and artwork are unavailable for this character.</p>)}
+        />}
           {workspace.section === 'weapon' && <WeaponSection
           selectedId={selectedWeaponId}
+          observed={observed}
+          onCheckpointChange={key => { if (selectedWeaponId) setObserved(current => setWeaponCheckpoint(current, selectedWeaponId, key)); }}
           rank={buildSettings.weapon?.rank ?? null}
           onRankChange={rank => {
             setBuildSettings(current => updateWeaponRank(current, rank));
@@ -242,7 +266,7 @@ function App() {
         />}
           {workspace.section === 'echoes' && <>
             <div className="mb-5 flex flex-wrap items-center gap-3"><span className="text-sm text-slate-400">Echo score</span><strong className="text-2xl text-emerald-300">{totalScore.toFixed(2)}</strong><img src={gradeIconSrc} alt={tier.label} className="h-9 w-auto" /></div>
-            {scanNotice.length > 0 && <div role="status" className="mb-4 rounded border border-indigo-500 p-3 text-sm"><p>Recognized fields applied — review your build</p><ul className="list-disc pl-5">{scanNotice.map(notice => <li key={notice}>{notice}</li>)}</ul><p>Unrecognized fields still need review.</p></div>}
+            {scanNotice.length > 0 && <div role="status" className="mb-4 rounded border border-indigo-500 p-3 text-sm"><p>Build import and corrections</p><div className="flex flex-wrap gap-2 my-2">{repository.document.undo && <button className="workspace-action" onClick={undoImport}>Undo import</button>}{lastScan && <button className="workspace-action" onClick={() => { setDetailsScan(lastScan); navigate({ type: 'open-scanner' }); }}>View details / correct fields</button>}</div><p>{scanNotice[0]}</p>{scanNotice.length > 1 && <details className="my-2"><summary className="cursor-pointer min-h-11 py-3">{scanNotice.length - 1} items need attention</summary><ul className="list-disc pl-5">{scanNotice.slice(1).map(notice => <li key={notice}>{notice}</li>)}</ul></details>}<p>Unknown fields were kept where safe. Use a card’s Edit action for targeted corrections.</p></div>}
             {observed && <p className="mb-4 text-xs text-slate-400">Imported reference: {observed.characterLevel !== undefined ? `character Lv. ${observed.characterLevel}` : 'character level unknown'} · {observed.weaponLevel !== undefined ? `weapon Lv. ${observed.weaponLevel}` : 'weapon level unknown'}. These levels do not affect scores.</p>}
             <div className="equipped-echo-grid">{echoes.map((echo, index) => <EchoCard key={index} echo={echo} index={index} character={currentCharacter} onChange={handleEchoChange} />)}</div>
             <div className="echo-active-sets" aria-label="Active Sonata sets">{activeSets.map(set => <span key={set.setId}>{sonataData.find(row => row.id === set.setId)?.name ?? set.setId} · {set.pieces}-pc</span>)}</div>
