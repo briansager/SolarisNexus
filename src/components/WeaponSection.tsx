@@ -1,4 +1,4 @@
-import { checkpointKey, weaponCheckpoint } from '../weaponProgression';
+import { checkpointKey, weaponCheckpoint, isWeaponObservationCompatible } from '../weaponProgression';
 import type { BuildObservation } from '../types';
 import { useEffect, useRef, useState } from 'react';
 import { getWeapon, weaponTypes } from '../weaponData';
@@ -19,7 +19,7 @@ function Artwork({ src, size = 'h-12 w-12' }: { src?: string; size?: string }) {
 
 interface Props {
   compact?: boolean;
-  onDetails?: () => void;
+  onObservationChange?: (key: 'weaponLevel' | 'weaponAscension', value: number | undefined) => void;
   observed?: BuildObservation;
   onCheckpointChange?: (key: string) => void;
   selectedId: string | null;
@@ -30,7 +30,7 @@ interface Props {
   onSelect: (id: string | null) => void;
 }
 
-export default function WeaponSection({ selectedId, weaponType, notice, rank, onRankChange, onSelect, observed, onCheckpointChange, compact = false, onDetails }: Props) {
+export default function WeaponSection({ selectedId, weaponType, notice, rank, onRankChange, onSelect, observed, onCheckpointChange, compact = false, onObservationChange }: Props) {
   const [open, setOpen] = useState(false);
   const selected = selectedId ? getWeapon(selectedId) : undefined;
   const checkpoint = weaponCheckpoint(selectedId, observed?.weaponLevel, observed?.weaponAscension);
@@ -47,6 +47,10 @@ export default function WeaponSection({ selectedId, weaponType, notice, rank, on
       {selected && <button className={control} onClick={() => onSelect(null)}>Clear selection</button>}
     </div>
     {selected && <>
+      <div className="weapon-build-settings">
+        <label>Weapon level<select aria-label="Weapon level" value={observed?.weaponLevel ?? ''} onChange={event => onObservationChange?.('weaponLevel', event.target.value === '' ? undefined : Number(event.target.value))}><option value="">Unknown</option>{Array.from({ length: 90 }, (_, i) => <option key={i + 1} value={i + 1}>Lv. {i + 1}</option>)}</select></label>
+        <label>Ascension phase<select aria-label="Weapon ascension phase" value={observed?.weaponAscension ?? ''} onChange={event => onObservationChange?.('weaponAscension', event.target.value === '' ? undefined : Number(event.target.value))}><option value="">Unknown</option>{Array.from({ length: 7 }, (_, i) => <option key={i} value={i} disabled={!isWeaponObservationCompatible(selected.id, { ...observed, weaponAscension: i })}>Phase {i}</option>)}</select></label>
+      </div>
       <label className="mt-3 flex items-center gap-3 text-sm text-slate-300">Weapon Rank
         <select value={rank ?? ''} onChange={event => onRankChange(Number(event.target.value))} className="min-h-11 rounded border border-slate-600 bg-slate-900 px-3 text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300">
           {rank === null && <option value="">Unknown — select rank</option>}{[1, 2, 3, 4, 5].map(value => <option value={value} key={value}>Rank {value}</option>)}
@@ -59,15 +63,14 @@ export default function WeaponSection({ selectedId, weaponType, notice, rank, on
             {selected.reference.checkpoints.map(row => <option key={checkpointKey(row)} value={checkpointKey(row)}>Lv. {row.level}/{row.levelCap} · Phase {row.ascension}</option>)}
           </select>
         </label>
-        {checkpoint ? <p className="mt-2 text-amber-100">Base ATK {checkpoint.baseAtk} · Crit. Rate {checkpoint.critRatePercent}%</p> : <p className="mt-2 text-slate-400">{observed?.weaponLevel !== undefined ? `Imported Lv. ${observed.weaponLevel}; phase ${observed.weaponAscension ?? 'unknown'}. ` : ''}No matching checkpoint selected; stats remain unknown.</p>}
-        <p className="mt-1 text-xs text-slate-400">Only supplied checkpoints are supported. Level, ascension phase, and rank are independent. No interpolation.</p>
-      </div> : <p className="mt-3 text-sm text-slate-400">Level/ascension statistics unavailable for this weapon.{observed?.weaponLevel !== undefined ? ` Imported level: ${observed.weaponLevel}; phase: ${observed.weaponAscension ?? 'unknown'}.` : ''}</p>}
+        {checkpoint ? <p className="mt-2 text-amber-100">Base ATK {checkpoint.baseAtk} · Crit. Rate {checkpoint.critRatePercent}%</p> : <p className="mt-2 text-slate-400">{observed?.weaponLevel !== undefined ? `Build Lv. ${observed.weaponLevel}; phase ${observed.weaponAscension ?? 'unknown'}. ` : ''}No matching checkpoint selected; stats remain unknown.</p>}
+        <p className="mt-1 text-xs text-slate-400">Build level, ascension phase, and rank are independent. Numerical stats are shown only for supplied checkpoints; no interpolation.</p>
+      </div> : <p className="mt-3 text-sm text-slate-400">Level/ascension statistics unavailable for this weapon.{observed?.weaponLevel !== undefined ? ` Build level: ${observed.weaponLevel}; phase: ${observed.weaponAscension ?? 'unknown'}.` : ''}</p>}
       {rank === null ? <p className="text-sm text-amber-200">Rank unknown. Choose a rank to show its passive values.</p> : compact ? <details className="overview-passive"><summary>Passive details · Rank {rank}</summary><WeaponPassiveDetails reference={selected.reference} rank={rank} /></details> : <WeaponPassiveDetails reference={selected.reference} rank={rank} />}
     </>}
-    {!compact && selected?.reference && <WeaponReferenceDetails key={selected.id} reference={selected.reference} name={selected.name} selectedRank={rank ?? undefined} />}
-    {compact && <button type="button" className="workspace-action" onClick={onDetails}>Weapon details</button>}
+    {selected?.reference && <WeaponReferenceDetails key={selected.id} reference={selected.reference} name={selected.name} selectedRank={rank ?? undefined} />}
     {!weaponType && <p className="mt-2 text-xs text-amber-200">Compatibility unverified for this character.</p>}
-    <p className="mt-2 text-xs text-slate-400">Catalog selection only. Weapons do not affect scores or character totals.</p>
+    <p className="mt-2 text-xs text-slate-400">Weapon settings do not affect Echo scores or character totals.</p>
     <p role="status" className="text-sm text-indigo-200">{notice}</p>
     {open && <WeaponPicker weaponType={weaponType} selectedId={selectedId} onSelect={id => { onSelect(id); setOpen(false); }} onClose={() => setOpen(false)} />}
   </section>;

@@ -28,14 +28,14 @@ export default function BuildOverview({ character, characterId, observed, onChar
           <p className="overview-level-note">Reference level. No character totals or damage are calculated.</p>
         </div>
       </section>
-      <div className="overview-weapon-area">{weapon}</div>
+      <div id="workspace-weapon" tabIndex={-1} className="overview-weapon-area">{weapon}</div>
       </div>
       <div className="overview-column overview-right-column">
-        <div className="overview-skill-area">{skills}</div>
-        <div className="overview-chain-area">{chain}</div>
+        <div id="workspace-forte" tabIndex={-1} className="overview-skill-area">{skills}</div>
+        <div id="workspace-chain" tabIndex={-1} className="overview-chain-area">{chain}</div>
       </div>
     </div>
-    <section className="overview-echo-area" aria-label="Equipped Echoes"><div className="overview-section-heading"><h2>Equipped Echoes</h2><p>Edits apply after each card’s Save action.</p></div>{echoes}</section>
+    <section id="workspace-echoes" tabIndex={-1} className="overview-echo-area" aria-label="Equipped Echoes"><div className="overview-section-heading"><h2>Equipped Echoes</h2><p>Edits apply after each card’s Save action.</p></div>{echoes}</section>
     {referenceDetails}
   </section>;
 }

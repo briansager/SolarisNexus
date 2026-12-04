@@ -16,23 +16,23 @@ test('switching sections closes transient overlays without changing the previous
     const next = reduce(scanning, { type: 'section', section: section.id });
     assert.deepEqual(plain(next), { section: section.id, characterPicker: false, scanner: false });
   }
-  assert.deepEqual(plain(scanning), { section: 'echoes', characterPicker: false, scanner: true });
+  assert.deepEqual(plain(scanning), { section: 'overview', characterPicker: false, scanner: true });
   assert.equal(initial.section, 'overview');
 });
 
-test('scanner always opens in Echoes; character switching and scanner cannot leave competing overlays', () => {
+test('scanner keeps the combined workspace target and cannot compete with the character picker', () => {
   const picking = reduce({ ...initial, section: 'forte' }, { type: 'open-character' });
   const scanning = reduce(picking, { type: 'open-scanner' });
-  assert.deepEqual(plain(scanning), { section: 'echoes', characterPicker: false, scanner: true });
+  assert.deepEqual(plain(scanning), { section: 'forte', characterPicker: false, scanner: true });
   const next = reduce(scanning, { type: 'open-character' });
-  assert.deepEqual(plain(next), { section: 'echoes', characterPicker: true, scanner: false });
+  assert.deepEqual(plain(next), { section: 'forte', characterPicker: true, scanner: false });
 });
 
 test('character selection opens Overview while picker cancellation preserves an intentional section', () => {
   const picking = reduce({ ...initial, section: 'chain' }, { type: 'open-character' });
   assert.deepEqual(plain(reduce(picking, { type: 'character-changed' })), { section: 'overview', characterPicker: false, scanner: false });
   assert.deepEqual(plain(reduce(picking, { type: 'close-character' })), { section: 'chain', characterPicker: false, scanner: false });
-  assert.deepEqual(plain(reduce(reduce(initial, { type: 'open-scanner' }), { type: 'close-scanner' })), { section: 'echoes', characterPicker: false, scanner: false });
+  assert.deepEqual(plain(reduce(reduce(initial, { type: 'open-scanner' }), { type: 'close-scanner' })), { section: 'overview', characterPicker: false, scanner: false });
 });
 
 

@@ -2,10 +2,10 @@ import { readGuestDocument } from './buildProvider';
 import { useBuildRepository } from './useBuildRepository';
 import BuildHistoryPanel from './components/BuildHistoryPanel';
 import { planDirectImport } from './directImport';
-import { setWeaponCheckpoint } from './weaponProgression';
+import { editWeaponObservation, setWeaponCheckpoint } from './weaponProgression';
 import type { BuildLibrary } from './buildStorage';
 import { useEffect, useReducer, useRef, useState } from 'react';
-import { initialWorkspace, readWorkspaceLink, workspaceReducer, workspaceSections } from './workspaceNavigation';
+import { initialWorkspace, readWorkspaceLink, workspaceReducer } from './workspaceNavigation';
 import BuildOverview from './components/BuildOverview';
 import { getCharacterIcon } from './characterAssets';
 import { loadBuildLibrary } from './buildStorage';
@@ -114,9 +114,11 @@ function App() {
 
   const firstRender = useRef(true);
   useEffect(() => {
-    if (firstRender.current) { firstRender.current = false; return; }
-    sectionHeading.current?.focus();
-  }, [workspace.section, workspace.characterPicker, selectedCharId]);
+    const initial = firstRender.current; firstRender.current = false;
+    if (workspace.characterPicker || workspace.scanner) return;
+    if (workspace.section !== 'overview') document.getElementById(`workspace-${workspace.section}`)?.focus();
+    else if (!initial) sectionHeading.current?.focus();
+  }, [workspace.section, workspace.characterPicker, workspace.scanner, selectedCharId]);
   const [scanNotice, setScanNotice] = useState<string[]>([]);
   const [lastScan, setLastScan] = useState<OfficialBuildScan | null>(null);
   const [detailsScan, setDetailsScan] = useState<OfficialBuildScan | null>(null);
@@ -201,7 +203,7 @@ function App() {
   const storagePanel = <BuildHistoryPanel document={repository.document} status={repository.status} error={repository.error} onUndo={undoImport} onRestore={restoreBuild} onExport={repository.exportRecovery} />;
   const scanner = workspace.scanner ? <BuildScanner initialScan={detailsScan} previousCharacterName={hasSelectedCharacter ? currentCharacter.name : undefined} onComplete={handleBuildImported} onClose={() => { setDetailsScan(null); navigate({ type: 'close-scanner' }); }} /> : null;
 
-  const skillsEditor = <SkillBar embedded={workspace.section === 'overview'} onForteDetails={() => navigate({ type: 'section', section: 'forte' })}
+  const skillsEditor = <SkillBar embedded
           key={`skills-${selectedCharId}`}
           characterId={selectedCharId}
           characterName={currentCharacter.name}
@@ -211,7 +213,7 @@ function App() {
           levels={getSkillLevels(buildSettings, selectedCharId)}
           onLevelChange={(track, level) => setBuildSettings(current => updateSkillLevel(current, selectedCharId, track, level))}
         />;
-  const chainEditor = <ResonanceChain compact={workspace.section === 'overview'}
+  const chainEditor = <ResonanceChain compact
           key={`chain-${selectedCharId}`}
           characterId={selectedCharId}
           characterName={currentCharacter.name}
@@ -219,9 +221,10 @@ function App() {
           level={getChainLevel(buildSettings, selectedCharId)}
           onChange={level => setBuildSettings(current => updateChainLevel(current, selectedCharId, level))}
         />;
-  const weaponEditor = <WeaponSection compact={workspace.section === 'overview'} onDetails={() => navigate({ type: 'section', section: 'weapon' })}
+  const weaponEditor = <WeaponSection compact
           selectedId={selectedWeaponId}
           observed={observed}
+          onObservationChange={(key, value) => { if (selectedWeaponId) setObserved(current => editWeaponObservation(current, selectedWeaponId, key, value)); }}
           onCheckpointChange={key => { if (selectedWeaponId) setObserved(current => setWeaponCheckpoint(current, selectedWeaponId, key)); }}
           rank={buildSettings.weapon?.rank ?? null}
           onRankChange={rank => {
@@ -260,29 +263,18 @@ function App() {
         </button>
       </header>
       {storagePanel}
-      <div className={`workspace-layout ${workspace.section === 'overview' ? 'overview-layout' : ''}`}>
-        <nav className="workspace-navigation" aria-label="Character sections">
-          {workspaceSections.map(section => <button key={section.id} type="button" aria-current={workspace.section === section.id ? 'page' : undefined}
-            onClick={() => navigate({ type: 'section', section: section.id })} title={section.label}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={section.path} /></svg>
-            <span>{section.label}</span>
-          </button>)}
-        </nav>
+      <div className="combined-workspace">
         <main className="workspace-main">
           <div className="workspace-title"><div><p className="text-xs uppercase tracking-widest text-slate-400">{currentCharacter.name}</p>
-            <h1 ref={sectionHeading} tabIndex={-1} className="text-2xl font-semibold outline-none">{workspaceSections.find(section => section.id === workspace.section)?.label}</h1></div>
-            {workspace.section === 'echoes' && <button type="button" className="workspace-action" onClick={() => { setDetailsScan(null); navigate({ type: 'open-scanner' }); }}>Import Build</button>}
+            <h1 ref={sectionHeading} tabIndex={-1} className="text-2xl font-semibold outline-none">Build workspace</h1></div>
+            <button type="button" className="workspace-action workspace-scan" onClick={() => { setDetailsScan(null); navigate({ type: 'open-scanner' }); }}>Scan build</button>
           </div>
           {scanNotice.length > 0 && <div role="status" className="mb-4 rounded border border-indigo-500 p-3 text-sm"><p>Build import and corrections</p><div className="flex flex-wrap gap-2 my-2">{repository.document.undo && <button className="workspace-action" onClick={undoImport}>Undo import</button>}{lastScan && <button className="workspace-action" onClick={() => { setDetailsScan(lastScan); navigate({ type: 'open-scanner' }); }}>View details / correct fields</button>}</div><p>{scanNotice[0]}</p>{scanNotice.length > 1 && <details className="my-2"><summary className="cursor-pointer min-h-11 py-3">{scanNotice.length - 1} items need attention</summary><ul className="list-disc pl-5">{scanNotice.slice(1).map(notice => <li key={notice}>{notice}</li>)}</ul></details>}<p>Unknown fields were kept where safe. Use a card’s Edit action for targeted corrections.</p></div>}
-          {workspace.section === 'overview' && <BuildOverview character={currentCharacter} characterId={selectedCharId} observed={observed}
+          <BuildOverview character={currentCharacter} characterId={selectedCharId} observed={observed}
             onCharacterLevelChange={level => setObserved(current => ({ ...current, characterLevel: level }))}
             skills={skillsEditor} chain={chainEditor} weapon={weaponEditor} echoes={echoContent}
             referenceDetails={currentCharacter.reference && <CharacterReferenceDetails key={`reference-${selectedCharId}`} reference={currentCharacter.reference} characterName={currentCharacter.name} />}
-          />}
-          {workspace.section === 'forte' && skillsEditor}
-          {workspace.section === 'chain' && chainEditor}
-          {workspace.section === 'weapon' && weaponEditor}
-          {workspace.section === 'echoes' && echoContent}
+          />
         </main>
       </div>
 

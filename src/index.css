@@ -372,3 +372,15 @@ button.tree-node:hover { border-color: #f7df99; }
   .overview-forte .forte-utilities { position:static; margin:28px auto 0; gap:42px; }
   .overview-forte .branch-caption h2 { font-size:13px; }
 }
+
+/* One build workspace: old section identifiers are accessible focus targets only. */
+.combined-workspace { max-width:1840px; margin:auto; }
+.combined-workspace .workspace-main { padding:22px 28px 40px; }
+.combined-workspace [id^="workspace-"] { scroll-margin-top:20px; }
+.combined-workspace [id^="workspace-"]:focus { outline:2px solid var(--gold); outline-offset:6px; }
+.workspace-scan { color:var(--page); background:linear-gradient(115deg,var(--gold-bright),#c6ac70); border-color:var(--gold); font-weight:650; }
+.workspace-scan:hover { background:var(--gold-bright); }
+.weapon-build-settings { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0; }
+.weapon-build-settings label { display:flex; flex-direction:column; gap:6px; flex:1 1 130px; min-width:0; font-size:13px; color:var(--text-secondary); }
+.weapon-build-settings select { min-height:44px; width:100%; padding:8px; background:var(--secondary); border:1px solid var(--border); border-radius:4px; color:var(--text); }
+@media(max-width:699px) { .combined-workspace .workspace-main { padding:18px 12px 30px; } }

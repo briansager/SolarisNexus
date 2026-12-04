@@ -46,7 +46,7 @@ export default function BuildScanner({ onComplete, onClose, previousCharacterNam
       const url = URL.createObjectURL(file); let image: HTMLImageElement;
       try { image = await loadScannerImage(url); } finally { URL.revokeObjectURL(url); }
       if (!active()) return;
-      const result = await recognizeOfficialCard(image, { active, worker: next => { localWorker = next; if (active()) worker.current = next; else void next.terminate().catch(() => undefined); }, progress: (next, percent) => { if (active()) { setStage(next); setProgress(percent); } } });
+      const result = await recognizeOfficialCard(image, { active, worker: next => { localWorker = next; if (active()) worker.current = next; else void next.terminate().catch(() => undefined); }, progress: (next, percent) => { if (active()) { setStage(next); setProgress(percent); } }, trace: (label, evidence) => { if (import.meta.env.DEV && active() && label === 'resonance-chain') console.debug('[scanner] Resonance Chain evidence', evidence); } });
       if (!active()) return;
       if (!hasUsableOfficialScan(result)) throw Error('No usable data recognized. Use a clear, complete official Discord build card, or select and edit a character manually.');
       if (onComplete(result, true)) return;

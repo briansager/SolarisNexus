@@ -12,6 +12,10 @@ import { skillTracks, getTrackReference } from './buildSettings';
 import type { SkillTrackId } from './buildSettings';
 import { emptyOfficialScan, parseCardStat, readDisplayedLevel, resolveCharacterText, resolveWeaponText } from './officialBuildScan';
 import type { OfficialBuildScan } from './officialBuildScan';
+import { agreedWeaponLevel, parseWeaponLevelText, recognizeWeaponAscension, weaponCardRegions } from './weaponCardRecognition';
+import { getElementIcon } from './characterAssets';
+import { roverElementOrder } from './characterRoster';
+import { chainCardRegion, recognizeChainIndicators } from './chainCardRecognition';
 
 type Rect = { x: number; y: number; w: number; h: number };
 interface Template { id: string; cost?: number; pixels: Uint8ClampedArray; }
@@ -115,16 +119,63 @@ export async function recognizeOfficialCard(image: HTMLImageElement, control: Re
     context.putImageData(data, 0, 0);
     const padded = canvas(target.width + 40, target.height + 40); const paddedContext = padded.getContext('2d')!; paddedContext.fillStyle = '#ffffff'; paddedContext.fillRect(0, 0, padded.width, padded.height); paddedContext.drawImage(target, 20, 20);
     const read = await worker.recognize(padded, {}, { text: true }); check();
-    completed++; control.progress('recognizing', Math.min(99, Math.round(completed / 49 * 100)));
+    completed++; control.progress('recognizing', Math.min(99, Math.round(completed / 51 * 100)));
     control.trace?.('ocr', { rect, text: read.data.text });
     return read.data.text;
   };
   // Deliberately exclude the player-name/UID band and QR region from OCR.
   result.characterCandidates = resolveCharacterText(await text({ x: 0, y: 0, w: .4, h: .076 }));
+  if (result.characterCandidates.some(id => id.startsWith('rover-'))) {
+    // Header glyphs are dark on a pale element disc; asset glyphs are white on color.
+    const source = size64(crop(image, image.width, image.height, { x: .010, y: .025, w: .022, h: .040 }));
+    const ink = new Uint8ClampedArray(source.length);
+    for (let i = 0; i < source.length; i += 4) {
+      const x = (i / 4) % 64 - 31.5, y = Math.floor(i / 4 / 64) - 31.5;
+      if (x * x + y * y < 27 * 27 && .299 * source[i] + .587 * source[i + 1] + .114 * source[i + 2] < 105) ink[i] = ink[i + 1] = ink[i + 2] = ink[i + 3] = 255;
+    }
+    const matches = await Promise.all(roverElementOrder.map(async element => ({ id: element, score: shapeSimilarity(signature(ink, false), whiteGlyph(size64(await loadScannerImage(getElementIcon(element))))) })));
+    const element = confidentImageMatch(matches, .45, .08);
+    if (element) result.characterCandidates = result.characterCandidates.filter(id => id.endsWith(`-${element.toLowerCase()}`));
+    control.trace?.('rover-element', { element, matches });
+    result.notes.push('Rover gender is not confidently established from the available artwork templates. Confirm the exact gender/form; no gender is guessed.');
+  }
   if (result.characterCandidates.length === 1) result.characterId = result.characterCandidates[0];
   result.observed.characterLevel = readDisplayedLevel(await text(characterLevelBadge(image) ?? { x: .163, y: .032, w: .045, h: .033 }, true));
   result.weaponId = resolveWeaponText(await text({ x: .831, y: .414, w: .151, h: .037 }));
-  result.observed.weaponLevel = readDisplayedLevel(await text({ x: .853, y: .467, w: .046, h: .035 }, true));
+  const levelCandidates: (number | undefined)[] = [];
+  for (const variant of ['grayscale', 'threshold', 'value-only'] as const) {
+    check();
+    const target = crop(image, image.width, image.height, variant === 'value-only' ? weaponCardRegions.value : weaponCardRegions.level, 4 * 1920 / image.width);
+    const context = target.getContext('2d')!, data = context.getImageData(0, 0, target.width, target.height);
+    for (let i = 0; i < data.data.length; i += 4) {
+      const grey = .299 * data.data[i] + .587 * data.data[i + 1] + .114 * data.data[i + 2];
+      const value = variant === 'grayscale' ? 255 - grey : grey > 150 ? 0 : 255;
+      data.data[i] = data.data[i + 1] = data.data[i + 2] = value;
+    }
+    context.putImageData(data, 0, 0);
+    const padded = canvas(target.width + 40, target.height + 40), ctx = padded.getContext('2d')!;
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, padded.width, padded.height); ctx.drawImage(target, 20, 20);
+    await worker.setParameters({ tessedit_char_whitelist: '0123456789LVlv.OI| ', tessedit_pageseg_mode: Tesseract.PSM.SINGLE_LINE });
+    const read = await worker.recognize(padded, {}, { text: true }); check();
+    const value = parseWeaponLevelText(read.data.text, variant === 'value-only');
+    levelCandidates.push(value); control.trace?.('weapon-level', { variant, text: read.data.text, value });
+    completed++; control.progress('recognizing', Math.min(99, Math.round(completed / 51 * 100)));
+  }
+  result.observed.weaponLevel = agreedWeaponLevel(levelCandidates);
+  if (result.observed.weaponLevel === undefined) result.notes.push('Weapon-level crop candidates were insufficient or disagreed; confirm the displayed weapon level.');
+  else result.notes.push(`Detected weapon level ${result.observed.weaponLevel}; localized OCR preparations agree.`);
+  const ascension = crop(image, image.width, image.height, weaponCardRegions.ascension, 1920 / image.width);
+  result.observed.weaponAscension = recognizeWeaponAscension(pixels(ascension), ascension.width, ascension.height);
+  result.notes.push(result.observed.weaponAscension === 6 ? 'Detected weapon phase 6 from six filled gold diamonds in the ascension region.' : 'Weapon phase is unknown: an empty, partial or unreadable indicator region is not treated as phase 0.');
+  control.trace?.('ascension', { phase: result.observed.weaponAscension, evidence: result.observed.weaponAscension === 6 ? 'six filled diamonds' : 'missing, partial or uncertain; not inferred as zero' });
+  check();
+  const chainStrip = crop(image, image.width, image.height, chainCardRegion, 1920 / image.width);
+  const chain = recognizeChainIndicators(pixels(chainStrip), chainStrip.width, chainStrip.height);
+  result.chainLevel = chain.level;
+  control.trace?.('resonance-chain', chain);
+  result.notes.push(chain.level === undefined
+    ? 'Resonance Chain unknown: all six interiors must be readable and form an active prefix followed by inactive nodes. Existing chain is kept.'
+    : `Detected Resonance Chain S${chain.level} from six supported indicator interiors; gold frames are not counted as activation.`);
   const templates = await cardTemplates(); check();
   for (let index = 0; index < 5; index++) {
     const left = .0115 + index * .195, width = .19;
@@ -163,7 +214,7 @@ export async function recognizeOfficialCard(image: HTMLImageElement, control: Re
   }
   control.progress('parsing', 100); check();
   result.notes.push('Weapon rank is not displayed as a rank on this layout. An unchanged weapon keeps its rank; a new scanned weapon keeps rank unknown until you confirm it.');
-  result.notes.push('Chain activation and weapon ascension indicators could not be reliably distinguished. They remain unknown unless you confirm them.');
+  result.notes.push('Ascension is applied only when all six filled weapon-panel diamonds are established; empty or uncertain crops stay unknown, not phase 0.');
   if (!result.characterId) result.notes.push('Choose the character/form before applying.');
   return result;
 }

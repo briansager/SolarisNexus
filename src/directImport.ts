@@ -8,7 +8,7 @@ import type { OfficialBuildScan } from './officialBuildScan';
 import type { BuildLibrary } from './buildStorage';
 import { isAmount, isEchoStat, mainStatOptions } from './echoModel';
 import { skillTracks } from './buildSettings';
-import { validateWeaponObservation } from './weaponProgression';
+import { validateWeaponObservation, isWeaponObservationCompatible } from './weaponProgression';
 export interface ImportPlan { scan: OfficialBuildScan; attention: string[]; requiresIdentity: boolean; usable: boolean; }
 /** Recognition already rejects low-confidence matches. Validate the remaining canonical fields independently. */
 export function planDirectImport(input: OfficialBuildScan, library: BuildLibrary): ImportPlan {
@@ -22,6 +22,13 @@ export function planDirectImport(input: OfficialBuildScan, library: BuildLibrary
   if (scan.weaponRank !== undefined && (!Number.isInteger(scan.weaponRank) || scan.weaponRank < 1 || scan.weaponRank > 5)) delete scan.weaponRank;
   for (const key of ['characterLevel','weaponLevel','weaponAscension'] as const) { const value = scan.observed[key]; if (value !== undefined && (!Number.isInteger(value) || value < (key === 'weaponAscension' ? 0 : 1) || value > (key === 'weaponAscension' ? 6 : 90))) delete scan.observed[key]; }
   if (scan.weaponId) try { validateWeaponObservation(scan.weaponId, scan.observed); } catch { delete scan.observed.weaponAscension; attention.push('Weapon phase needs a supported checkpoint.'); }
+  if (scan.weaponId && scan.observed.weaponLevel === undefined && scan.observed.weaponAscension !== undefined) {
+    const previous = library.builds[scan.characterId ?? ''];
+    if (previous?.weapon?.weaponId === scan.weaponId && !isWeaponObservationCompatible(scan.weaponId, { ...previous.observed, ...scan.observed })) {
+      delete scan.observed.weaponAscension;
+      attention.push('Detected phase conflicts with the retained weapon level; phase kept unchanged pending correction.');
+    }
+  }
   for (const track of skillTracks) { const value = scan.skills[track.id]; if (!Number.isInteger(value) || value! < 1 || value! > 10) { delete scan.skills[track.id]; attention.push(`${track.label} level unknown.`); } }
   if (scan.chainLevel === undefined) attention.push('Chain unchanged; active sequences were not recognized.');
   else if (!Number.isInteger(scan.chainLevel) || scan.chainLevel < 0 || scan.chainLevel > 6) delete scan.chainLevel;

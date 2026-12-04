@@ -13,7 +13,6 @@ type DetailTarget = SkillTrackId | 'other' | { skillId: string };
 
 interface Props {
   embedded?: boolean;
-  onForteDetails?: () => void;
   characterId: string;
   characterName: string;
   weaponType?: WeaponType;
@@ -23,7 +22,7 @@ interface Props {
   onLevelChange: (id: SkillTrackId, level: number) => void;
 }
 
-export default function SkillBar({ characterId, characterName, weaponType, chainLevel, reference, levels, onLevelChange, embedded = false, onForteDetails }: Props) {
+export default function SkillBar({ characterId, characterName, weaponType, chainLevel, reference, levels, onLevelChange, embedded = false }: Props) {
   const [active, setActive] = useState<DetailTarget | null>(null);
   const [notice, setNotice] = useState('');
   const trigger = useRef<HTMLButtonElement | null>(null);
@@ -36,7 +35,7 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
   const inspect = (button: HTMLButtonElement, target: DetailTarget) => { trigger.current = button; setActive(target); };
   const utilities = reference?.skills.filter(skill => skill.category === 'Outro Skill' || skill.category === 'Tune Break') ?? [];
   return <section aria-label="Skills" className={`forte-workspace ${embedded ? 'overview-forte' : active ? 'has-details' : ''}`}>
-    {embedded && <div className="overview-section-heading"><h2>Forte</h2><button type="button" className="workspace-action" onClick={onForteDetails}>Forte workspace</button></div>}
+    {embedded && <div className="overview-section-heading"><h2>Forte</h2></div>}
     <div className="forte-stage">
       <div className="forte-branches">
         {skillTracks.map((track, index) => {

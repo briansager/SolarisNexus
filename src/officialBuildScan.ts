@@ -1,4 +1,4 @@
-import { validateWeaponObservation, weaponCheckpoint, hasWeaponCheckpoints } from './weaponProgression';
+import { validateWeaponObservation, isWeaponObservationCompatible } from './weaponProgression';
 import { charactersData } from './data';
 import { weaponCatalog } from './weaponData';
 import { echoDatabase } from './echoData';
@@ -128,7 +128,7 @@ export function applyOfficialScan(library: BuildLibrary, scan: OfficialBuildScan
     if (!Number.isInteger(value) || value < (key === 'weaponAscension' ? 0 : 1) || value > (key === 'weaponAscension' ? 6 : 90)) throw new Error('Enter a valid displayed level or ascension, or leave it unknown.');
     if (key === 'characterLevel' || scan.weaponId) observed[key] = value;
   }
-  if (scan.weaponId && hasWeaponCheckpoints(scan.weaponId) && scan.observed.weaponAscension === undefined && observed.weaponAscension !== undefined && !weaponCheckpoint(scan.weaponId, observed.weaponLevel, observed.weaponAscension)) delete observed.weaponAscension;
+  if (scan.weaponId && scan.observed.weaponAscension === undefined && !isWeaponObservationCompatible(scan.weaponId, observed)) delete observed.weaponAscension;
   if (scan.weaponId) validateWeaponObservation(scan.weaponId, observed);
   const roverElements = { ...library.roverElements };
   const rover = id.match(/^(rover-[mf])-(.+)$/);
