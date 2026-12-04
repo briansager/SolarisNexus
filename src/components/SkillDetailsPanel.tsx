@@ -2,18 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 /** A bounded desktop inspector becomes a native modal sheet on smaller screens. */
-export default function SkillDetailsPanel({ id, titleId, title, onClose, children }: {
-  id: string; titleId: string; title: string; onClose: () => void; children: ReactNode;
+export default function SkillDetailsPanel({ id, titleId, title, onClose, children, forceDialog = false }: {
+  id: string; titleId: string; title: string; onClose: () => void; children: ReactNode; forceDialog?: boolean;
 }) {
-  const [sheet, setSheet] = useState(() => window.matchMedia('(max-width: 1099px)').matches);
+  const [sheet, setSheet] = useState(() => forceDialog || window.matchMedia('(max-width: 1099px)').matches);
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const media = window.matchMedia('(max-width: 1099px)');
-    const change = () => setSheet(media.matches);
+    const change = () => setSheet(forceDialog || media.matches);
     media.addEventListener('change', change);
     return () => media.removeEventListener('change', change);
-  }, []);
+  }, [forceDialog]);
   useEffect(() => {
     const overflow = document.body.style.overflow;
     if (sheet) { if (dialog.current && !dialog.current.open) dialog.current.showModal(); document.body.style.overflow = 'hidden'; }

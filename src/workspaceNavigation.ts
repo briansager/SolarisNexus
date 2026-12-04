@@ -15,9 +15,18 @@ export function workspaceReducer(state: WorkspaceState, action: WorkspaceAction)
     case 'section': return { section: action.section, characterPicker: false, scanner: false };
     case 'open-character': return { ...state, characterPicker: true, scanner: false };
     case 'close-character': return { ...state, characterPicker: false };
-    case 'character-changed': return { ...state, characterPicker: false, scanner: false };
+    case 'character-changed': return { section: 'overview', characterPicker: false, scanner: false };
     case 'open-entry-scanner': return { ...state, scanner: true };
     case 'open-scanner': return { section: 'echoes', characterPicker: false, scanner: true };
     case 'close-scanner': return { ...state, scanner: false };
   }
+}
+
+/** Explicit page-load links keep their requested section; ordinary selection uses Overview. */
+export function readWorkspaceLink(value: string): { characterId: string; section: WorkspaceSection } | undefined {
+  const params = new URLSearchParams(value.replace(/^[#?]/, ''));
+  const characterId = params.get('character');
+  const section = params.get('section') ?? 'overview';
+  if (!characterId || !workspaceSections.some(row => row.id === section)) return;
+  return { characterId, section: section as WorkspaceSection };
 }

@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const ts = require('typescript');
 const source = fs.readFileSync(path.join(__dirname, '../src/workspaceNavigation.ts'), 'utf8');
 const exportsObject = {};
-vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports: exportsObject });
+vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports: exportsObject, URLSearchParams });
 const { workspaceReducer: reduce, initialWorkspace: initial, workspaceSections } = exportsObject;
 const plain = value => JSON.parse(JSON.stringify(value));
 
@@ -28,11 +28,10 @@ test('scanner always opens in Echoes; character switching and scanner cannot lea
   assert.deepEqual(plain(next), { section: 'echoes', characterPicker: true, scanner: false });
 });
 
-test('character selection retains the section while closing transient UI; cancellation does not navigate', () => {
+test('character selection opens Overview while picker cancellation preserves an intentional section', () => {
   const picking = reduce({ ...initial, section: 'chain' }, { type: 'open-character' });
-  for (const type of ['character-changed', 'close-character']) {
-    assert.deepEqual(plain(reduce(picking, { type })), { section: 'chain', characterPicker: false, scanner: false });
-  }
+  assert.deepEqual(plain(reduce(picking, { type: 'character-changed' })), { section: 'overview', characterPicker: false, scanner: false });
+  assert.deepEqual(plain(reduce(picking, { type: 'close-character' })), { section: 'chain', characterPicker: false, scanner: false });
   assert.deepEqual(plain(reduce(reduce(initial, { type: 'open-scanner' }), { type: 'close-scanner' })), { section: 'echoes', characterPicker: false, scanner: false });
 });
 
@@ -49,5 +48,12 @@ test('fresh visits render character selection immediately, before any workspace 
 test('entry scanning preserves the roster until a reviewed result is applied; cancellation stays on the roster',()=>{
   const scanning=reduce(initial,{type:'open-entry-scanner'});assert.equal(scanning.characterPicker,true);assert.equal(scanning.scanner,true);
   const cancelled=reduce(scanning,{type:'close-scanner'});assert.equal(cancelled.characterPicker,true);assert.equal(cancelled.scanner,false);
-  const applied=reduce(scanning,{type:'section',section:'echoes'});assert.equal(applied.characterPicker,false);assert.equal(applied.section,'echoes');assert.equal(applied.scanner,false);
+  const applied=reduce(scanning,{type:'section',section:'overview'});assert.equal(applied.characterPicker,false);assert.equal(applied.section,'overview');assert.equal(applied.scanner,false);
 });
+
+test('explicit page-load section links retain the requested destination', () => {
+  assert.deepEqual(plain(exportsObject.readWorkspaceLink('#character=rover-f-havoc&section=chain')), { characterId: 'rover-f-havoc', section: 'chain' });
+  assert.deepEqual(plain(exportsObject.readWorkspaceLink('?character=aemeath&section=weapon')), { characterId: 'aemeath', section: 'weapon' });
+  assert.equal(exportsObject.readWorkspaceLink('#character=aemeath&section=invalid'), undefined);
+  assert.equal(exportsObject.readWorkspaceLink(''), undefined);
+ });

@@ -5,6 +5,7 @@ import { getChainNodeIcon } from '../characterReferenceAssets';
 
 const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300';
 interface Props {
+  compact?: boolean;
   characterId: string;
   characterName: string;
   reference?: CharacterReference;
@@ -13,7 +14,7 @@ interface Props {
 }
 
 /** Selecting a chain level and inspecting a node are separate operations. */
-export default function ResonanceChain({ characterId, characterName, reference, level, onChange }: Props) {
+export default function ResonanceChain({ characterId, characterName, reference, level, onChange, compact = false }: Props) {
   const [inspected, setInspected] = useState<number | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -23,7 +24,7 @@ export default function ResonanceChain({ characterId, characterName, reference, 
   useEffect(() => { if (inspected !== null) heading.current?.focus(); }, [inspected]);
   const close = () => { setInspected(null); trigger.current?.focus(); };
   const base = reference?.skills.find(skill => skill.id === node?.replacesSkillId);
-  return <section aria-label="Resonance Chain" className="mb-4 rounded-lg border border-slate-700 bg-slate-950/50 p-3">
+  return <section aria-label="Resonance Chain" className={compact ? 'overview-chain' : 'mb-4 rounded-lg border border-slate-700 bg-slate-950/50 p-3'}>
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2 className="text-xs font-semibold uppercase tracking-widest text-slate-400">Resonance Chain</h2>
       <label className="flex items-center gap-2 text-xs text-slate-300">Chain level
@@ -40,11 +41,11 @@ export default function ResonanceChain({ characterId, characterName, reference, 
         const active = activeChainSequences(level).includes(row.sequence);
         return <div key={row.id} className="flex flex-col items-center">
           <button type="button" aria-label={`Inspect S${row.sequence}: ${row.name}`} aria-describedby={`${id}-${row.sequence}`} aria-expanded={inspected === row.sequence}
-            className={`flex h-16 w-16 items-center justify-center rounded-full border ${active ? 'border-amber-300 bg-amber-950/40' : 'border-slate-600 bg-slate-900 opacity-60'} ${focus}`}
+            className={`chain-node flex h-16 w-16 items-center justify-center rounded-full border ${active ? 'border-amber-300 bg-amber-950/40' : 'border-slate-600 bg-slate-900 opacity-60'} ${focus}`}
             onClick={event => { trigger.current = event.currentTarget; setInspected(row.sequence); }}>
             {icon ? <img src={icon} alt="" className="h-12 w-12 object-contain" /> : <span>S{row.sequence}</span>}
           </button>
-          <span id={`${id}-${row.sequence}`} className={`mt-1 text-xs ${active ? 'text-amber-200' : 'text-slate-500'}`}>S{row.sequence} · {active ? 'Active' : 'Inactive'}</span>
+          <span id={`${id}-${row.sequence}`} className={`chain-node-status mt-1 text-xs ${active ? 'text-amber-200' : 'text-slate-500'}`}>S{row.sequence}<span className="chain-status-divider"> · </span><span>{active ? 'Active' : 'Inactive'}</span></span>
         </div>;
       })}
     </div>

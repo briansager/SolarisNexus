@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { CharacterReference, ReferenceSkill } from '../referenceTypes';
 import type { WeaponType } from '../weaponData';
 import type { SkillLevels, SkillTrackId } from '../buildSettings';
@@ -12,6 +12,8 @@ const selectStyle = `mt-1 min-h-11 w-full min-w-0 rounded border border-slate-60
 type DetailTarget = SkillTrackId | 'other' | { skillId: string };
 
 interface Props {
+  embedded?: boolean;
+  onForteDetails?: () => void;
   characterId: string;
   characterName: string;
   weaponType?: WeaponType;
@@ -21,7 +23,7 @@ interface Props {
   onLevelChange: (id: SkillTrackId, level: number) => void;
 }
 
-export default function SkillBar({ characterId, characterName, weaponType, chainLevel, reference, levels, onLevelChange }: Props) {
+export default function SkillBar({ characterId, characterName, weaponType, chainLevel, reference, levels, onLevelChange, embedded = false, onForteDetails }: Props) {
   const [active, setActive] = useState<DetailTarget | null>(null);
   const [notice, setNotice] = useState('');
   const trigger = useRef<HTMLButtonElement | null>(null);
@@ -29,19 +31,21 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
   const titleId = useId();
   const activeTrack = typeof active === 'string' && active !== 'other' ? active : undefined;
   const secondaryId = active && typeof active === 'object' ? active.skillId : undefined;
-  const close = () => { setActive(null); trigger.current?.focus(); };
+  const close = () => setActive(null);
+  useEffect(() => { if (active === null) trigger.current?.focus(); }, [active]);
   const inspect = (button: HTMLButtonElement, target: DetailTarget) => { trigger.current = button; setActive(target); };
   const utilities = reference?.skills.filter(skill => skill.category === 'Outro Skill' || skill.category === 'Tune Break') ?? [];
-  return <section aria-label="Skills" className={`forte-workspace ${active ? 'has-details' : ''}`}>
+  return <section aria-label="Skills" className={`forte-workspace ${embedded ? 'overview-forte' : active ? 'has-details' : ''}`}>
+    {embedded && <div className="overview-section-heading"><h2>Forte</h2><button type="button" className="workspace-action" onClick={onForteDetails}>Forte workspace</button></div>}
     <div className="forte-stage">
       <div className="forte-branches">
         {skillTracks.map((track, index) => {
           const skill = getTrackReference(reference, track.id);
           const icon = (skill ? getCharacterSkillIcon(characterId, skill.id) : undefined) ?? (track.id === 'basic-attack' ? getNormalAttackIcon(weaponType) : undefined);
           return <div key={track.id} className={`forte-branch branch-${index}`}>
-            <div className="branch-upgrades">
+            <div className={`branch-upgrades ${reference?.nodes?.some(row => row.category === track.category) ? '' : 'no-known-upgrades'}`}>
               {(['upper', 'lower'] as const).map(position => {
-                const node = reference?.nodes?.find(row => row.category === track.category && row.position === position && row.kind === 'inherent');
+                const node = reference?.nodes?.find(row => row.category === track.category && row.position === position);
                 const knownSkill = node?.kind === 'inherent' ? reference?.skills.find(row => row.id === node.skillId) : undefined;
                 const nodeIcon = knownSkill ? getCharacterSkillIcon(characterId, knownSkill.id) : undefined;
                 return <div className="upgrade-position" key={position}>
@@ -49,7 +53,7 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
                     aria-expanded={secondaryId === knownSkill.id} aria-controls={secondaryId === knownSkill.id ? panelId : undefined}
                     onClick={event => inspect(event.currentTarget, { skillId: knownSkill.id })}>
                     <span className="node-face">{nodeIcon ? <img src={nodeIcon} alt="" /> : <span>?</span>}</span>
-                  </button> : <span className={`tree-node unavailable-node ${track.id === 'forte-circuit' ? 'diamond' : 'circle'}`} role="img" aria-label={`${track.label} ${position} upgrade node: data unavailable`}><span className="node-face">—</span></span>}
+                  </button> : node?.kind === 'stat' ? <span className="tree-node circle reference-stat-node" role="img" aria-label={`${track.label} ${position} stat reference: ${node.suppliedSymbol}; bonus and unlock state unavailable`}><span className="node-face" aria-hidden="true">{node.suppliedSymbol === 'star' ? '✧' : '⚔︎'}</span></span> : embedded ? <span className="unknown-upgrade-spacer" aria-hidden="true" /> : <span className={`tree-node unavailable-node ${track.id === 'forte-circuit' ? 'diamond' : 'circle'}`} role="img" aria-label={`${track.label} ${position} upgrade node: data unavailable`}><span className="node-face">—</span></span>}
                 </div>;
               })}
             </div>
@@ -76,8 +80,8 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
       <button type="button" className={`forte-reference ${focusStyle}`} onClick={event => inspect(event.currentTarget, 'other')} aria-expanded={active === 'other'}>Additional skill details</button>
     </div>
     <p role="status" className="sr-only">{notice}</p>
-    {active && <SkillDetailsPanel id={panelId} titleId={titleId} onClose={close} title={`${characterName} · ${activeTrack ? `${skillTracks.find(track => track.id === activeTrack)?.label} · Level ${levels[activeTrack]}` : 'Additional skills'}`}>
-      <p className="my-3 text-xs text-slate-400">Unidentified upper nodes are layout placeholders. Their effects, artwork and unlock settings are unavailable. Known inherent nodes open reference details only.</p>
+    {active && <SkillDetailsPanel forceDialog={embedded} id={panelId} titleId={titleId} onClose={close} title={`${characterName} · ${activeTrack ? `${skillTracks.find(track => track.id === activeTrack)?.label} · Level ${levels[activeTrack]}` : 'Additional skills'}`}>
+      <p className="my-3 text-xs text-slate-400">Stat symbols are reference only; bonuses and unlock states are unavailable. Known inherent nodes open reference details, without changing activation.</p>
       {characterId === 'hsin' && <p className="mb-3 text-xs text-slate-400">Hsin's inherent skills remain available below; their upper/lower positions and Tune Break data are not established in the supplied reference.</p>}
       <p className="mb-3 text-xs text-slate-500">User-supplied reference. Form and mode previews do not change build settings. Skill levels do not affect scores.</p>
       <SkillDetails key={`${characterId}-${activeTrack ?? secondaryId ?? 'other'}`} characterId={characterId} reference={reference} track={activeTrack ?? 'other'} initialSkillId={secondaryId} chainLevel={chainLevel} level={activeTrack ? levels[activeTrack] : undefined} />

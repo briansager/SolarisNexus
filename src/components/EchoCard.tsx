@@ -13,7 +13,8 @@ export default function EchoCard({ echo, index, character, onChange, showScore =
   const data = echoDatabase.find(row => row.id === echo.echoId);
   const secondary = secondaryMainStat(echo);
   const open = (button: HTMLButtonElement, target: string) => { trigger.current = button; setField(target); };
-  const close = () => { setField(null); trigger.current?.focus(); };
+  const close = () => setField(null);
+  useEffect(() => { if (field === null) trigger.current?.focus(); }, [field]);
   return <article className="equipped-echo" aria-label={`Echo slot ${index + 1}: ${data?.name ?? 'Unknown'}`}>
     <div className="echo-card-top"><span>Slot {index + 1}</span>{showScore && <span className="echo-score">Score {calculateEchoScore(echo, character.weights).toFixed(2)}</span>}<button type="button" className="echo-edit" onClick={event => open(event.currentTarget, 'echo')}>Edit<span className="sr-only"> Echo slot {index + 1}</span></button></div>
     <div className="echo-art-area"><button className="echo-artwork" type="button" aria-label={`Change Echo in slot ${index + 1}`} onClick={event => open(event.currentTarget, 'echo')}><img src={getEchoIcon(echo.echoId)} alt={data?.name ?? 'Unknown Echo'} /></button>
@@ -40,6 +41,13 @@ function EchoEditor({ echo, index, initialField, onClose, onSave }: { echo: Echo
   const [secondaryValue, setSecondaryValue] = useState(secondary?.value.toString() ?? '');
   const [rows, setRows] = useState(() => Array.from({ length: 5 }, (_, i) => ({ type: echo.subStats[i]?.type ?? '', value: echo.subStats[i]?.value.toString() ?? '' })));
   const [error, setError] = useState('');
+  const dirty = identity !== echo.echoId || cost !== echo.cost || setId !== echo.setId || main !== (echo.mainStat ?? '') || mainValue !== (echo.mainStatValue?.toString() ?? '') || secondaryType !== (secondary?.type ?? '') || secondaryValue !== (secondary?.value.toString() ?? '') || rows.some((row, i) => row.type !== (echo.subStats[i]?.type ?? '') || row.value !== (echo.subStats[i]?.value.toString() ?? ''));
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };
+    window.addEventListener('beforeunload', warn);
+    return () => window.removeEventListener('beforeunload', warn);
+  }, [dirty]);
   const selected = echoDatabase.find(row => row.id === identity);
   const updateRow = (row: number, field: 'type' | 'value', value: string) => setRows(current => current.map((item, i) => i === row ? { ...item, [field]: value } : item));
   useEffect(() => {
@@ -59,7 +67,7 @@ function EchoEditor({ echo, index, initialField, onClose, onSave }: { echo: Echo
   };
   return <dialog ref={dialog} className="echo-editor" aria-labelledby={`echo-editor-${index}`} onCancel={event => { event.preventDefault(); event.stopPropagation(); onClose(); }}>
     <div className="editor-heading"><h2 id={`echo-editor-${index}`}>Edit Echo slot {index + 1}</h2><button type="button" className="workspace-action" onClick={onClose}>Cancel</button></div>
-    <p className="text-xs text-slate-400 my-3">Changes apply only after Save. Blank values remain unknown. Percentage stat types keep their % units; ATK, HP and DEF without % are flat.</p>
+    <p className="text-xs text-slate-400 my-3">Save or Cancel this draft before changing sections or characters. Changes apply only after Save. Blank values remain unknown. Percentage stat types keep their % units; ATK, HP and DEF without % are flat.</p>
     <div className="echo-editor-grid">
       <label>Cost<select data-field="cost" aria-label="Echo cost" value={cost} onChange={event => { setCost(Number(event.target.value) as Echo['cost']); setIdentity(''); setSetId(''); setMain(''); setMainValue(''); }}>{[1, 3, 4].map(value => <option key={value} value={value}>{value}</option>)}</select></label>
       <label>Echo identity<select data-field="echo" aria-label="Echo identity" value={identity} onChange={event => { const next = echoDatabase.find(row => row.id === event.target.value); setIdentity(event.target.value); if (!next?.sonataSets.includes(setId)) setSetId(''); }}><option value="">Choose Echo</option>{echoDatabase.filter(row => row.cost === cost).map(row => <option value={row.id} key={row.id}>{row.name}</option>)}</select></label>

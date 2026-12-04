@@ -18,6 +18,8 @@ function Artwork({ src, size = 'h-12 w-12' }: { src?: string; size?: string }) {
 }
 
 interface Props {
+  compact?: boolean;
+  onDetails?: () => void;
   observed?: BuildObservation;
   onCheckpointChange?: (key: string) => void;
   selectedId: string | null;
@@ -28,20 +30,20 @@ interface Props {
   onSelect: (id: string | null) => void;
 }
 
-export default function WeaponSection({ selectedId, weaponType, notice, rank, onRankChange, onSelect, observed, onCheckpointChange }: Props) {
+export default function WeaponSection({ selectedId, weaponType, notice, rank, onRankChange, onSelect, observed, onCheckpointChange, compact = false, onDetails }: Props) {
   const [open, setOpen] = useState(false);
   const selected = selectedId ? getWeapon(selectedId) : undefined;
   const checkpoint = weaponCheckpoint(selectedId, observed?.weaponLevel, observed?.weaponAscension);
-  return <section aria-labelledby="weapon-heading" className="mb-6 rounded-lg border border-slate-700 bg-slate-800/50 p-3">
+  return <section aria-labelledby="weapon-heading" className={compact ? 'overview-weapon' : 'mb-6 rounded-lg border border-slate-700 bg-slate-800/50 p-3'}>
     <div className="flex flex-wrap items-center gap-3">
-      <Artwork key={selectedId ?? weaponType} size="h-36 w-36 sm:h-48 sm:w-48" src={selected ? getWeaponIcon(selected.id) : weaponType ? getWeaponTypeIcon(weaponType) : undefined} />
+      <Artwork key={selectedId ?? weaponType} size={compact ? 'h-28 w-28' : 'h-36 w-36 sm:h-48 sm:w-48'} src={selected ? getWeaponIcon(selected.id) : weaponType ? getWeaponTypeIcon(weaponType) : undefined} />
       <div className="min-w-0 flex-1 basis-36">
         <h2 id="weapon-heading" className="text-xs font-bold uppercase tracking-widest text-slate-400">Weapon</h2>
         <p className="break-words font-semibold text-white">{selected?.name ?? 'No weapon selected'}</p>
         <p className="text-xs text-slate-300">{selected ? `${selected.rarity}★ · ${selected.type} · Secondary: ${selected.secondaryStat.suppliedLabel}` : weaponType ?? 'Compatibility unverified'}</p>
         {selected?.secondaryStat.statType === null && <p className="text-xs text-slate-400">Flat or percentage stat not supplied.</p>}
       </div>
-      <button className={`${control} border-indigo-500 text-indigo-200`} onClick={() => setOpen(true)} aria-haspopup="dialog">{selected ? 'Change weapon' : 'Select weapon'}</button>
+      <button className={`${control} border-indigo-500 text-indigo-200`} onClick={() => setOpen(true)} aria-haspopup="dialog">{selected ? 'Change weapon' : compact ? 'Choose weapon' : 'Select weapon'}</button>
       {selected && <button className={control} onClick={() => onSelect(null)}>Clear selection</button>}
     </div>
     {selected && <>
@@ -60,9 +62,10 @@ export default function WeaponSection({ selectedId, weaponType, notice, rank, on
         {checkpoint ? <p className="mt-2 text-amber-100">Base ATK {checkpoint.baseAtk} · Crit. Rate {checkpoint.critRatePercent}%</p> : <p className="mt-2 text-slate-400">{observed?.weaponLevel !== undefined ? `Imported Lv. ${observed.weaponLevel}; phase ${observed.weaponAscension ?? 'unknown'}. ` : ''}No matching checkpoint selected; stats remain unknown.</p>}
         <p className="mt-1 text-xs text-slate-400">Only supplied checkpoints are supported. Level, ascension phase, and rank are independent. No interpolation.</p>
       </div> : <p className="mt-3 text-sm text-slate-400">Level/ascension statistics unavailable for this weapon.{observed?.weaponLevel !== undefined ? ` Imported level: ${observed.weaponLevel}; phase: ${observed.weaponAscension ?? 'unknown'}.` : ''}</p>}
-      {rank === null ? <p className="text-sm text-amber-200">Rank unknown. Choose a rank to show its passive values.</p> : <WeaponPassiveDetails reference={selected.reference} rank={rank} />}
+      {rank === null ? <p className="text-sm text-amber-200">Rank unknown. Choose a rank to show its passive values.</p> : compact ? <details className="overview-passive"><summary>Passive details · Rank {rank}</summary><WeaponPassiveDetails reference={selected.reference} rank={rank} /></details> : <WeaponPassiveDetails reference={selected.reference} rank={rank} />}
     </>}
-    {selected?.reference && <WeaponReferenceDetails key={selected.id} reference={selected.reference} name={selected.name} selectedRank={rank ?? undefined} />}
+    {!compact && selected?.reference && <WeaponReferenceDetails key={selected.id} reference={selected.reference} name={selected.name} selectedRank={rank ?? undefined} />}
+    {compact && <button type="button" className="workspace-action" onClick={onDetails}>Weapon details</button>}
     {!weaponType && <p className="mt-2 text-xs text-amber-200">Compatibility unverified for this character.</p>}
     <p className="mt-2 text-xs text-slate-400">Catalog selection only. Weapons do not affect scores or character totals.</p>
     <p role="status" className="text-sm text-indigo-200">{notice}</p>

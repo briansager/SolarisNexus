@@ -280,3 +280,95 @@ button.tree-node:hover { border-color: #f7df99; }
 .build-history-list time { display:block; color:var(--muted); font-size:12px; }
 .build-history-list li { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-top:1px solid #61778640; }
 .build-history-list span { min-width:0; overflow-wrap:anywhere; flex:1 1 180px; }
+/* Editable Overview composes the existing build editors without another state model. */
+.build-overview { color:var(--text); }
+.overview-upper { display:grid; grid-template-columns:minmax(0,.35fr) minmax(0,.65fr); gap:28px; align-items:start; }
+.overview-column { display:flex; flex-direction:column; gap:24px; min-width:0; }
+.overview-character { display:flex; align-items:center; gap:24px; min-width:0; padding:0; position:relative; }
+.overview-character::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 25% 55%,#46708125,transparent 70%); pointer-events:none; }
+.overview-portrait-stage { width:clamp(160px,17vw,240px); flex-shrink:0; position:relative; padding:12px; }
+.overview-portrait-stage::after { content:''; position:absolute; inset:auto 0 0; height:45px; background:linear-gradient(transparent,#0e1b25); pointer-events:none; }
+.overview-portrait { display:block; width:100%; aspect-ratio:1; object-fit:cover; object-position:center 35%; border:1px solid #d8c18a70; border-radius:50%; box-shadow:0 0 50px #d8c18a0d; }
+.overview-portrait-caption { display:block; margin-top:16px; text-align:center; color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.16em; }
+.overview-character-settings { min-width:0; position:relative; }
+.overview-character-settings h2 { font-size:clamp(24px,2.4vw,36px); line-height:1.15; font-weight:500; overflow-wrap:anywhere; }
+.overview-identity { display:flex; flex-wrap:wrap; align-items:center; gap:6px; color:var(--text-secondary); font-size:13px; margin:12px 0 18px; }
+.overview-identity img { width:24px; height:24px; object-fit:contain; }
+.overview-character-level { display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:var(--text-secondary); font-size:13px; }
+.overview-character-level select { min-height:44px; min-width:70px; max-width:100%; padding:8px 10px; background:var(--secondary); color:var(--gold-bright); border:1px solid var(--border); border-radius:4px; }
+.overview-level-note { color:var(--muted); font-size:12px; line-height:1.5; margin-top:10px; max-width:250px; }
+.overview-skill-area { min-width:0; }
+.overview-chain-area { min-width:0; }
+.overview-weapon-area { min-width:0; }
+.overview-section-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+.overview-section-heading h2 { color:var(--gold); font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.13em; }
+.overview-section-heading p { font-size:12px; color:var(--muted); }
+/* Same Forte tree renderer as the dedicated section, sized for its own column. */
+.overview-forte { display:block; }
+.overview-forte .forte-stage { padding:22px 12px 16px; }
+.overview-forte .forte-branches { min-height:600px; gap:8px; }
+.overview-forte .forte-branch { padding-top:120px; }
+.overview-forte .branch-1, .overview-forte .branch-3 { padding-top:60px; }
+.overview-forte .branch-2 { padding-top:0; }
+.overview-forte .upgrade-position { height:72px; width:54px; }
+.overview-forte .branch-upgrades::before { top:24px; bottom:-36px; }
+.overview-forte .no-known-upgrades { display:none; }
+.overview-forte .main-node { width:64px; height:64px; margin-top:16px; }
+.overview-forte .small-node, .overview-forte .reference-stat-node { width:44px; height:44px; }
+.reference-stat-node { box-shadow:0 0 0 3px #a7c8cf1a; background:#9dabad; }
+.reference-stat-node .node-face { background:#bac5c5; color:#263942; font-family:"Segoe UI Symbol",sans-serif; font-size:24px; }
+.overview-forte .branch-caption { margin-top:24px; }
+.overview-forte .branch-caption h2 { font-size:13px; line-height:1.35; min-height:42px; }
+.overview-forte .forte-utilities { left:31%; right:31%; bottom:72px; gap:26px; }
+.overview-forte .utility-node { width:54px; height:54px; }
+.overview-forte .forte-utilities > div > span { font-size:12px; }
+.overview-chain { padding:18px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.overview-chain > .grid { grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; margin-top:16px; }
+.overview-chain .chain-node { width:48px; height:48px; position:relative; }
+.overview-chain .chain-node img { width:36px; height:36px; }
+.overview-chain .chain-node[aria-expanded='true']::after { content:''; position:absolute; inset:-5px; border:1px dashed var(--text); border-radius:50%; pointer-events:none; }
+.overview-chain .chain-node-status { display:flex; flex-direction:column; align-items:center; font-size:11px; color:var(--text-secondary); line-height:1.5; margin-top:8px; }
+.overview-chain .chain-status-divider { display:none; }
+.overview-weapon { min-width:0; padding-bottom:20px; border-bottom:1px solid var(--border); }
+.overview-weapon select { width:auto; max-width:100%; min-width:0; min-height:44px; white-space:normal; }
+.overview-weapon button, .overview-weapon summary { min-height:44px; }
+.overview-weapon > .workspace-action { margin-top:12px; }
+.overview-passive { font-size:13px; color:var(--gold); margin:10px 0; }
+.overview-passive > summary { cursor:pointer; padding:12px 0; }
+.overview-echo-area { margin-top:30px; padding-top:22px; border-top:1px solid var(--border); min-width:0; }
+.overview-echo-area .equipped-echo-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr)); }
+@media(min-width:1100px) {
+  .workspace-layout.overview-layout { max-width:1840px; grid-template-columns:145px minmax(0,1fr); }
+  .overview-layout .workspace-main { padding:22px 20px; }
+  .overview-layout .workspace-navigation { padding:20px 8px; gap:8px; }
+  .overview-layout .workspace-navigation button { min-height:64px; padding:10px 8px; }
+  .overview-layout .workspace-navigation svg { width:24px; height:24px; }
+}
+@media(min-width:1400px) and (max-width:1699px) { .overview-character { flex-direction:column; align-items:flex-start; gap:16px; } .overview-portrait-stage { width:220px; align-self:center; } }
+@media(min-width:1700px) { .overview-forte .main-node { width:72px; height:72px; } }
+@media(max-width:1399px) { .overview-upper { grid-template-columns:minmax(0,1fr); gap:24px; } .overview-portrait-stage { width:180px; } }
+@media(max-width:699px) {
+  .overview-character { gap:12px; align-items:center; }
+  .overview-portrait-stage { width:120px; padding:0; }
+  .overview-portrait-caption { font-size:9px; letter-spacing:.1em; }
+  .overview-character-settings h2 { font-size:24px; }
+  .overview-character-settings .roster-eyebrow { font-size:10px; letter-spacing:.12em; }
+  .overview-identity { gap:4px; font-size:12px; margin:8px 0 12px; }
+  .overview-level-note { font-size:11px; }
+  .overview-chain > .grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 10px; }
+  .overview-echo-area .equipped-echo-grid { grid-template-columns:minmax(0,1fr); }
+}
+
+.build-overview summary { min-height:44px; align-content:center; }
+
+@media(max-width:699px) {
+  .overview-forte .forte-stage { padding:20px 10px 12px; }
+  .overview-forte .forte-branches { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 12px; min-height:0; }
+  .overview-forte .forte-branch { padding-top:0; }
+  .overview-forte .branch-2 { grid-column:1/-1; }
+  .overview-forte .upgrade-position { height:58px; }
+  .overview-forte .main-node { width:58px; height:58px; }
+  .overview-forte .branch-upgrades::before { top:22px; bottom:-28px; }
+  .overview-forte .forte-utilities { position:static; margin:28px auto 0; gap:42px; }
+  .overview-forte .branch-caption h2 { font-size:13px; }
+}
