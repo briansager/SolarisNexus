@@ -1,4 +1,5 @@
 import { checkpointKey, weaponCheckpoint, isWeaponObservationCompatible } from '../weaponProgression';
+import { checkpointSecondary } from '../referenceTypes';
 import type { BuildObservation } from '../types';
 import { useEffect, useRef, useState } from 'react';
 import { getWeapon, weaponTypes } from '../weaponData';
@@ -63,7 +64,7 @@ export default function WeaponSection({ selectedId, weaponType, notice, rank, on
             {selected.reference.checkpoints.map(row => <option key={checkpointKey(row)} value={checkpointKey(row)}>Lv. {row.level}/{row.levelCap} · Phase {row.ascension}</option>)}
           </select>
         </label>
-        {checkpoint ? <p className="mt-2 text-amber-100">Base ATK {checkpoint.baseAtk} · Crit. Rate {checkpoint.critRatePercent}%</p> : <p className="mt-2 text-slate-400">{observed?.weaponLevel !== undefined ? `Build Lv. ${observed.weaponLevel}; phase ${observed.weaponAscension ?? 'unknown'}. ` : ''}No matching checkpoint selected; stats remain unknown.</p>}
+        {checkpoint ? <p className="mt-2 text-amber-100">Base ATK {checkpoint.baseAtk} · {checkpointSecondary(checkpoint).label} {checkpointSecondary(checkpoint).value}%</p> : <p className="mt-2 text-slate-400">{observed?.weaponLevel !== undefined ? `Build Lv. ${observed.weaponLevel}; phase ${observed.weaponAscension ?? 'unknown'}. ` : ''}No matching checkpoint selected; stats remain unknown.</p>}
         <p className="mt-1 text-xs text-slate-400">Build level, ascension phase, and rank are independent. Numerical stats are shown only for supplied checkpoints; no interpolation.</p>
       </div> : <p className="mt-3 text-sm text-slate-400">Level/ascension statistics unavailable for this weapon.{observed?.weaponLevel !== undefined ? ` Build level: ${observed.weaponLevel}; phase: ${observed.weaponAscension ?? 'unknown'}.` : ''}</p>}
       {rank === null ? <p className="text-sm text-amber-200">Rank unknown. Choose a rank to show its passive values.</p> : compact ? <details className="overview-passive"><summary>Passive details · Rank {rank}</summary><WeaponPassiveDetails reference={selected.reference} rank={rank} /></details> : <WeaponPassiveDetails reference={selected.reference} rank={rank} />}

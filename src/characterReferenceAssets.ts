@@ -25,6 +25,23 @@ export const normalAttackIconPaths = {
   Sword: './assets/characters/normal attacks/Skill_Sword.png',
   Pistols: './assets/characters/normal attacks/Skill_Pistols.png',
 } as const;
+export const galbrenaSkillIconPaths: Readonly<Record<string, string>> = {
+  'edge-transcended': './assets/characters/5star/Galbrena/Skill_Edge_Transcended.png',
+  'beyond-threshold': './assets/characters/5star/Galbrena/Skill_Beyond_Threshold.png',
+  'hellfire-absolution': './assets/characters/5star/Galbrena/Skill_Hellfire_Absolution.png',
+  'hellflare-overload': './assets/characters/5star/Galbrena/Skill_Hellflare_Overload.png',
+  'ashen-pursuit': './assets/characters/5star/Galbrena/Skill_Ashen_Pursuit.png',
+  'oathbound-hunt': './assets/characters/5star/Galbrena/Skill_Oathbound_Hunt.png',
+  'sin-feaster': './assets/characters/5star/Galbrena/Skill_Sin_Feaster.png',
+};
+export const galbrenaChainIconPaths: Readonly<Record<string, string>> = {
+  'heart-of-defiance-ever-ablaze': './assets/characters/5star/Galbrena/Sequence_Node_Heart_of_Defiance_Ever_Ablaze.png',
+  'hellbound-dive-of-fire-and-abyss': './assets/characters/5star/Galbrena/Sequence_Node_Hellbound_Dive_of_Fire_and_Abyss.png',
+  'hunters-blood-oath-rekindled': './assets/characters/5star/Galbrena/Sequence_Node_Hunter%27s_Blood_Oath_Rekindled.png',
+  'carry-forth-this-fading-spark': './assets/characters/5star/Galbrena/Sequence_Node_Carry_Forth_This_Fading_Spark.png',
+  'though-light-fades-torment-consumes': './assets/characters/5star/Galbrena/Sequence_Node_Though_Light_Fades%2C_Torment_Consumes.png',
+  'i-remain-who-i-am-eternal-my-flame': './assets/characters/5star/Galbrena/Sequence_Node_I_Remain_Who_I_am%2C_Eternal_My_Flame.png',
+};
 export const aemeathChainIconPaths: Readonly<Record<string, string>> = {
   'gilded-glimmer-of-the-first-dawn': './assets/characters/5star/Aemeath/Sequence_Node_Gilded_Glimmer_of_the_First_Dawn.png',
   'downy-notes-of-snowfluff': './assets/characters/5star/Aemeath/Sequence_Node_Downy_Notes_of_Snowfluff.png',
@@ -34,24 +51,24 @@ export const aemeathChainIconPaths: Readonly<Record<string, string>> = {
   'a-zephyr-kissed-journey-to-you': './assets/characters/5star/Aemeath/Sequence_Node_A_Zephyr-Kissed_Journey_to_You.png',
 };
 const modules = import.meta.glob<string>([
-  './assets/characters/5star/{Hsin,Aemeath}/**/*.{png,webp,jpg,jpeg}',
+  './assets/characters/5star/{Hsin,Aemeath,Galbrena}/**/*.{png,webp,jpg,jpeg}',
   './assets/characters/normal attacks/*.{png,webp,jpg,jpeg}',
 ], { eager: true, import: 'default' });
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
 export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {
-  const paths = characterId === 'hsin' ? hsinSkillIconPaths : characterId === 'aemeath' ? aemeathSkillIconPaths : undefined;
+  const paths = characterId === 'hsin' ? hsinSkillIconPaths : characterId === 'aemeath' ? aemeathSkillIconPaths : characterId === 'galbrena' ? galbrenaSkillIconPaths : undefined;
   return paths ? modules[paths[skillId]] : undefined;
 };
 export const getNormalAttackIcon = (type: keyof typeof normalAttackIconPaths | undefined): string | undefined =>
   type ? modules[normalAttackIconPaths[type]] : undefined;
 export const getChainNodeIcon = (characterId: string, nodeId: string): string | undefined =>
-  characterId === 'aemeath' ? modules[aemeathChainIconPaths[nodeId]] : undefined;
+  characterId === 'aemeath' ? modules[aemeathChainIconPaths[nodeId]] : characterId === 'galbrena' ? modules[galbrenaChainIconPaths[nodeId]] : undefined;
 export const hsinSkillAssetDiagnostics = {
   missing: Object.entries(hsinSkillIconPaths).filter(([, path]) => !modules[path]).map(([id]) => id),
-  unmapped: Object.keys(modules).filter(path => path.includes('/Hsin/') && !Object.values(hsinSkillIconPaths).includes(path)),
+  unmapped: Object.keys(modules).filter(path => path.includes('/Hsin/Skill_') && !Object.values(hsinSkillIconPaths).includes(path)),
 };
 export const referenceAssetDiagnostics = {
-  missing: [...Object.values(hsinSkillIconPaths), ...Object.values(aemeathSkillIconPaths), ...Object.values(aemeathChainIconPaths), ...Object.values(normalAttackIconPaths)].filter(path => !modules[path]),
+  missing: [...Object.values(hsinSkillIconPaths), ...Object.values(aemeathSkillIconPaths), ...Object.values(aemeathChainIconPaths), ...Object.values(galbrenaSkillIconPaths), ...Object.values(galbrenaChainIconPaths), ...Object.values(normalAttackIconPaths)].filter(path => !modules[path]),
   unmapped: Object.keys(modules).filter(path => path.includes('/Aemeath/') && ![...Object.values(aemeathSkillIconPaths), ...Object.values(aemeathChainIconPaths)].includes(path)),
 };
 if (import.meta.env.DEV && referenceAssetDiagnostics.missing.length) {

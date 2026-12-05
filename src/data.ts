@@ -1,4 +1,5 @@
 import { aemeathReference } from './aemeathReference';
+import { galbrenaReference } from './galbrenaReference';
 import { hsinReference } from './hsinReference';
 import type { Character } from './types';
 
@@ -85,7 +86,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
   },
   {
-    id: 'galbrena', name: 'Galbrena', rarity: 5, element: 'Fusion', weaponType: 'Pistol',
+    id: 'galbrena', reference: galbrenaReference, name: 'Galbrena', rarity: 5, element: 'Fusion', weaponType: 'Pistol',
     bestWeapon: 'Lux & Umbra', bestEcho: 'Corrosaurus', recommendedSets: "3-pc Flamewing's Shadow + 2-pc Flaming Clawprint",
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Fusion DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }

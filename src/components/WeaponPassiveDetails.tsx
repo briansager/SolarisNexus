@@ -18,7 +18,7 @@ export default function WeaponPassiveDetails({ reference, rank }: { reference?: 
       <p className="mb-3 leading-relaxed">{reference.passive.description}</p>
       <ul className="space-y-2">{reference.passive.effects.map(effect => <li key={effect.parameter}>
         <strong>{effect.description}:</strong> {effect.trigger} Recipient: {effect.recipient}.
-        {' '}{effect.durationSeconds !== undefined ? `Duration: ${effect.durationSeconds}s.` : effect.kind === 'attribute-dmg-bonus' ? 'Unconditional grant; no trigger duration specified.' : 'Duration not supplied.'}
+        {' '}{effect.durationSeconds !== undefined ? `Duration: ${effect.durationSeconds}s.` : effect.kind === 'attribute-dmg-bonus' || effect.kind === 'atk-bonus' ? 'Unconditional grant; no trigger duration specified.' : 'Duration not supplied.'}
         {' '}{effect.triggerIntervalSeconds !== undefined && `Trigger interval: ${effect.triggerIntervalSeconds}s.`}
       </li>)}</ul>
     </details>

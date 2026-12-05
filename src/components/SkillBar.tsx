@@ -82,6 +82,7 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
     {active && <SkillDetailsPanel forceDialog={embedded} id={panelId} titleId={titleId} onClose={close} title={`${characterName} · ${activeTrack ? `${skillTracks.find(track => track.id === activeTrack)?.label} · Level ${levels[activeTrack]}` : 'Additional skills'}`}>
       <p className="my-3 text-xs text-slate-400">Stat symbols are reference only; bonuses and unlock states are unavailable. Known inherent nodes open reference details, without changing activation.</p>
       {characterId === 'hsin' && <p className="mb-3 text-xs text-slate-400">Hsin's inherent skills remain available below; their upper/lower positions and Tune Break data are not established in the supplied reference.</p>}
+      {characterId === 'galbrena' && <p className="mb-3 text-xs text-slate-400">Oathbound Hunt above Sin Feaster is a presentation choice; their order is unverified. No stat-node bonuses, unlock data or Galbrena-specific Tune Break were supplied.</p>}
       <p className="mb-3 text-xs text-slate-500">User-supplied reference. Form and mode previews do not change build settings. Skill levels do not affect scores.</p>
       <SkillDetails key={`${characterId}-${activeTrack ?? secondaryId ?? 'other'}`} characterId={characterId} reference={reference} track={activeTrack ?? 'other'} initialSkillId={secondaryId} chainLevel={chainLevel} level={activeTrack ? levels[activeTrack] : undefined} />
     </SkillDetailsPanel>}
@@ -138,11 +139,16 @@ function SkillDetails({ characterId, reference, track, level, initialSkillId, ch
     {action && <div className="my-3 rounded border border-slate-700 p-3 text-sm">
       <p className="font-semibold">{action.name}</p>
       <p className="my-1 text-xs text-indigo-200">Damage classification: {action.damageClassification ?? 'not explicitly supplied'}</p>
-      {level !== undefined && <p className="break-words text-amber-100">{scaling ? `Level ${level}: ${scaling}` : `Scaling for level ${level} is unavailable.`}</p>}
+      {level !== undefined && !action.fixedDamage && <p className="break-words text-amber-100">{scaling ? `Level ${level}: ${scaling}` : `Scaling for level ${level} is unavailable.`}</p>}
+      {action.fixedDamage && <p className="text-amber-100">Fixed damage: {action.fixedDamage.amount} {action.fixedDamage.element} DMG. No DMG buffs apply; this is not ATK scaling.</p>}
       {action.scalingBase && <p className="text-xs text-indigo-200">Scaling base: {action.scalingBase}. This is not ATK scaling.</p>}
       {action.sourceNotes?.map(note => <p key={note} className="my-2 text-xs text-amber-200">Source uncertainty: {note}</p>)}
       {action.fixedScaling && <p>Supplied fixed scaling: {action.fixedScaling}</p>}
       {action.cooldownSeconds !== undefined && <p className="mt-1 text-xs text-slate-400">Cooldown: {action.cooldownSeconds}s</p>}
+      {action.staminaCost !== undefined && <p className="text-xs text-slate-400">Stamina cost: {action.staminaCost}</p>}
+      {action.staminaPerSecond !== undefined && <p className="text-xs text-slate-400">Stamina cost: {action.staminaPerSecond}/s</p>}
+      {action.energyCost !== undefined && <p className="text-xs text-slate-400">Energy cost: {action.energyCost}</p>}
+      {action.concertoGain !== undefined && <p className="text-xs text-slate-400">Concerto gain: {action.concertoGain}</p>}
     </div>}
     {!action && level !== undefined && <p className="my-3 text-sm text-slate-400">Scaling for level {level} is unavailable.</p>}
     {reference && <details className="mt-3 text-xs text-slate-400">

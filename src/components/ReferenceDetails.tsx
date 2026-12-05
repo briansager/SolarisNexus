@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import type { CharacterReference, Provenance, UpgradeCost, WeaponReference } from '../referenceTypes';
-import { totalUpgradeCosts } from '../referenceTypes';
+import { checkpointSecondary, totalUpgradeCosts } from '../referenceTypes';
 import { getWeapon } from '../weaponData';
 import WeaponPassiveDetails from './WeaponPassiveDetails';
 
@@ -72,6 +72,7 @@ export function WeaponReferenceDetails({ reference, name, selectedRank }: { refe
   const [rank, setRank] = useState('');
   const selectId = useId();
   const previewRank = reference.passive.ranks.find(row => String(row.rank) === rank);
+  const secondaryLabel = reference.checkpoints[0] ? checkpointSecondary(reference.checkpoints[0]).label : 'Secondary stat';
   return <details className={blockStyle}>
     <summary className={summaryStyle}>{name} progression &amp; passive</summary>
     <SourceNote provenance={reference.provenance} />
@@ -82,10 +83,10 @@ export function WeaponReferenceDetails({ reference, name, selectedRank }: { refe
       <p className="mb-2 text-xs text-slate-400">Percentage values use percentage points (5.4 means 5.4%). Intermediate levels are unavailable.</p>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <caption className="sr-only">{name} base ATK and Crit Rate by phase and level</caption>
-          <thead><tr>{['Phase', 'Level', 'Base ATK', 'Crit Rate'].map(label => <th className="p-2" scope="col" key={label}>{label}</th>)}</tr></thead>
+          <caption className="sr-only">{name} base ATK and {secondaryLabel} by phase and level</caption>
+          <thead><tr>{['Phase', 'Level', 'Base ATK', secondaryLabel].map(label => <th className="p-2" scope="col" key={label}>{label}</th>)}</tr></thead>
           <tbody>{reference.checkpoints.map(row => <tr key={`${row.ascension}-${row.level}`} className="border-t border-slate-700">
-            <th className="p-2" scope="row">{row.ascension}✦</th><td className="p-2">{row.level}/{row.levelCap}</td><td className="p-2">{row.baseAtk}</td><td className="p-2">{row.critRatePercent.toFixed(1)}%</td>
+            <th className="p-2" scope="row">{row.ascension}✦</th><td className="p-2">{row.level}/{row.levelCap}</td><td className="p-2">{row.baseAtk}</td><td className="p-2">{checkpointSecondary(row).value.toFixed(1)}%</td>
           </tr>)}</tbody>
         </table>
       </div>

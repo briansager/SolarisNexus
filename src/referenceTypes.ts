@@ -15,9 +15,13 @@ export interface CharacterCheckpoint extends Checkpoint {
   readonly baseHp: number;
   readonly baseDef: number;
 }
-export interface WeaponCheckpoint extends Checkpoint {
-  readonly critRatePercent: PercentPoints;
-}
+export type WeaponCheckpoint = Checkpoint & (
+  | { readonly critRatePercent: PercentPoints; readonly critDmgPercent?: never }
+  | { readonly critDmgPercent: PercentPoints; readonly critRatePercent?: never }
+);
+export const checkpointSecondary = (row: WeaponCheckpoint) => row.critDmgPercent !== undefined
+  ? { label: 'Crit. DMG', value: row.critDmgPercent }
+  : { label: 'Crit. Rate', value: row.critRatePercent };
 export interface UpgradeCost {
   readonly from: number;
   readonly to: number;
@@ -37,10 +41,10 @@ export function totalUpgradeCosts(costs: readonly UpgradeCost[]): MaterialTotals
   }
   return { shellCredit, materials };
 }
-export type DamageClassification = 'Resonance Skill DMG' | 'Resonance Liberation DMG' | 'Tune Rupture DMG';
+export type DamageClassification = 'Resonance Skill DMG' | 'Resonance Liberation DMG' | 'Tune Rupture DMG' | 'Heavy Attack DMG' | 'Echo Skill DMG' | 'Basic Attack DMG';
 export interface ReferenceAction {
   readonly name: string;
-  readonly form?: 'Answering' | 'Illumining' | 'Aemeath' | 'Mech';
+  readonly form?: 'Answering' | 'Illumining' | 'Aemeath' | 'Mech' | 'Threshold State' | 'Demon Hypostasis';
   readonly state?: 'Mechanism Dominion';
   readonly mode?: 'Unison' | 'Electro Flare' | 'Tune Rupture' | 'Fusion Burst';
   readonly scalingBase?: 'Tune AMP';
@@ -52,6 +56,11 @@ export interface ReferenceAction {
   readonly level10?: string;
   readonly fixedScaling?: string;
   readonly cooldownSeconds?: number;
+  readonly staminaCost?: number;
+  readonly staminaPerSecond?: number;
+  readonly energyCost?: number;
+  readonly concertoGain?: number;
+  readonly fixedDamage?: { readonly amount: number; readonly element: 'Fusion'; readonly receivesDamageBuffs: false };
 }
 export interface ReferenceSkill {
   readonly id: string;
@@ -92,7 +101,10 @@ export interface CharacterReference {
 }
 export interface PassiveRank {
   readonly rank: 1 | 2 | 3 | 4 | 5;
-  readonly allAttributeDmgBonusPercent: PercentPoints;
+  readonly allAttributeDmgBonusPercent?: PercentPoints;
+  readonly atkBonusPercent?: PercentPoints;
+  readonly heavyAttackDmgAmplificationCapPercent?: PercentPoints;
+  readonly echoSkillDmgAmplificationCapPercent?: PercentPoints;
   readonly resonanceSkillDmgAmplificationPercent?: PercentPoints;
   readonly electroResIgnoredPercent?: PercentPoints;
   readonly electroFlareDmgTakenAmplificationPercent?: PercentPoints;
@@ -101,7 +113,7 @@ export interface PassiveRank {
 }
 export interface PassiveEffect {
   readonly parameter: Exclude<keyof PassiveRank, 'rank'>;
-  readonly kind: 'attribute-dmg-bonus' | 'damage-amplification' | 'resistance-ignored' | 'defense-ignored' | 'damage-taken-amplification';
+  readonly kind: 'attribute-dmg-bonus' | 'atk-bonus' | 'damage-amplification' | 'resistance-ignored' | 'defense-ignored' | 'damage-taken-amplification';
   readonly description: string;
   readonly trigger: string;
   readonly recipient: string;

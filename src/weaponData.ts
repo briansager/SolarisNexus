@@ -1,4 +1,5 @@
 import { everbrightPolestarReference } from './everbrightPolestarReference';
+import { luxUmbraReference } from './luxUmbraReference';
 import { bloomingJadehavenReference } from './bloomingJadehavenReference';
 import type { WeaponReference } from './referenceTypes';
 import type { StatType } from './types';
@@ -99,7 +100,7 @@ export const pistolWeapons = [
   { id: 'cadenza', name: 'Cadenza', type: 'Pistols', rarity: 4, secondaryStat: energyRegen, iconPath: 'pistol/Weapon_Cadenza.png' },
   { id: 'guardian-pistols', name: 'Guardian Pistols', type: 'Pistols', rarity: 3, secondaryStat: atk, iconPath: 'pistol/Weapon_Guardian_Pistols.png' },
   { id: 'lullaby', name: 'Lullaby', type: 'Pistols', rarity: 5, secondaryStat: energyRegen, iconPath: 'pistol/Weapon_Lullaby.png' },
-  { id: 'lux-and-umbra', name: 'Lux & Umbra', type: 'Pistols', rarity: 5, secondaryStat: critDmg, iconPath: 'pistol/Weapon_Lux_%26_Umbra.png' },
+  { id: 'lux-and-umbra', reference: luxUmbraReference, name: 'Lux & Umbra', type: 'Pistols', rarity: 5, secondaryStat: critDmg, iconPath: 'pistol/Weapon_Lux_%26_Umbra.png' },
   { id: 'novaburst', name: 'Novaburst', type: 'Pistols', rarity: 4, secondaryStat: atk, iconPath: 'pistol/Weapon_Novaburst.png' },
   { id: 'originite-type-iii', name: 'Originite: Type III', type: 'Pistols', rarity: 3, secondaryStat: atk, iconPath: 'pistol/Weapon_Originite_Type_III.png' },
   { id: 'phasic-homogenizer', name: 'Phasic Homogenizer', type: 'Pistols', rarity: 5, secondaryStat: critDmg, iconPath: 'pistol/Weapon_Phasic_Homogenizer.png' },
