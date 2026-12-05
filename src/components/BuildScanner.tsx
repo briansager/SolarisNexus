@@ -6,12 +6,14 @@ import { recognizeOfficialCard } from '../officialCardRecognition';
 import { correctedCardEcho, hasUsableOfficialScan, previewCardEcho } from '../officialBuildScan';
 import type { OfficialBuildScan } from '../officialBuildScan';
 import { charactersData } from '../data';
-import { echoDatabase } from '../echoData';
 import { weaponCatalog } from '../weaponData';
 import { isRover, roverElementOrder } from '../characterRoster';
 import { baseCharacterId } from '../characterIdentity';
 import { skillTracks } from '../buildSettings';
 import EchoCard from './EchoCard';
+import EchoPicker from './EchoPicker';
+import { resolveUnknownCardEcho } from '../echoPickerModel';
+import { useModalDialog } from '../useModalDialog';
 
 interface Props { initialScan?: OfficialBuildScan | null; previousCharacterName?: string; onComplete: (scan: OfficialBuildScan, automatic?: boolean) => boolean; onClose: () => void; }
 const selectableCharacters = charactersData.flatMap(row => isRover(row.id) ? roverElementOrder.map(element => ({ id: `${row.id}-${element.toLowerCase()}`, label: `${row.name} · ${element}` })) : [{ id: row.id, label: row.name }]);
@@ -22,6 +24,7 @@ export default function BuildScanner({ onComplete, onClose, previousCharacterNam
   const [progress, setProgress] = useState(0);
   const [scan, setScan] = useState<OfficialBuildScan | null>(initialScan ?? null);
   const [error, setError] = useState('');
+  const [echoIdentitySlot, setEchoIdentitySlot] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -30,12 +33,8 @@ export default function BuildScanner({ onComplete, onClose, previousCharacterNam
   const busy = stage !== 'idle' && stage !== 'review';
   const stopWorker = () => { const old = worker.current; worker.current = null; if (old) void old.terminate().catch(() => undefined); };
   const close = () => { job.current++; stopWorker(); onClose(); };
-  useEffect(() => {
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const overflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
-    dialog.current?.showModal(); heading.current?.focus();
-    return () => { job.current++; stopWorker(); document.body.style.overflow = overflow; if (previous?.isConnected) previous.focus(); };
-  }, []);
+  useModalDialog(dialog, '#scanner-title');
+  useEffect(() => () => { job.current++; stopWorker(); }, []);
   useEffect(() => { if (stage === 'review') heading.current?.focus(); }, [stage]);
   const recognize = async (file: File) => {
     const generation = ++job.current; stopWorker();
@@ -96,9 +95,13 @@ export default function BuildScanner({ onComplete, onClose, previousCharacterNam
       <details className="my-3 text-xs text-slate-400"><summary>Unknown settings and application rules</summary>{scan.notes.map(note => <p className="my-2" key={note}>{note}</p>)}<p>New skill settings default to 1 and new chains to S0; those defaults are not recognized values. New scanned weapons keep an unknown rank until you confirm it. Weapon levels apply only with a confirmed weapon. Displayed character/weapon levels are stored as imported reference information and do not change calculations.</p></details>
       <div className="equipped-echo-grid">{scan.echoes.map(row => {
         const echo = previewCardEcho(row);
-        return echo ? <div key={row.index}><label className="scan-include"><input type="checkbox" aria-label={`Apply Echo slot ${row.index + 1}`} checked={!row.skip} onChange={event => setScan({ ...scan, echoes: scan.echoes.map(item => item.index === row.index ? { ...item, skip: !event.target.checked } : item) })} />Apply slot {row.index + 1}</label>{row.corrected && <p className="mb-2 text-xs text-indigo-200">Edited in review. Blank fields will replace existing values with unknown.</p>}{row.cost === undefined && <p className="mb-2 text-xs text-amber-200">Card cost unknown; the displayed cost comes from the selected database Echo.</p>}<EchoCard showScore={!!character} echo={echo} index={row.index} character={character ?? charactersData[0]} onChange={(_, corrected) => setScan({ ...scan, echoes: scan.echoes.map(item => item.index === row.index ? { ...correctedCardEcho(corrected, row.index), skip: row.skip } : item) })} /></div> : <section key={row.index} className="unknown-echo"><h3>Slot {row.index + 1}: Echo unknown</h3><p>Recognized fields are held for review. Choose an identity to apply this slot, or leave it unchanged.</p><p>Card cost: {row.cost ?? 'Unknown'}</p><p>{statLabel(row.mainStat)}: {statValue(row.mainStat, row.mainStatValue)}</p><p>{row.secondaryMainStat?.type ?? 'Secondary'}: {row.secondaryMainStat?.value ?? 'Unknown'}</p><ul>{Array.from({ length: 5 }, (_, i) => <li key={i}>{row.subStats[i] ? `${statLabel(row.subStats[i]!.type)}: ${statValue(row.subStats[i]!.type, row.subStats[i]!.value)}` : `Substat ${i + 1}: Unknown`}</li>)}</ul><label>Echo identity<select aria-label={`Slot ${row.index + 1} detected Echo`} value="" onChange={event => { const data = echoDatabase.find(item => item.id === event.target.value); if (data) setScan({ ...scan, echoes: scan.echoes.map(item => item.index === row.index ? { ...item, echoId: data.id, cost: data.cost } : item) }); }}><option value="">Unknown — skip slot</option>{echoDatabase.map(item => <option key={item.id} value={item.id}>{item.name} · Cost {item.cost}</option>)}</select></label></section>;
+        return echo ? <div key={row.index}><label className="scan-include"><input type="checkbox" aria-label={`Apply Echo slot ${row.index + 1}`} checked={!row.skip} onChange={event => setScan({ ...scan, echoes: scan.echoes.map(item => item.index === row.index ? { ...item, skip: !event.target.checked } : item) })} />Apply slot {row.index + 1}</label>{row.corrected && <p className="mb-2 text-xs text-indigo-200">Edited in review. Blank fields will replace existing values with unknown.</p>}{row.cost === undefined && <p className="mb-2 text-xs text-amber-200">Card cost unknown; the displayed cost comes from the selected database Echo.</p>}<EchoCard showScore={!!character} echo={echo} index={row.index} character={character ?? charactersData[0]} onChange={(_, corrected) => setScan({ ...scan, echoes: scan.echoes.map(item => item.index === row.index ? { ...correctedCardEcho(corrected, row.index), skip: row.skip } : item) })} /></div> : <section key={row.index} className="unknown-echo"><h3>Slot {row.index + 1}: Echo unknown</h3><p>Recognized fields are held for review. Choose an identity to apply this slot, or leave it unchanged.</p><p>Card cost: {row.cost ?? 'Unknown'}</p><p>{statLabel(row.mainStat)}: {statValue(row.mainStat, row.mainStatValue)}</p><p>{row.secondaryMainStat?.type ?? 'Secondary'}: {row.secondaryMainStat?.value ?? 'Unknown'}</p><ul>{Array.from({ length: 5 }, (_, i) => <li key={i}>{row.subStats[i] ? `${statLabel(row.subStats[i]!.type)}: ${statValue(row.subStats[i]!.type, row.subStats[i]!.value)}` : `Substat ${i + 1}: Unknown`}</li>)}</ul><button type="button" className="workspace-action" aria-label={`Choose Echo for scanned slot ${row.index + 1}`} onClick={() => setEchoIdentitySlot(row.index)}>Choose Echo</button></section>;
       })}</div>
       <div className="editor-footer"><button type="button" className="workspace-action" onClick={close}>Cancel scan</button></div>
     </>}
+    {scan && echoIdentitySlot !== null && <EchoPicker slot={echoIdentitySlot} onClose={() => setEchoIdentitySlot(null)} onChoose={(echoId, sonataId) => {
+      setScan(current => current ? { ...current, echoes: current.echoes.map(row => row.index === echoIdentitySlot ? resolveUnknownCardEcho(row, echoId, sonataId) : row) } : current);
+      setEchoIdentitySlot(null);
+    }} />}
   </dialog>;
 }
