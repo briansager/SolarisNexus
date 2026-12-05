@@ -57,6 +57,7 @@ export default function ResonanceChain({ characterId, characterName, reference, 
       </div>
       <p className="my-2 text-xs text-slate-400">{node.sequence <= level ? 'Active at the selected chain level.' : 'Inactive node preview.'} Inspecting details does not select or unlock a node. User-supplied data, not independently verified.</p>
       <div className="space-y-2 text-sm text-slate-300">{node.descriptions.map((line, index) => <p key={index}>{line}</p>)}</div>
+      {node.actions?.map(action => <div key={action.name} className="mt-2 text-sm text-slate-300"><p className="font-semibold">{action.name}</p><p>{action.fixedScaling}</p><p className="text-xs text-indigo-200">Damage classification: {action.damageClassification ?? 'not explicitly supplied'}</p></div>)}
       {node.unresolved?.map(line => <p key={line} className="mt-2 text-xs text-amber-200">Source uncertainty: {line}</p>)}
       {base && <>
         <p className="mt-3 text-xs text-indigo-200">{level >= node.sequence ? `S${node.sequence} replaces ${base.name}. The base effect is inactive; the two are not stacked.` : `Selecting S${node.sequence} or higher would replace ${base.name}. This is only a preview.`}</p>

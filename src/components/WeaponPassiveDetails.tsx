@@ -20,6 +20,7 @@ export default function WeaponPassiveDetails({ reference, rank }: { reference?: 
         <strong>{effect.description}:</strong> {effect.trigger} Recipient: {effect.recipient}.
         {' '}{effect.durationSeconds !== undefined ? `Duration: ${effect.durationSeconds}s.` : effect.kind === 'attribute-dmg-bonus' || effect.kind === 'atk-bonus' ? 'Unconditional grant; no trigger duration specified.' : 'Duration not supplied.'}
         {' '}{effect.triggerIntervalSeconds !== undefined && `Trigger interval: ${effect.triggerIntervalSeconds}s.`}
+        {effect.maxStacks !== undefined && <p className="mt-1">Maximum stacks: {effect.maxStacks}. {values[effect.parameter] !== undefined && <>Calculated maximum: {Number((values[effect.parameter]! * effect.maxStacks).toFixed(2))}% (per-stack value × {effect.maxStacks}; requires {effect.maxStacks} active stacks, not always active).</>}</p>}
       </li>)}</ul>
     </details>
   </div>;

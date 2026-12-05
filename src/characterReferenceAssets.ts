@@ -50,25 +50,42 @@ export const aemeathChainIconPaths: Readonly<Record<string, string>> = {
   'voyage-to-the-astral-shore': './assets/characters/5star/Aemeath/Sequence_Node_Voyage_to_the_Astral_Shore.png',
   'a-zephyr-kissed-journey-to-you': './assets/characters/5star/Aemeath/Sequence_Node_A_Zephyr-Kissed_Journey_to_You.png',
 };
+export const augustaSkillIconPaths: Readonly<Record<string, string>> = {
+  'warriors-blade': './assets/characters/5star/Augusta/Skill_Warrior%27s_Blade.png',
+  'call-me-by-the-sun': './assets/characters/5star/Augusta/Skill_Call_Me_By_the_Sun.png',
+  'sunward-conquest': './assets/characters/5star/Augusta/Skill_Sunward_Conquest.png',
+  'stride-of-goldenflare': './assets/characters/5star/Augusta/Skill_Stride_of_Goldenflare.png',
+  'battlesong-of-the-unyielding': './assets/characters/5star/Augusta/Skill_Battlesong_of_the_Unyielding.png',
+  'blazing-valor': './assets/characters/5star/Augusta/Skill_Blazing_Valor.png',
+  'glorys-favor': './assets/characters/5star/Augusta/Skill_Glory%27s_Favor.png',
+};
+export const augustaChainIconPaths: Readonly<Record<string, string>> = {
+  'stained-in-scorched-earth': './assets/characters/5star/Augusta/Sequence_Node_Stained_in_Scorched_Earth.png',
+  'cleansed-in-crimson-war': './assets/characters/5star/Augusta/Sequence_Node_Cleansed_in_Crimson_War.png',
+  'forged-in-rot-and-ruin': './assets/characters/5star/Augusta/Sequence_Node_Forged_in_Rot_and_Ruin.png',
+  'ascent-in-sun-and-glory': './assets/characters/5star/Augusta/Sequence_Node_Ascent_in_Sun_and_Glory.png',
+  'unshaken-in-wrathful-tides': './assets/characters/5star/Augusta/Sequence_Node_Unshaken_in_Wrathful_Tides.png',
+  'engraved-in-radiant-light': './assets/characters/5star/Augusta/Sequence_Node_Engraved_in_Radiant_Light.png',
+};
 const modules = import.meta.glob<string>([
-  './assets/characters/5star/{Hsin,Aemeath,Galbrena}/**/*.{png,webp,jpg,jpeg}',
+  './assets/characters/5star/{Hsin,Aemeath,Galbrena,Augusta}/**/*.{png,webp,jpg,jpeg}',
   './assets/characters/normal attacks/*.{png,webp,jpg,jpeg}',
 ], { eager: true, import: 'default' });
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
 export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {
-  const paths = characterId === 'hsin' ? hsinSkillIconPaths : characterId === 'aemeath' ? aemeathSkillIconPaths : characterId === 'galbrena' ? galbrenaSkillIconPaths : undefined;
+  const paths = characterId === 'hsin' ? hsinSkillIconPaths : characterId === 'aemeath' ? aemeathSkillIconPaths : characterId === 'galbrena' ? galbrenaSkillIconPaths : characterId === 'augusta' ? augustaSkillIconPaths : undefined;
   return paths ? modules[paths[skillId]] : undefined;
 };
 export const getNormalAttackIcon = (type: keyof typeof normalAttackIconPaths | undefined): string | undefined =>
   type ? modules[normalAttackIconPaths[type]] : undefined;
 export const getChainNodeIcon = (characterId: string, nodeId: string): string | undefined =>
-  characterId === 'aemeath' ? modules[aemeathChainIconPaths[nodeId]] : characterId === 'galbrena' ? modules[galbrenaChainIconPaths[nodeId]] : undefined;
+  characterId === 'aemeath' ? modules[aemeathChainIconPaths[nodeId]] : characterId === 'galbrena' ? modules[galbrenaChainIconPaths[nodeId]] : characterId === 'augusta' ? modules[augustaChainIconPaths[nodeId]] : undefined;
 export const hsinSkillAssetDiagnostics = {
   missing: Object.entries(hsinSkillIconPaths).filter(([, path]) => !modules[path]).map(([id]) => id),
   unmapped: Object.keys(modules).filter(path => path.includes('/Hsin/Skill_') && !Object.values(hsinSkillIconPaths).includes(path)),
 };
 export const referenceAssetDiagnostics = {
-  missing: [...Object.values(hsinSkillIconPaths), ...Object.values(aemeathSkillIconPaths), ...Object.values(aemeathChainIconPaths), ...Object.values(galbrenaSkillIconPaths), ...Object.values(galbrenaChainIconPaths), ...Object.values(normalAttackIconPaths)].filter(path => !modules[path]),
+  missing: [...Object.values(hsinSkillIconPaths), ...Object.values(aemeathSkillIconPaths), ...Object.values(aemeathChainIconPaths), ...Object.values(galbrenaSkillIconPaths), ...Object.values(galbrenaChainIconPaths), ...Object.values(augustaSkillIconPaths), ...Object.values(augustaChainIconPaths), ...Object.values(normalAttackIconPaths)].filter(path => !modules[path]),
   unmapped: Object.keys(modules).filter(path => path.includes('/Aemeath/') && ![...Object.values(aemeathSkillIconPaths), ...Object.values(aemeathChainIconPaths)].includes(path)),
 };
 if (import.meta.env.DEV && referenceAssetDiagnostics.missing.length) {

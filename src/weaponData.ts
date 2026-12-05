@@ -1,4 +1,5 @@
 import { everbrightPolestarReference } from './everbrightPolestarReference';
+import { thunderflareDominionReference } from './thunderflareDominionReference';
 import { luxUmbraReference } from './luxUmbraReference';
 import { bloomingJadehavenReference } from './bloomingJadehavenReference';
 import type { WeaponReference } from './referenceTypes';
@@ -87,7 +88,7 @@ export const broadbladeWeapons = [
   { id: 'radiance-cleaver', name: 'Radiance Cleaver', type: 'Broadblade', rarity: 5, secondaryStat: critDmg, iconPath: 'broadblade/Weapon_Radiance_Cleaver.png' },
   { id: 'starfield-calibrator', name: 'Starfield Calibrator', type: 'Broadblade', rarity: 5, secondaryStat: energyRegen, iconPath: 'broadblade/Weapon_Starfield_Calibrator.png' },
   { id: 'thousandfold-deliverance', name: 'Thousandfold Deliverance', type: 'Broadblade', rarity: 5, secondaryStat: hp, iconPath: 'broadblade/Weapon_Thousandfold_Deliverance.png' },
-  { id: 'thunderflare-dominion', name: 'Thunderflare Dominion', type: 'Broadblade', rarity: 5, secondaryStat: critRate, iconPath: 'broadblade/Weapon_Thunderflare_Dominion.png' },
+  { id: 'thunderflare-dominion', reference: thunderflareDominionReference, name: 'Thunderflare Dominion', type: 'Broadblade', rarity: 5, secondaryStat: critRate, iconPath: 'broadblade/Weapon_Thunderflare_Dominion.png' },
   { id: 'training-broadblade', name: 'Training Broadblade', type: 'Broadblade', rarity: 1, secondaryStat: atk, iconPath: 'broadblade/Weapon_Training_Broadblade.png' },
   { id: 'tyro-broadblade', name: 'Tyro Broadblade', type: 'Broadblade', rarity: 2, secondaryStat: atk, iconPath: 'broadblade/Weapon_Tyro_Broadblade.png' },
   { id: 'verdant-summit', name: 'Verdant Summit', type: 'Broadblade', rarity: 5, secondaryStat: critDmg, iconPath: 'broadblade/Weapon_Verdant_Summit.png' },

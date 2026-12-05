@@ -12,7 +12,7 @@ function load(name) {
   cache.set(name, exports);
   let source = fs.readFileSync(path.join(root, 'src', name + '.ts'), 'utf8');
   if (name === 'characterReferenceAssets') {
-    const folders = ['assets/characters/5star/Hsin','assets/characters/5star/Aemeath','assets/characters/5star/Galbrena','assets/characters/normal attacks'];
+    const folders = ['assets/characters/5star/Hsin','assets/characters/5star/Aemeath','assets/characters/5star/Galbrena','assets/characters/5star/Augusta','assets/characters/normal attacks'];
     const modules = Object.fromEntries(folders.flatMap(folder => fs.readdirSync(path.join(root, 'src', folder)).map(file => ['./' + folder + '/' + file, 'opaque:' + file])));
     source = source.replace(/import\.meta\.glob<string>\([\s\S]*?\}\)/g, JSON.stringify(modules)).replaceAll('import.meta.env.DEV', 'false');
   }

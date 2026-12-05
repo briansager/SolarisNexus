@@ -45,7 +45,7 @@ export type DamageClassification = 'Resonance Skill DMG' | 'Resonance Liberation
 export interface ReferenceAction {
   readonly name: string;
   readonly form?: 'Answering' | 'Illumining' | 'Aemeath' | 'Mech' | 'Threshold State' | 'Demon Hypostasis';
-  readonly state?: 'Mechanism Dominion';
+  readonly state?: 'Mechanism Dominion' | 'Sworn Allegiance';
   readonly mode?: 'Unison' | 'Electro Flare' | 'Tune Rupture' | 'Fusion Burst';
   readonly scalingBase?: 'Tune AMP';
   readonly sourceNotes?: readonly string[];
@@ -68,6 +68,8 @@ export interface ReferenceSkill {
   readonly name: string;
   readonly actions: readonly ReferenceAction[];
   readonly descriptions: readonly string[];
+  /** Supplied skills with no asserted in-game tree position remain in details. */
+  readonly treeVisibility?: 'details-only';
 }
 export interface ReferenceMode {
   readonly id: 'Unison' | 'Electro Flare' | 'Tune Rupture' | 'Fusion Burst';
@@ -84,6 +86,7 @@ export interface ResonanceChainNode {
   readonly unresolved?: readonly string[];
   readonly replacesSkillId?: string;
   readonly replacementDescriptions?: readonly string[];
+  readonly actions?: readonly ReferenceAction[];
 }
 export interface CharacterReference {
   readonly nodes?: readonly SkillTreeNode[];
@@ -103,6 +106,8 @@ export interface PassiveRank {
   readonly rank: 1 | 2 | 3 | 4 | 5;
   readonly allAttributeDmgBonusPercent?: PercentPoints;
   readonly atkBonusPercent?: PercentPoints;
+  readonly heavyAttackDmgBonusPercent?: PercentPoints;
+  readonly heavyAttackDefIgnoredPerStackPercent?: PercentPoints;
   readonly heavyAttackDmgAmplificationCapPercent?: PercentPoints;
   readonly echoSkillDmgAmplificationCapPercent?: PercentPoints;
   readonly resonanceSkillDmgAmplificationPercent?: PercentPoints;
@@ -113,12 +118,13 @@ export interface PassiveRank {
 }
 export interface PassiveEffect {
   readonly parameter: Exclude<keyof PassiveRank, 'rank'>;
-  readonly kind: 'attribute-dmg-bonus' | 'atk-bonus' | 'damage-amplification' | 'resistance-ignored' | 'defense-ignored' | 'damage-taken-amplification';
+  readonly kind: 'attribute-dmg-bonus' | 'atk-bonus' | 'damage-bonus' | 'damage-amplification' | 'resistance-ignored' | 'defense-ignored' | 'damage-taken-amplification';
   readonly description: string;
   readonly trigger: string;
   readonly recipient: string;
   readonly durationSeconds?: number;
   readonly triggerIntervalSeconds?: number;
+  readonly maxStacks?: number;
 }
 export interface WeaponReference {
   readonly provenance: Provenance;

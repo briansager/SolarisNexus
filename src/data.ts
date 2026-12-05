@@ -1,4 +1,5 @@
 import { aemeathReference } from './aemeathReference';
+import { augustaReference } from './augustaReference';
 import { galbrenaReference } from './galbrenaReference';
 import { hsinReference } from './hsinReference';
 import type { Character } from './types';
@@ -14,7 +15,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
   },
   {
-    id: 'augusta', name: 'Augusta', rarity: 5, element: 'Electro', weaponType: 'Broadblade',
+    id: 'augusta', reference: augustaReference, name: 'Augusta', rarity: 5, element: 'Electro', weaponType: 'Broadblade',
     bestWeapon: 'Thunderflare Dominion', bestEcho: 'The False Sovereign', recommendedSets: '3-pc Crown of Valor + 2-pc Void Thunder',
     mainStat4: 'Crit DMG or Crit Rate', mainStat3: 'Electro DMG or ATK%', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }

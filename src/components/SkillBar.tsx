@@ -33,7 +33,7 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
   const close = () => setActive(null);
   useEffect(() => { if (active === null) trigger.current?.focus(); }, [active]);
   const inspect = (button: HTMLButtonElement, target: DetailTarget) => { trigger.current = button; setActive(target); };
-  const utilities = reference?.skills.filter(skill => skill.category === 'Outro Skill' || skill.category === 'Tune Break') ?? [];
+  const utilities = reference?.skills.filter(skill => skill.treeVisibility !== 'details-only' && (skill.category === 'Outro Skill' || skill.category === 'Tune Break')) ?? [];
   return <section aria-label="Skills" className={`forte-workspace ${embedded ? 'overview-forte' : active ? 'has-details' : ''}`}>
     {embedded && <div className="overview-section-heading"><h2>Forte</h2></div>}
     <div className="forte-stage">
@@ -83,6 +83,7 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
       <p className="my-3 text-xs text-slate-400">Stat symbols are reference only; bonuses and unlock states are unavailable. Known inherent nodes open reference details, without changing activation.</p>
       {characterId === 'hsin' && <p className="mb-3 text-xs text-slate-400">Hsin's inherent skills remain available below; their upper/lower positions and Tune Break data are not established in the supplied reference.</p>}
       {characterId === 'galbrena' && <p className="mb-3 text-xs text-slate-400">Oathbound Hunt above Sin Feaster is a presentation choice; their order is unverified. No stat-node bonuses, unlock data or Galbrena-specific Tune Break were supplied.</p>}
+      {characterId === 'augusta' && <p className="mb-3 text-xs text-slate-400">Blazing Valor above Glory's Favor is supplied, unconfirmed ordering. Outro remains accessible in this details picker without an asserted tree position. No stat-node bonuses, unlock data or Augusta-specific Tune Break were supplied.</p>}
       <p className="mb-3 text-xs text-slate-500">User-supplied reference. Form and mode previews do not change build settings. Skill levels do not affect scores.</p>
       <SkillDetails key={`${characterId}-${activeTrack ?? secondaryId ?? 'other'}`} characterId={characterId} reference={reference} track={activeTrack ?? 'other'} initialSkillId={secondaryId} chainLevel={chainLevel} level={activeTrack ? levels[activeTrack] : undefined} />
     </SkillDetailsPanel>}
