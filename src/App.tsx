@@ -16,7 +16,8 @@ import type { StoredCharacterBuild } from './buildStorage';
 import { isSelectableCharacterId } from './characterRoster';
 import { charactersData } from './data';
 import { roverVariants } from './roverData';
-import { calculateBuildScore, getActiveSonataSets, getScoreTier } from './scoring';
+import { scoreBuildSubstats, getActiveSonataSets, getScoreTier, scoreLabel } from './scoring';
+import ScoreDetails from './components/ScoreDetails';
 import type { Character, Echo, RoverElement } from './types';
 import { sonataData } from './sonataData';
 import EchoCard from './components/EchoCard';
@@ -164,9 +165,9 @@ function App() {
     navigate({ type: 'character-changed' });
   };
 
-  const totalScore = calculateBuildScore(echoes, currentCharacter.weights);
+  const substatScore = scoreBuildSubstats(echoes, currentCharacter.weights);
   const activeSets = getActiveSonataSets(echoes);
-  const tier = getScoreTier(totalScore);
+  const tier = getScoreTier(substatScore.score);
   const gradeIconSrc = getGradeIcon(tier.icon);
 
   const handleEchoChange = (index: number, newEcho: Echo) => {
@@ -244,8 +245,8 @@ function App() {
           }}
         />;
   const echoContent = <>
-            <div className="mb-5 flex flex-wrap items-center gap-3"><span className="text-sm text-slate-400">Echo score</span><strong className="text-2xl text-emerald-300">{totalScore.toFixed(2)}</strong><img src={gradeIconSrc} alt={tier.label} className="h-9 w-auto" /></div>
-            <InfoDisclosure label="Score info" className="score-info"><p>Reference settings and conditional effects do not change Echo scores or character totals.</p>{observed && <p>Build reference: {observed.characterLevel !== undefined ? `character Lv. ${observed.characterLevel}` : 'character level unknown'} · {observed.weaponLevel !== undefined ? `weapon Lv. ${observed.weaponLevel}` : 'weapon level unknown'}. These levels do not affect scores.</p>}</InfoDisclosure>
+            <div className="build-substat-summary"><span>Build substat score</span><strong>{scoreLabel(substatScore)}</strong>{substatScore.status === 'complete' && <><img src={gradeIconSrc} alt="" className="h-9 w-auto" /><span className={tier.color}>Grade {tier.label}</span></>}</div>
+            <ScoreDetails score={substatScore} label={`${currentCharacter.name} build`}><p>Reference settings and conditional effects do not change Echo scores or character totals.</p>{observed && <p>Build reference: {observed.characterLevel !== undefined ? `character Lv. ${observed.characterLevel}` : 'character level unknown'} · {observed.weaponLevel !== undefined ? `weapon Lv. ${observed.weaponLevel}` : 'weapon level unknown'}. These levels do not affect scores.</p>}</ScoreDetails>
             <div className="equipped-echo-grid">{echoes.map((echo, index) => <EchoCard key={index} echo={echo} index={index} character={currentCharacter} onChange={handleEchoChange} />)}</div>
             <div className="echo-active-sets" aria-label="Active Sonata sets">{activeSets.map(set => <span key={set.setId}>{sonataData.find(row => row.id === set.setId)?.name ?? set.setId} · {set.pieces}-pc</span>)}</div>
           </>;

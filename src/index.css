@@ -614,3 +614,21 @@ button.tree-node:hover { border-color: #f7df99; }
   .character-card:hover, .character-card:active { transform:none; }
   .character-card:hover .character-portrait img, .character-card:focus-visible .character-portrait img, .character-card:active .character-portrait img, .character-portrait-shell::after { transform:none; }
 }
+/* Compact derived substat scores; detail text stays in native disclosures. */
+.build-substat-summary { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px; color:var(--text-secondary); font-size:13px; }
+.build-substat-summary > strong { font-size:20px; color:#b7cebd; font-variant-numeric:tabular-nums; }
+.echo-substat-score { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; font-size:11px; color:var(--text-secondary); margin:0 0 8px; }
+.echo-substat-score strong { color:#b7cebd; font-weight:600; font-variant-numeric:tabular-nums; }
+.echo-card-top .echo-edit { margin-left:auto; }
+.substat-score-details { margin-bottom:6px; }
+.substat-score-details .info-content { max-width:100%; }
+.substat-score-details a { color:var(--gold-bright); text-decoration:underline; text-underline-offset:3px; }
+.score-breakdown { display:grid; gap:12px; padding:0; margin:12px 0; list-style:none; }
+.score-breakdown > li { min-width:0; border-top:1px solid var(--border); padding-top:9px; }
+.score-breakdown p { margin:5px 0 0; }
+.score-issue { color:#edc293; }
+.score-method > summary, .score-correct { display:flex; align-items:center; min-height:44px; padding:8px 2px; cursor:pointer; color:var(--gold); font-size:12px; text-decoration:underline; text-underline-offset:3px; }
+.score-method > summary { list-style:revert; display:list-item; }
+.score-method p, .score-method ul { margin:10px 0; }
+/* Preserve the earlier compact reference disclosure without overlapping the new score action. */
+.score-info { margin-top:0; }

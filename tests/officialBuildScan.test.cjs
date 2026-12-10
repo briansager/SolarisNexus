@@ -84,7 +84,8 @@ test('reviewed full build applies to the detected character in one immutable sna
   assert.deepEqual(Object.values(settings.getSkillLevels(next.settings,'aemeath')),[10,10,10,10,10]);
   assert.equal(settings.getChainLevel(next.settings,'aemeath'),0); // Unset default, never inferred from six decorations.
   assert.equal(next.builds.aemeath.observed.weaponAscension,undefined);
-  assert.ok(Math.abs(scoring.calculateBuildScore(next.builds.aemeath.echoes,charactersData.find(row=>row.id==='aemeath').weights)-122.98)<.00001);
+  // Same raw contributions, normalized against five full ideal denominators (40.78 each).
+  assert.ok(Math.abs(scoring.calculateBuildScore(next.builds.aemeath.echoes,charactersData.find(row=>row.id==='aemeath').weights)-100*122.98/(5*40.78))<.00001);
 });
 
 test('the actual Echo-card component renders all five imported cards with prominent main values and correctly typed flat HP',()=>{
@@ -136,11 +137,14 @@ test('typed main/secondary data and imported levels survive storage round-trip; 
   assert.ok(storage.normalizeBuildLibrary(plain(scan.applyOfficialScan(library(),unknown,fallback()))).builds.aemeath);
 });
 
-test('typed flat ATK preserves the legacy score; secondary HP and primary values introduce no new score formula',()=>{
+test('typed flat ATK preserves the separate legacy component; main stats never enter the substat percentage',()=>{
   const old=fallback()[0],weights={'ATK':.4,'HP':1,'Crit Rate':1};
   const typed={...old,flatAtk:undefined,secondaryMainStat:{type:'ATK',value:150}};
   assert.equal(scoring.calculateEchoScore(old,weights),scoring.calculateEchoScore(typed,weights));
-  assert.equal(scoring.calculateEchoScore({...typed,secondaryMainStat:{type:'HP',value:2280},mainStatValue:44},weights),6.3);
+  assert.equal(scoring.scoreEchoSubstats(typed,weights).legacySecondaryScore,60);
+  const hp={...typed,secondaryMainStat:{type:'HP',value:2280},mainStatValue:44};
+  assert.equal(scoring.calculateEchoScore(hp,weights),scoring.calculateEchoScore(typed,weights));
+  assert.equal(scoring.scoreEchoSubstats(hp,weights).legacySecondaryScore,0);
 });
 
 

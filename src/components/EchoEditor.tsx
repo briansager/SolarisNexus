@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { Echo, StatType } from '../types';
 import { echoDatabase } from '../echoData';
 import { sonataData } from '../sonataData';
@@ -8,10 +8,12 @@ import type { EchoDraft } from '../echoDraft';
 import { getEchoIcon } from '../iconAssets';
 import { useModalDialog } from '../useModalDialog';
 import EchoPicker from './EchoPicker';
+import { isSubstatType, substatRanges, substatValueIssues } from '../substatReference';
 
 interface Props { echo: Echo; index: number; initialField: string; onClose: () => void; onSave: (echo: Echo) => void; }
 export default function EchoEditor({ echo, index, initialField, onClose, onSave }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const rangeId = useId();
   const [draft, setDraft] = useState(() => createEchoDraft(echo));
   const [pickerOpen, setPickerOpen] = useState(false);
   const [error, setError] = useState(''), [notice, setNotice] = useState('');
@@ -49,7 +51,14 @@ export default function EchoEditor({ echo, index, initialField, onClose, onSave 
       <label>Primary main-stat value<input aria-label="Primary main-stat value" inputMode="decimal" value={draft.mainValue} onChange={event => change('mainValue', event.target.value)} /></label>
       <label>Secondary flat main-stat type<select data-field="secondary" aria-label="Secondary main-stat type" value={draft.secondaryType} onChange={event => change('secondaryType', event.target.value as EchoDraft['secondaryType'])}><option value="">Unknown</option>{flatStats.map(type => <option key={type}>{type}</option>)}</select></label>
       <label>Secondary flat main-stat value<input aria-label="Secondary main-stat value" inputMode="decimal" value={draft.secondaryValue} onChange={event => change('secondaryValue', event.target.value)} /></label>
-      {draft.rows.map((row, i) => <div className="editor-stat-row editor-wide" key={i}><label>Substat {i + 1} type<select data-field={`sub-${i}`} aria-label={`Substat ${i + 1} type`} value={row.type} onChange={event => updateRow(i, 'type', event.target.value)}><option value="">Unknown</option>{allEchoStats.map(type => <option key={type}>{type}</option>)}</select></label><label>Value<input aria-label={`Substat ${i + 1} value`} inputMode="decimal" value={row.value} onChange={event => updateRow(i, 'value', event.target.value)} /></label></div>)}
+      {draft.rows.map((row, i) => {
+        const range = isSubstatType(row.type) ? substatRanges[row.type] : undefined;
+        const issues = isSubstatType(row.type) && row.value.trim() !== '' ? substatValueIssues(row.type, Number(row.value)) : [];
+        const duplicate = row.type && draft.rows.filter(other => other.type === row.type).length > 1;
+        return <div className="editor-stat-row editor-wide" key={i}><label>Substat {i + 1} type<select data-field={`sub-${i}`} aria-label={`Substat ${i + 1} type`} value={row.type} onChange={event => updateRow(i, 'type', event.target.value)}><option value="">Unknown</option>{allEchoStats.map(type => <option key={type}>{type}</option>)}</select></label><label>Value<input aria-label={`Substat ${i + 1} value`} aria-describedby={`${rangeId}-${i}`} inputMode="decimal" value={row.value} onChange={event => updateRow(i, 'value', event.target.value)} /></label>
+          <p id={`${rangeId}-${i}`} className="editor-wide text-xs text-slate-400">{range ? `Documented range ${range.minimum}–${range.maximum}${['HP', 'ATK', 'DEF'].includes(row.type) ? '' : '%'}. ` : row.type ? 'Not an eligible substat type. ' : 'Unknown substat. '}{issues.join('; ')}{duplicate ? ' Duplicate type; all copies are excluded from scoring.' : ''}</p>
+        </div>;
+      })}
     </div>
     {error && <p role="alert" className="my-3 text-sm text-red-300">{error}</p>}
     <div className="editor-footer"><button type="button" className="workspace-action" onClick={onClose}>Cancel changes</button><button type="button" className="workspace-action" onClick={save}>Save Echo</button></div>
