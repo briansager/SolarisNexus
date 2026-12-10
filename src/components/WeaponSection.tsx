@@ -14,7 +14,7 @@ const control = 'rounded-md border border-slate-600 px-3 py-2 text-sm hover:bg-s
 
 function Artwork({ src, size = 'h-12 w-12' }: { src?: string; size?: string }) {
   const [failed, setFailed] = useState(false);
-  return <span className={`${size} flex shrink-0 items-center justify-center rounded bg-slate-900`}>
+  return <span className={`weapon-artwork ${size} flex shrink-0 items-center justify-center rounded bg-slate-900`}>
     {src && !failed ? <img src={src} alt="" className="h-full w-full object-contain" onError={() => setFailed(true)} /> : <span aria-hidden="true">◇</span>}
   </span>;
 }

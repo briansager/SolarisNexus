@@ -17,7 +17,7 @@ interface Props {
 
 /** Composition only: every editor receives the same App-owned build and callbacks. */
 export default function BuildOverview({ character, characterId, observed, onCharacterLevelChange, skills, chain, weapon, echoes, referenceDetails }: Props) {
-  return <section aria-label="Build overview" className="build-overview">
+  return <section aria-label="Build overview" className="build-overview" data-element={character.element}>
     <div className="overview-upper">
       <div className="overview-column overview-left-column">
       <section className="overview-character" aria-label={`${character.name} build settings`}>
