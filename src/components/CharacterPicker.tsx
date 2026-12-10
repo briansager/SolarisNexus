@@ -5,6 +5,8 @@ import { elementNames, filterCharacters, isRover, rosterElement, roverElementOrd
 import { getCharacterIcon, getElementIcon } from '../characterAssets';
 import type { RoverElement, RoverGender } from '../types';
 import logoImage from '../assets/logo.png';
+import GameAtmosphere from './GameAtmosphere';
+import ScanInfo from './ScanInfo';
 
 interface Props {
   selectedCharId: string | null;
@@ -28,15 +30,15 @@ export default function CharacterPicker({ selectedCharId, roverElements, onSelec
     else if (wasRoverStep.current) { if (roverTrigger.current) document.getElementById(roverTrigger.current)?.focus(); wasRoverStep.current = false; }
   }, [roverGender]);
   return <div className="workspace-shell archive-shell text-slate-200">
-    <div className="archive-atmosphere" aria-hidden="true" />
+    <GameAtmosphere />
     <header className="roster-brand"><img src={logoImage} alt="Solaris Nexus" /></header>
     <main className="roster-page">
       {!roverGender ? <>
         <div className="roster-intro">
-          <div><p className="roster-eyebrow">Resonator archive</p><h1>Choose your Resonator</h1><p className="roster-description">Select a character below to build manually, or scan an official Discord build card to import their build.</p></div>
-          <div className="roster-import"><button type="button" className="workspace-action roster-scan" onClick={onScan}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10M12 7v10" /></svg>Scan build</button><p>Already have a build card? Upload it to get started.</p></div>
+          <div><p className="roster-eyebrow">Resonator archive</p><h1>Choose your Resonator</h1><p className="roster-description">Build manually or scan a build card.</p></div>
+          <div className="roster-import"><button type="button" className="workspace-action roster-scan" onClick={onScan}><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10M12 7v10" /></svg>Scan build</button><ScanInfo /></div>
         </div>
-        <div className="roster-manual"><h2>Build manually</h2><p>Choose a character to open their build workspace.</p></div>
+        <div className="roster-manual"><h2>Build manually</h2></div>
         <div className="roster-filters">
           <div className="roster-search"><label htmlFor="character-search" className="sr-only">Search characters</label><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg><input id="character-search" type="search" placeholder="Search characters…" value={search} onChange={event => setSearch(event.target.value)} /></div>
           <fieldset><legend className="sr-only">Element</legend><div className="element-filters">

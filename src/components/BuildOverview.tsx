@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { BuildObservation, Character } from '../types';
 import { getCharacterIcon, getElementIcon } from '../characterAssets';
+import InfoDisclosure from './InfoDisclosure';
 
 interface Props {
   character: Character;
@@ -25,7 +26,7 @@ export default function BuildOverview({ character, characterId, observed, onChar
           <p className="roster-eyebrow">Current build</p><h2>{character.name}</h2>
           <p className="overview-identity"><img src={getElementIcon(character.element)} alt="" />{character.element}<span>·</span>{character.rarity}★<span>·</span>{character.weaponType}</p>
           <label className="overview-character-level">Character level<select aria-label="Character level" value={observed?.characterLevel ?? ''} onChange={event => onCharacterLevelChange(event.target.value === '' ? undefined : Number(event.target.value))}><option value="">Unknown</option>{Array.from({ length: 90 }, (_, i) => <option key={i + 1} value={i + 1}>Lv. {i + 1}</option>)}</select></label>
-          <p className="overview-level-note">Reference level. No character totals or damage are calculated.</p>
+          <InfoDisclosure label="Reference info" className="overview-level-note"><p>Reference level. No character totals or damage are calculated.</p></InfoDisclosure>
         </div>
       </section>
       <div id="workspace-weapon" tabIndex={-1} className="overview-weapon-area">{weapon}</div>
@@ -35,7 +36,7 @@ export default function BuildOverview({ character, characterId, observed, onChar
         <div id="workspace-chain" tabIndex={-1} className="overview-chain-area">{chain}</div>
       </div>
     </div>
-    <section id="workspace-echoes" tabIndex={-1} className="overview-echo-area" aria-label="Equipped Echoes"><div className="overview-section-heading"><h2>Equipped Echoes</h2><p>Edits apply after each card’s Save action.</p></div>{echoes}</section>
+    <section id="workspace-echoes" tabIndex={-1} className="overview-echo-area" aria-label="Equipped Echoes"><div className="overview-section-heading"><h2>Equipped Echoes</h2><InfoDisclosure label="Echo info"><p>Edits apply after each card’s Save action.</p></InfoDisclosure></div>{echoes}</section>
     {referenceDetails}
   </section>;
 }

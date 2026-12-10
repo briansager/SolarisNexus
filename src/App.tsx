@@ -7,6 +7,9 @@ import type { BuildLibrary } from './buildStorage';
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { initialWorkspace, readWorkspaceLink, workspaceReducer } from './workspaceNavigation';
 import BuildOverview from './components/BuildOverview';
+import GameAtmosphere from './components/GameAtmosphere';
+import ScanInfo from './components/ScanInfo';
+import InfoDisclosure from './components/InfoDisclosure';
 import { getCharacterIcon } from './characterAssets';
 import { loadBuildLibrary } from './buildStorage';
 import type { StoredCharacterBuild } from './buildStorage';
@@ -242,7 +245,7 @@ function App() {
         />;
   const echoContent = <>
             <div className="mb-5 flex flex-wrap items-center gap-3"><span className="text-sm text-slate-400">Echo score</span><strong className="text-2xl text-emerald-300">{totalScore.toFixed(2)}</strong><img src={gradeIconSrc} alt={tier.label} className="h-9 w-auto" /></div>
-            {observed && <p className="mb-4 text-xs text-slate-400">Build reference: {observed.characterLevel !== undefined ? `character Lv. ${observed.characterLevel}` : 'character level unknown'} · {observed.weaponLevel !== undefined ? `weapon Lv. ${observed.weaponLevel}` : 'weapon level unknown'}. These levels do not affect scores.</p>}
+            <InfoDisclosure label="Score info" className="score-info"><p>Reference settings and conditional effects do not change Echo scores or character totals.</p>{observed && <p>Build reference: {observed.characterLevel !== undefined ? `character Lv. ${observed.characterLevel}` : 'character level unknown'} · {observed.weaponLevel !== undefined ? `weapon Lv. ${observed.weaponLevel}` : 'weapon level unknown'}. These levels do not affect scores.</p>}</InfoDisclosure>
             <div className="equipped-echo-grid">{echoes.map((echo, index) => <EchoCard key={index} echo={echo} index={index} character={currentCharacter} onChange={handleEchoChange} />)}</div>
             <div className="echo-active-sets" aria-label="Active Sonata sets">{activeSets.map(set => <span key={set.setId}>{sonataData.find(row => row.id === set.setId)?.name ?? set.setId} · {set.pieces}-pc</span>)}</div>
           </>;
@@ -255,6 +258,7 @@ function App() {
 
   return (
     <div className="workspace-shell min-h-screen text-slate-200 font-sans">
+      <GameAtmosphere />
       <header className="workspace-header">
         <img src={logoImage} alt="Solaris Nexus" className="h-8 w-auto" />
         <button type="button" className="character-switch" onClick={() => navigate({ type: 'open-character' })} aria-label="Change character">
@@ -267,9 +271,9 @@ function App() {
         <main className="workspace-main">
           <div className="workspace-title"><div><p className="text-xs uppercase tracking-widest text-slate-400">{currentCharacter.name}</p>
             <h1 ref={sectionHeading} tabIndex={-1} className="text-2xl font-semibold outline-none">Build workspace</h1></div>
-            <button type="button" className="workspace-action workspace-scan" onClick={() => { setDetailsScan(null); navigate({ type: 'open-scanner' }); }}>Scan build</button>
+            <div className="workspace-scan-actions"><button type="button" className="workspace-action workspace-scan" onClick={() => { setDetailsScan(null); navigate({ type: 'open-scanner' }); }}>Scan build</button><ScanInfo /></div>
           </div>
-          {scanNotice.length > 0 && <div role="status" className="mb-4 rounded border border-indigo-500 p-3 text-sm"><p>Build import and corrections</p><div className="flex flex-wrap gap-2 my-2">{repository.document.undo && <button className="workspace-action" onClick={undoImport}>Undo import</button>}{lastScan && <button className="workspace-action" onClick={() => { setDetailsScan(lastScan); navigate({ type: 'open-scanner' }); }}>View details / correct fields</button>}</div><p>{scanNotice[0]}</p>{scanNotice.length > 1 && <details className="my-2"><summary className="cursor-pointer min-h-11 py-3">{scanNotice.length - 1} items need attention</summary><ul className="list-disc pl-5">{scanNotice.slice(1).map(notice => <li key={notice}>{notice}</li>)}</ul></details>}<p>Unknown fields were kept where safe. Use a card’s Edit action for targeted corrections.</p></div>}
+          {scanNotice.length > 0 && <div role="status" className="mb-4 rounded border border-indigo-500 p-3 text-sm"><div className="flex flex-wrap gap-2 my-2">{repository.document.undo && <button className="workspace-action" onClick={undoImport}>Undo import</button>}{lastScan && <button className="workspace-action" onClick={() => { setDetailsScan(lastScan); navigate({ type: 'open-scanner' }); }}>View details / correct fields</button>}</div><p>{scanNotice[0]}</p><InfoDisclosure label={scanNotice.length > 1 ? `${scanNotice.length - 1} items need attention` : 'Import info'}><ul className="list-disc pl-5">{scanNotice.slice(1).map(notice => <li key={notice}>{notice}</li>)}</ul><p>Unknown fields were kept where safe. Use a card’s Edit action for targeted corrections.</p></InfoDisclosure></div>}
           <BuildOverview character={currentCharacter} characterId={selectedCharId} observed={observed}
             onCharacterLevelChange={level => setObserved(current => ({ ...current, characterLevel: level }))}
             skills={skillsEditor} chain={chainEditor} weapon={weaponEditor} echoes={echoContent}

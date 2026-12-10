@@ -8,6 +8,7 @@ import { getWeaponIcon, getWeaponTypeIcon } from '../weaponAssets';
 import WeaponPassiveDetails from './WeaponPassiveDetails';
 import { WeaponReferenceDetails } from './ReferenceDetails';
 import { filterWeapons } from '../weaponSelection';
+import InfoDisclosure from './InfoDisclosure';
 
 const control = 'rounded-md border border-slate-600 px-3 py-2 text-sm hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400';
 
@@ -65,13 +66,12 @@ export default function WeaponSection({ selectedId, weaponType, notice, rank, on
           </select>
         </label>
         {checkpoint ? <p className="mt-2 text-amber-100">Base ATK {checkpoint.baseAtk} · {checkpointSecondary(checkpoint).label} {checkpointSecondary(checkpoint).value}%</p> : <p className="mt-2 text-slate-400">{observed?.weaponLevel !== undefined ? `Build Lv. ${observed.weaponLevel}; phase ${observed.weaponAscension ?? 'unknown'}. ` : ''}No matching checkpoint selected; stats remain unknown.</p>}
-        <p className="mt-1 text-xs text-slate-400">Build level, ascension phase, and rank are independent. Numerical stats are shown only for supplied checkpoints; no interpolation.</p>
       </div> : <p className="mt-3 text-sm text-slate-400">Level/ascension statistics unavailable for this weapon.{observed?.weaponLevel !== undefined ? ` Build level: ${observed.weaponLevel}; phase: ${observed.weaponAscension ?? 'unknown'}.` : ''}</p>}
       {rank === null ? <p className="text-sm text-amber-200">Rank unknown. Choose a rank to show its passive values.</p> : compact ? <details className="overview-passive"><summary>Passive details · Rank {rank}</summary><WeaponPassiveDetails reference={selected.reference} rank={rank} /></details> : <WeaponPassiveDetails reference={selected.reference} rank={rank} />}
     </>}
     {selected?.reference && <WeaponReferenceDetails key={selected.id} reference={selected.reference} name={selected.name} selectedRank={rank ?? undefined} />}
     {!weaponType && <p className="mt-2 text-xs text-amber-200">Compatibility unverified for this character.</p>}
-    <p className="mt-2 text-xs text-slate-400">Weapon settings do not affect Echo scores or character totals.</p>
+    <InfoDisclosure label="Weapon info"><p>Build level, ascension phase, and rank are independent. Numerical stats are shown only for supplied checkpoints; no interpolation.</p><p>Weapon settings do not affect Echo scores or character totals.</p></InfoDisclosure>
     <p role="status" className="text-sm text-indigo-200">{notice}</p>
     {open && <WeaponPicker weaponType={weaponType} selectedId={selectedId} onSelect={id => { onSelect(id); setOpen(false); }} onClose={() => setOpen(false)} />}
   </section>;

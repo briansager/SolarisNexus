@@ -11,6 +11,7 @@ import { isRover, roverElementOrder } from '../characterRoster';
 import { baseCharacterId } from '../characterIdentity';
 import { skillTracks } from '../buildSettings';
 import EchoCard from './EchoCard';
+import InfoDisclosure from './InfoDisclosure';
 import EchoPicker from './EchoPicker';
 import { resolveUnknownCardEcho } from '../echoPickerModel';
 import { useModalDialog } from '../useModalDialog';
@@ -80,7 +81,7 @@ export default function BuildScanner({ onComplete, onClose, previousCharacterNam
     {busy && <progress aria-label="Card recognition" value={progress} max={100} className="w-full" />}
     {error && <p role="alert" className="my-3 rounded border border-red-500 p-3 text-sm text-red-200">{error}</p>}
     {scan && <>
-      <p className="text-sm my-3 text-slate-300">Apply targets the confirmed character below, regardless of the character previously open. For the same Echo identity, unknown fields are kept. For a changed Echo, unknown fields stay empty; another Echo's stats are not carried over. Unchecked slots stay unchanged. Unknown Echo identities are skipped until you select one. For a character without a saved build, skipped slots keep the app's initial editable placeholders; those are not recognized values.</p>
+      <InfoDisclosure label="Import rules"><p>Apply targets the confirmed character below, regardless of the character previously open. For the same Echo identity, unknown fields are kept. For a changed Echo, unknown fields stay empty; another Echo's stats are not carried over. Unchecked slots stay unchanged. Unknown Echo identities are skipped until you select one. For a character without a saved build, skipped slots keep the app's initial editable placeholders; those are not recognized values.</p></InfoDisclosure>
       {previousCharacterName && character && previousCharacterName !== character.name && <p className="my-3 rounded border border-amber-500/50 p-3 text-sm text-amber-100">Selected before scan: {previousCharacterName}. Detected/confirmed: {character.name}. Apply opens {character.name} and preserves the other character’s saved build.</p>}
       <div className="scan-settings">
         <label>Detected / confirmed character<select aria-label="Detected character" value={scan.characterId ?? ''} onChange={event => setScan({ ...scan, characterId: event.target.value || undefined })}><option value="">Unknown — choose character/form</option>{scan.characterCandidates.length > 0 && <optgroup label="Detected candidates">{selectableCharacters.filter(row => scan.characterCandidates.includes(row.id)).map(row => <option key={row.id} value={row.id}>{row.label}</option>)}</optgroup>}<optgroup label="Full roster">{selectableCharacters.filter(row => !scan.characterCandidates.includes(row.id)).map(row => <option key={row.id} value={row.id}>{row.label}</option>)}</optgroup></select></label>

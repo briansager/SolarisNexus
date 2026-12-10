@@ -2,6 +2,7 @@ import { activeChainSequences } from '../buildSettings';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CharacterReference, ResonanceChainNode } from '../referenceTypes';
 import { getChainNodeIcon } from '../characterReferenceAssets';
+import InfoDisclosure from './InfoDisclosure';
 
 const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300';
 interface Props {
@@ -34,7 +35,7 @@ export default function ResonanceChain({ characterId, characterName, reference, 
       </label>
       <button type="button" onClick={() => onChange(0)} className={`min-h-11 rounded border border-slate-600 px-3 text-xs ${focus}`}>Reset to S0</button>
     </div>
-    <p role="status" className="my-2 text-xs text-slate-400">{level === 0 ? 'S0 — no active nodes.' : `S${level} — nodes 1 through ${level} active.`} Reference settings only; scores are unchanged.</p>
+    <div className="chain-status-line"><p role="status" className="my-2 text-xs text-slate-400">{level === 0 ? 'S0 — no active nodes.' : `S${level} — nodes 1 through ${level} active.`}</p><InfoDisclosure label="Chain info"><p>Reference settings only; scores are unchanged.</p></InfoDisclosure></div>
     <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
       {nodes.map(row => {
         const icon = getChainNodeIcon(characterId, row.id);
