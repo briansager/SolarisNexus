@@ -123,6 +123,75 @@ export const cantarellaSkillIconPaths: Readonly<Record<string, string>> = {
   'beneath-the-sea': './assets/characters/5star/Cantarella/Skill_Beneath_the_Sea.png',
   'between-illusion-and-reality': './assets/characters/5star/Cantarella/Skill_Between_Illusion_and_Reality.png',
 };
+export const carlottaSkillIconPaths: Readonly<Record<string, string>> = {
+  'art-of-violence': './assets/characters/5star/Carlotta/Skill_Art_of_Violence.png',
+  'era-of-new-wave': './assets/characters/5star/Carlotta/Skill_Era_of_New_Wave.png',
+  'lethal-repertoire': './assets/characters/5star/Carlotta/Skill_Lethal_Repertoire.png',
+  'wintertime-aria': './assets/characters/5star/Carlotta/Skill_Wintertime_Aria.png',
+  'closing-remark': './assets/characters/5star/Carlotta/Skill_Closing_Remark.png',
+  'flawless-purity': './assets/characters/5star/Carlotta/Skill_Flawless_Purity.png',
+  'ars-gratia-artis': './assets/characters/5star/Carlotta/Skill_Ars_Gratia_Artis.png',
+};
+export const carlottaChainIconPaths: Readonly<Record<string, string>> = {
+  'beauty-blazes-brightest-before-it-fades': './assets/characters/5star/Carlotta/Sequence_Node_Beauty_Blazes_Brightest_Before_It_Fades.png',
+  'fallen-petals-give-life-to-new-blooms': './assets/characters/5star/Carlotta/Sequence_Node_Fallen_Petals_Give_Life_to_New_Blooms.png',
+  'adelante-cortado-spinning-in-grace': './assets/characters/5star/Carlotta/Sequence_Node_Adelante%2C_Cortado%2C_Spinning_in_Grace.png',
+  'yesterdays-raindrops-make-finest-wine': './assets/characters/5star/Carlotta/Sequence_Node_Yesterday%27s_Raindrops_Make_Finest_Wine.png',
+  'toast-to-past-today-and-every-day-to-come': './assets/characters/5star/Carlotta/Sequence_Node_Toast_to_Past%2C_Today%2C_and_Every_Day_to_Come.png',
+  'as-the-curtain-falls-i-remain-what-i-am': './assets/characters/5star/Carlotta/Sequence_Node_As_the_Curtain_Falls%2C_I_Remain_What_I_Am.png',
+};
+export const cartethyiaSkillIconPaths: Readonly<Record<string, string>> = {
+  'sword-to-bear-their-names': './assets/characters/5star/Cartethyia/Skill_Sword_to_Bear_Their_Names.png',
+  'a-knights-heartfelt-prayers': './assets/characters/5star/Cartethyia/Skill_A_Knight%27s_Heartfelt_Prayers.png',
+  'tempest': './assets/characters/5star/Cartethyia/Skill_Tempest.png',
+  'sword-to-mark-tides-trace': './assets/characters/5star/Cartethyia/Skill_Sword_to_Mark_Tide%27s_Trace.png',
+  'winds-divine-blessing': './assets/characters/5star/Cartethyia/Skill_Wind%27s_Divine_Blessing.png',
+  'a-hearts-truest-wishes': './assets/characters/5star/Cartethyia/Skill_A_Heart%27s_Truest_Wishes.png',
+  'winds-indelible-imprint': './assets/characters/5star/Cartethyia/Skill_Wind%27s_Indelible_Imprint.png',
+};
+export const cartethyiaChainIconPaths: Readonly<Record<string, string>> = {
+  'crown-destined-by-fate': './assets/characters/5star/Cartethyia/Sequence_Node_Crown_Destined_by_Fate.png',
+  'blade-broken-by-tempest': './assets/characters/5star/Cartethyia/Sequence_Node_Blade_Broken_by_Tempest.png',
+  'prisoner-hanged-in-the-tower': './assets/characters/5star/Cartethyia/Sequence_Node_Prisoner_Hanged_in_the_Tower.png',
+  'sacrifice-made-for-salvation': './assets/characters/5star/Cartethyia/Sequence_Node_Sacrifice_Made_for_Salvation.png',
+  'hope-reshaped-in-storms': './assets/characters/5star/Cartethyia/Sequence_Node_Hope_Reshaped_in_Storms.png',
+  'freedom-found-in-storms-wake': './assets/characters/5star/Cartethyia/Sequence_Node_Freedom_Found_in_Storm%27s_Wake.png',
+};
+export const changliSkillIconPaths: Readonly<Record<string, string>> = {
+  'blazing-enlightment': './assets/characters/5star/Changli/Skill_Blazing_Enlightment.png',
+  'tripartite-flames': './assets/characters/5star/Changli/Skill_Tripartite_Flames.png',
+  'radiance-of-fealty': './assets/characters/5star/Changli/Skill_Radiance_of_Fealty.png',
+  'flaming-sacrifice': './assets/characters/5star/Changli/Skill_Flaming_Sacrifice.png',
+  'obedience-of-rules': './assets/characters/5star/Changli/Skill_Obedience_of_Rules.png',
+  'strategy-of-duality': './assets/characters/5star/Changli/Skill_Strategy_of_Duality.png',
+  'secret-strategist': './assets/characters/5star/Changli/Skill_Secret_Strategist.png',
+  'sweeping-force': './assets/characters/5star/Changli/Skill_Sweeping_Force.png',
+};
+export const changliChainIconPaths: Readonly<Record<string, string>> = {
+  'hidden-thoughts': './assets/characters/5star/Changli/Sequence_Node_Hidden_Thoughts.png',
+  'pursuit-of-desires': './assets/characters/5star/Changli/Sequence_Node_Pursuit_of_Desires.png',
+  'learned-secrets': './assets/characters/5star/Changli/Sequence_Node_Learned_Secrets.png',
+  'polished-words': './assets/characters/5star/Changli/Sequence_Node_Polished_Words.png',
+  'sacrificed-gains': './assets/characters/5star/Changli/Sequence_Node_Sacrificed_Gains.png',
+  'realized-plans': './assets/characters/5star/Changli/Sequence_Node_Realized_Plans.png',
+};
+export const chisaSkillIconPaths: Readonly<Record<string, string>> = {
+  'fractured-composition': './assets/characters/5star/Chisa/Skill_Fractured_Composition.png',
+  'moment-of-nihility': './assets/characters/5star/Chisa/Skill_Moment_of_Nihility.png',
+  'sight-of-unraveling-oblivion': './assets/characters/5star/Chisa/Skill_Sight_of_Unraveling_-_Oblivion.png',
+  'reverberance-return': './assets/characters/5star/Chisa/Skill_Reverberance_-_Return.png',
+  'unraveling-law-zero': './assets/characters/5star/Chisa/Skill_Unraveling_-_Law_Zero.png',
+  'inescapable-fate': './assets/characters/5star/Chisa/Skill_Inescapable_Fate.png',
+  'all-ends-here': './assets/characters/5star/Chisa/Skill_All_Ends_Here.png',
+};
+export const chisaChainIconPaths: Readonly<Record<string, string>> = {
+  'wandering-through-the-desolate-corridors': './assets/characters/5star/Chisa/Sequence_Node_Wandering_Through_the_Desolate_Corridors.png',
+  'into-the-web-of-endless-bonds': './assets/characters/5star/Chisa/Sequence_Node_Into_the_Web_of_Endless_Bonds.png',
+  'across-the-confusion-of-the-long-night': './assets/characters/5star/Chisa/Sequence_Node_Across_the_Confusion_of_the_Long_Night.png',
+  'severing-the-endless-cycle-of-tragic-fate': './assets/characters/5star/Chisa/Sequence_Node_Severing_the_Endless_Cycle_of_Tragic_Fate.png',
+  'thousands-of-lights-to-guide-the-way-home': './assets/characters/5star/Chisa/Sequence_Node_Thousands_of_Lights_to_Guide_the_Way_Home.png',
+  'thus-hope-is-rekindled-with-the-rising-dawn': './assets/characters/5star/Chisa/Sequence_Node_Thus%2C_Hope_is_Rekindled_with_the_Rising_Dawn.png',
+};
 const modules = import.meta.glob<string>([
   './assets/characters/{5star,4star}/**/*.{png,webp,jpg,jpeg}',
   './assets/characters/normal attacks/*.{png,webp,jpg,jpeg}',
@@ -136,6 +205,10 @@ const characterSkillIconMaps: Readonly<Record<string, Readonly<Record<string, st
   calcharo: calcharoSkillIconPaths,
   camellya: camellyaSkillIconPaths,
   cantarella: cantarellaSkillIconPaths,
+  carlotta: carlottaSkillIconPaths,
+  cartethyia: cartethyiaSkillIconPaths,
+  changli: changliSkillIconPaths,
+  chisa: chisaSkillIconPaths,
 };
 const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   aemeath: aemeathChainIconPaths,
@@ -144,6 +217,10 @@ const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, s
   brant: brantChainIconPaths,
   calcharo: calcharoChainIconPaths,
   camellya: camellyaChainIconPaths,
+  carlotta: carlottaChainIconPaths,
+  cartethyia: cartethyiaChainIconPaths,
+  changli: changliChainIconPaths,
+  chisa: chisaChainIconPaths,
 };
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
 export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {

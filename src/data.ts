@@ -4,6 +4,10 @@ import { brantReference } from './brantReference';
 import { calcharoReference } from './calcharoReference';
 import { camellyaReference } from './camellyaReference';
 import { cantarellaReference } from './cantarellaReference';
+import { carlottaReference } from './carlottaReference';
+import { cartethyiaReference } from './cartethyiaReference';
+import { changliReference } from './changliReference';
+import { chisaReference } from './chisaReference';
 import { galbrenaReference } from './galbrenaReference';
 import { hsinReference } from './hsinReference';
 import type { Character } from './types';
@@ -49,25 +53,25 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }
   },
   {
-    id: 'carlotta', name: 'Carlotta', rarity: 5, element: 'Glacio', weaponType: 'Pistol',
+    id: 'carlotta', reference: carlottaReference, name: 'Carlotta', rarity: 5, element: 'Glacio', weaponType: 'Pistol',
     bestWeapon: 'The Last Dance', bestEcho: 'Sentry Construct', recommendedSets: '5-pc Frosty Resolve',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Glacio DMG or ATK%', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }
   },
   {
-    id: 'cartethyia', name: 'Cartethyia', rarity: 5, element: 'Aero', weaponType: 'Sword',
+    id: 'cartethyia', reference: cartethyiaReference, name: 'Cartethyia', rarity: 5, element: 'Aero', weaponType: 'Sword',
     bestWeapon: "Defier's Thorn", bestEcho: 'Reminiscence: Fleurdelys', recommendedSets: '5-pc Windward Pilgrimage',
     mainStat4: 'Crit Rate & Crit DMG', mainStat3: '-', mainStat1: 'HP%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'HP%': 1.0, 'Aero DMG Bonus': 1.0 }
   },
   {
-    id: 'changli', name: 'Changli', rarity: 5, element: 'Fusion', weaponType: 'Sword',
+    id: 'changli', reference: changliReference, name: 'Changli', rarity: 5, element: 'Fusion', weaponType: 'Sword',
     bestWeapon: 'Blazing Brilliance', bestEcho: 'Nightmare: Inferno Rider', recommendedSets: '5-pc Molten Rift',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Fusion DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
   },
   {
-    id: 'chisa', name: 'Chisa', rarity: 5, element: 'Havoc', weaponType: 'Broadblade',
+    id: 'chisa', reference: chisaReference, name: 'Chisa', rarity: 5, element: 'Havoc', weaponType: 'Broadblade',
     bestWeapon: 'Kumokiri', bestEcho: 'Reminiscence: Threnodian - Leviathan', recommendedSets: '3-pc Thread of Severed Fate + 2-pc Havoc Eclipse',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'ATK% or Havoc DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }
