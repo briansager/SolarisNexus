@@ -18,7 +18,7 @@ export default function EchoCard({ echo, index, character, onChange, showScore =
   const open = (button: HTMLButtonElement, target: string) => { trigger.current = button; setField(target); };
   const close = () => setField(null);
   useEffect(() => { if (field === null) trigger.current?.focus(); }, [field]);
-  return <article className="equipped-echo" aria-label={`Echo slot ${index + 1}: ${data?.name ?? 'Unknown'}`}>
+  return <article className="equipped-echo" data-cost={echo.cost} aria-label={`Echo slot ${index + 1}: ${data?.name ?? 'Unknown'}`}>
     <div className="echo-card-top"><span>Slot {index + 1}</span><button type="button" className="echo-edit" onClick={event => open(event.currentTarget, 'echo')}>Edit<span className="sr-only"> Echo slot {index + 1}</span></button></div>
     {showScore && <p className="echo-substat-score">Substat score <strong>{scoreLabel(score)}</strong></p>}
     <div className="echo-art-area echo-identity-area"><button className="echo-identity" type="button" aria-label={`${data ? 'Change' : 'Choose'} Echo in slot ${index + 1}${data ? `: ${data.name}` : ''}`} aria-haspopup="dialog" onClick={event => open(event.currentTarget, 'choose')}><span className="echo-artwork">{data ? <img src={getEchoIcon(echo.echoId)} alt="" /> : <span className="echo-empty-art" aria-hidden="true">＋</span>}</span><span className="echo-identity-name">{data?.name ?? 'Choose Echo'}</span></button>
