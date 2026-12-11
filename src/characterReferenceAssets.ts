@@ -192,6 +192,91 @@ export const chisaChainIconPaths: Readonly<Record<string, string>> = {
   'thousands-of-lights-to-guide-the-way-home': './assets/characters/5star/Chisa/Sequence_Node_Thousands_of_Lights_to_Guide_the_Way_Home.png',
   'thus-hope-is-rekindled-with-the-rising-dawn': './assets/characters/5star/Chisa/Sequence_Node_Thus%2C_Hope_is_Rekindled_with_the_Rising_Dawn.png',
 };
+export const ciacconaSkillIconPaths: Readonly<Record<string, string>> = {
+  'harmonic-allegro': './assets/characters/5star/Ciaccona/Skill_Harmonic_Allegro.png',
+  'singers-triple-cadenza': './assets/characters/5star/Ciaccona/Skill_Singer%27s_Triple_Cadenza.png',
+  'symphony-of-wind-and-verse': './assets/characters/5star/Ciaccona/Skill_Symphony_of_Wind_and_Verse.png',
+  'roaming-with-the-wind': './assets/characters/5star/Ciaccona/Skill_Roaming_With_The_Wind.png',
+  'windcalling-tune': './assets/characters/5star/Ciaccona/Skill_Windcalling_Tune.png',
+  'interlude-tune': './assets/characters/5star/Ciaccona/Skill_Interlude_Tune.png',
+  'winds-of-rinascita': './assets/characters/5star/Ciaccona/Skill_Winds_of_Rinascita.png',
+};
+export const ciacconaChainIconPaths: Readonly<Record<string, string>> = {
+  'where-wind-sings': './assets/characters/5star/Ciaccona/Sequence_Node_Where_Wind_Sings.png',
+  'song-of-the-four-seasons': './assets/characters/5star/Ciaccona/Sequence_Node_Song_of_the_Four_Seasons.png',
+  'starlit-improv': './assets/characters/5star/Ciaccona/Sequence_Node_Starlit_Improv.png',
+  'toccata-and-fugue': './assets/characters/5star/Ciaccona/Sequence_Node_Toccata_and_Fugue.png',
+  'eternal-idyll-to-lasting-summer': './assets/characters/5star/Ciaccona/Sequence_Node_Eternal_Idyll_to_Lasting_Summer.png',
+  'unending-cadence': './assets/characters/5star/Ciaccona/Sequence_Node_Unending_Cadence.png',
+};
+export const deniaSkillIconPaths: Readonly<Record<string, string>> = {
+  'bubbles-and-baits': './assets/characters/5star/Denia/Skill_Bubbles_and_Baits.png',
+  'final-act': './assets/characters/5star/Denia/Skill_Final_Act.png',
+  'flawless': './assets/characters/5star/Denia/Skill_%22Flawless%22.png',
+  'formal-greetings': './assets/characters/5star/Denia/Skill_Formal_Greetings.png',
+  'unfinished-lies': './assets/characters/5star/Denia/Skill_Unfinished_Lies.png',
+  'vestiges-of-falsehood': './assets/characters/5star/Denia/Skill_Vestiges_of_Falsehood.png',
+  'etched-colors': './assets/characters/5star/Denia/Skill_Etched_Colors.png',
+};
+export const deniaChainIconPaths: Readonly<Record<string, string>> = {
+  'silent-glows-in-a-dimlit-dream': './assets/characters/5star/Denia/Sequence_Node_Silent_Glows_in_a_Dimlit_Dream.png',
+  'tossed-in-the-tides-of-reality': './assets/characters/5star/Denia/Sequence_Node_Tossed_in_the_Tides_of_Reality.png',
+  'if-lies-patch-up-a-heart': './assets/characters/5star/Denia/Sequence_Node_If_Lies_Patch_Up_a_Heart.png',
+  'through-dark-and-wind-the-erlking-follows': './assets/characters/5star/Denia/Sequence_Node_Through_Dark_and_Wind%2C_the_Erlking_Follows.png',
+  'from-the-far-beyond-to-the-far-beyond': './assets/characters/5star/Denia/Sequence_Node_From_the_Far_Beyond%2C_to_the_Far_Beyond.png',
+  'may-you-find-your-sun-in-the-silence': './assets/characters/5star/Denia/Sequence_Node_May_You_Find_Your_Sun_in_the_Silence.png',
+};
+export const hiyukiSkillIconPaths: Readonly<Record<string, string>> = {
+  'frostblight': './assets/characters/5star/Hiyuki/Skill_Frostblight.png',
+  'foreclaiming': './assets/characters/5star/Hiyuki/Skill_Foreclaiming.png',
+  'everfrost-dominion': './assets/characters/5star/Hiyuki/Skill_Everfrost_Dominion.png',
+  'frostedge': './assets/characters/5star/Hiyuki/Skill_Frostedge.png',
+  'snowlight-blessing': './assets/characters/5star/Hiyuki/Skill_Snowlight_Blessing.png',
+  'fine-snow': './assets/characters/5star/Hiyuki/Skill_Fine_Snow.png',
+  'ephemeral-realm': './assets/characters/5star/Hiyuki/Skill_Ephemeral_Realm.png',
+};
+export const hiyukiChainIconPaths: Readonly<Record<string, string>> = {
+  'like-reeds-on-tides': './assets/characters/5star/Hiyuki/Sequence_Node_Like_Reeds_on_Tides.png',
+  'springless': './assets/characters/5star/Hiyuki/Sequence_Node_Springless.png',
+  'to-burn-cold-in-silence': './assets/characters/5star/Hiyuki/Sequence_Node_To_Burn_Cold_in_Silence.png',
+  'into-a-night-without-end': './assets/characters/5star/Hiyuki/Sequence_Node_Into_a_Night_Without_End.png',
+  'vessel-of-thousand-wishes': './assets/characters/5star/Hiyuki/Sequence_Node_Vessel_of_Thousand_Wishes.png',
+  'no-self-no-bound': './assets/characters/5star/Hiyuki/Sequence_Node_No_Self%2C_No_Bound.png',
+};
+export const iunoSkillIconPaths: Readonly<Record<string, string>> = {
+  'foresight-fugue': './assets/characters/5star/Iuno/Skill_Foresight_Fugue.png',
+  'beneath-lunar-tides': './assets/characters/5star/Iuno/Skill_Beneath_Lunar_Tides.png',
+  'ebb-and-flow': './assets/characters/5star/Iuno/Skill_Ebb_and_Flow.png',
+  'illuminated-manifestation': './assets/characters/5star/Iuno/Skill_Illuminated_Manifestation.png',
+  'from-gloom-to-gleam': './assets/characters/5star/Iuno/Skill_From_Gloom_to_Gleam.png',
+  'waxing-ascent': './assets/characters/5star/Iuno/Skill_Waxing_Ascent.png',
+  'derivation': './assets/characters/5star/Iuno/Skill_Derivation.png',
+};
+export const iunoChainIconPaths: Readonly<Record<string, string>> = {
+  'wax-or-wane-all-gild-the-bough': './assets/characters/5star/Iuno/Sequence_Node_Wax_or_Wane%2C_All_Gild_the_Bough.png',
+  'day-or-night-let-this-be-eternal': './assets/characters/5star/Iuno/Sequence_Node_Day_or_Night%2C_Let_This_Be_Eternal.png',
+  'i-drink-deep-of-their-forgetting': './assets/characters/5star/Iuno/Sequence_Node_I_Drink_Deep_of_Their_Forgetting.png',
+  'rainy-season-dwell-in-my-eyes': './assets/characters/5star/Iuno/Sequence_Node_Rainy_Season_Dwell_in_My_Eyes.png',
+  'a-thousand-futile-glimpses': './assets/characters/5star/Iuno/Sequence_Node_A_Thousand_Futile_Glimpses.png',
+  'i-am-the-constant-in-the-chaos': './assets/characters/5star/Iuno/Sequence_Node_I_Am_the_Constant_in_the_Chaos.png',
+};
+export const jianxinSkillIconPaths: Readonly<Record<string, string>> = {
+  'calming-air': './assets/characters/5star/Jianxin/Skill_Calming_Air.png',
+  'purification-force-field': './assets/characters/5star/Jianxin/Skill_Purification_Force_Field.png',
+  'primordial-chi-spiral': './assets/characters/5star/Jianxin/Skill_Primordial_Chi_Spiral.png',
+  'essence-of-tao': './assets/characters/5star/Jianxin/Skill_Essence_of_Tao.png',
+  'transcendence': './assets/characters/5star/Jianxin/Skill_Transcendence.png',
+  'formless-release': './assets/characters/5star/Jianxin/Skill_Formless_Release.png',
+  'reflection': './assets/characters/5star/Jianxin/Skill_Reflection.png',
+};
+export const jianxinChainIconPaths: Readonly<Record<string, string>> = {
+  'verdant-branchlet': './assets/characters/5star/Jianxin/Sequence_Node_Verdant_Branchlet.png',
+  'tao-seekers-journey': './assets/characters/5star/Jianxin/Sequence_Node_Tao_Seeker%27s_Journey.png',
+  'principles-of-wuwei': './assets/characters/5star/Jianxin/Sequence_Node_Principles_of_Wuwei.png',
+  'multitide-reflection': './assets/characters/5star/Jianxin/Sequence_Node_Multitide_Reflection.png',
+  'mirroring-introspection': './assets/characters/5star/Jianxin/Sequence_Node_Mirroring_Introspection.png',
+  'truth-from-within': './assets/characters/5star/Jianxin/Sequence_Node_Truth_from_Within.png',
+};
 const modules = import.meta.glob<string>([
   './assets/characters/{5star,4star}/**/*.{png,webp,jpg,jpeg}',
   './assets/characters/normal attacks/*.{png,webp,jpg,jpeg}',
@@ -209,6 +294,11 @@ const characterSkillIconMaps: Readonly<Record<string, Readonly<Record<string, st
   cartethyia: cartethyiaSkillIconPaths,
   changli: changliSkillIconPaths,
   chisa: chisaSkillIconPaths,
+  ciaccona: ciacconaSkillIconPaths,
+  denia: deniaSkillIconPaths,
+  hiyuki: hiyukiSkillIconPaths,
+  iuno: iunoSkillIconPaths,
+  jianxin: jianxinSkillIconPaths,
 };
 const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   aemeath: aemeathChainIconPaths,
@@ -221,6 +311,11 @@ const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, s
   cartethyia: cartethyiaChainIconPaths,
   changli: changliChainIconPaths,
   chisa: chisaChainIconPaths,
+  ciaccona: ciacconaChainIconPaths,
+  denia: deniaChainIconPaths,
+  hiyuki: hiyukiChainIconPaths,
+  iuno: iunoChainIconPaths,
+  jianxin: jianxinChainIconPaths,
 };
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
 export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {

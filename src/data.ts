@@ -8,8 +8,13 @@ import { carlottaReference } from './carlottaReference';
 import { cartethyiaReference } from './cartethyiaReference';
 import { changliReference } from './changliReference';
 import { chisaReference } from './chisaReference';
+import { ciacconaReference } from './ciacconaReference';
+import { deniaReference } from './deniaReference';
 import { galbrenaReference } from './galbrenaReference';
+import { hiyukiReference } from './hiyukiReference';
 import { hsinReference } from './hsinReference';
+import { iunoReference } from './iunoReference';
+import { jianxinReference } from './jianxinReference';
 import type { Character } from './types';
 
 export const charactersData: Character[] = [
@@ -77,13 +82,13 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }
   },
   {
-    id: 'ciaccona', name: 'Ciaccona', rarity: 5, element: 'Aero', weaponType: 'Pistol',
+    id: 'ciaccona', reference: ciacconaReference, name: 'Ciaccona', rarity: 5, element: 'Aero', weaponType: 'Pistol',
     bestWeapon: 'Woodland Aria', bestEcho: 'Reminiscence: Fleurdelys', recommendedSets: '5-pc Gusts of Welkin',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Aero DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
   },
   {
-    id: 'denia', name: 'Denia', rarity: 5, element: 'Fusion', weaponType: 'Rectifier',
+    id: 'denia', reference: deniaReference, name: 'Denia', rarity: 5, element: 'Fusion', weaponType: 'Rectifier',
     bestWeapon: 'Forged Dwarf Star', bestEcho: 'Reminiscence: Denia', recommendedSets: '5-pc Chromatic Foam',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Fusion DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
@@ -101,7 +106,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
   },
   {
-    id: 'hiyuki', name: 'Hiyuki', rarity: 5, element: 'Glacio', weaponType: 'Sword',
+    id: 'hiyuki', reference: hiyukiReference, name: 'Hiyuki', rarity: 5, element: 'Glacio', weaponType: 'Sword',
     bestWeapon: 'Frostburn', bestEcho: 'Reminiscence: Threnodian - Voidborne Construct', recommendedSets: '5-pc Wishes of Quiet Snowfall',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Glacio DMG or ATK%', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }
@@ -113,13 +118,13 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
   },
   {
-    id: 'iuno', name: 'Iuno', rarity: 5, element: 'Aero', weaponType: 'Gauntlet',
+    id: 'iuno', reference: iunoReference, name: 'Iuno', rarity: 5, element: 'Aero', weaponType: 'Gauntlet',
     bestWeapon: "Moongazer's Sigil", bestEcho: 'Lady of the Sea', recommendedSets: '3-pc Crown of Valor + 2-pc Sierra Gale',
     mainStat4: 'Crit DMG or Crit Rate', mainStat3: 'Aero DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
   },
   {
-    id: 'jianxin', name: 'Jianxin', rarity: 5, element: 'Aero', weaponType: 'Gauntlet',
+    id: 'jianxin', reference: jianxinReference, name: 'Jianxin', rarity: 5, element: 'Aero', weaponType: 'Gauntlet',
     bestWeapon: "Verity's Handle", bestEcho: 'Impermanence Heron', recommendedSets: '5-pc Moonlit Clouds',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Aero DMG or Energy Regen', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
