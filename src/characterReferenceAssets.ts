@@ -67,13 +67,25 @@ export const augustaChainIconPaths: Readonly<Record<string, string>> = {
   'unshaken-in-wrathful-tides': './assets/characters/5star/Augusta/Sequence_Node_Unshaken_in_Wrathful_Tides.png',
   'engraved-in-radiant-light': './assets/characters/5star/Augusta/Sequence_Node_Engraved_in_Radiant_Light.png',
 };
+export const cantarellaSkillIconPaths: Readonly<Record<string, string>> = {
+  'dance-with-shadows': './assets/characters/5star/Cantarella/Skill_Dance_with_Shadows.png',
+  'beneath-the-sea': './assets/characters/5star/Cantarella/Skill_Beneath_the_Sea.png',
+  'between-illusion-and-reality': './assets/characters/5star/Cantarella/Skill_Between_Illusion_and_Reality.png',
+};
 const modules = import.meta.glob<string>([
-  './assets/characters/5star/{Hsin,Aemeath,Galbrena,Augusta}/**/*.{png,webp,jpg,jpeg}',
+  './assets/characters/{5star,4star}/**/*.{png,webp,jpg,jpeg}',
   './assets/characters/normal attacks/*.{png,webp,jpg,jpeg}',
 ], { eager: true, import: 'default' });
+const characterSkillIconMaps: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  hsin: hsinSkillIconPaths,
+  aemeath: aemeathSkillIconPaths,
+  galbrena: galbrenaSkillIconPaths,
+  augusta: augustaSkillIconPaths,
+  cantarella: cantarellaSkillIconPaths,
+};
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
 export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {
-  const paths = characterId === 'hsin' ? hsinSkillIconPaths : characterId === 'aemeath' ? aemeathSkillIconPaths : characterId === 'galbrena' ? galbrenaSkillIconPaths : characterId === 'augusta' ? augustaSkillIconPaths : undefined;
+  const paths = characterSkillIconMaps[characterId];
   return paths ? modules[paths[skillId]] : undefined;
 };
 export const getNormalAttackIcon = (type: keyof typeof normalAttackIconPaths | undefined): string | undefined =>
