@@ -67,6 +67,23 @@ export const augustaChainIconPaths: Readonly<Record<string, string>> = {
   'unshaken-in-wrathful-tides': './assets/characters/5star/Augusta/Sequence_Node_Unshaken_in_Wrathful_Tides.png',
   'engraved-in-radiant-light': './assets/characters/5star/Augusta/Sequence_Node_Engraved_in_Radiant_Light.png',
 };
+export const brantSkillIconPaths: Readonly<Record<string, string>> = {
+  'anchors-aweigh': './assets/characters/5star/Brant/Skill_Anchors_Aweigh%21.png',
+  'to-the-horizon': './assets/characters/5star/Brant/Skill_To_the_Horizon.png',
+  'ocean-odyssey': './assets/characters/5star/Brant/Skill_Ocean_Odyssey.png',
+  'applaud-for-me': './assets/characters/5star/Brant/Skill_Applaud_for_Me%21.png',
+  'the-course-is-set': './assets/characters/5star/Brant/Skill_The_Course_is_Set%21.png',
+  'voyagers-blaze': './assets/characters/5star/Brant/Skill_Voyager%27s_Blaze.png',
+  'trial-by-fire-and-tide': './assets/characters/5star/Brant/Skill_Trial_by_Fire_and_Tide.png',
+};
+export const brantChainIconPaths: Readonly<Record<string, string>> = {
+  'by-currents-and-winds': './assets/characters/5star/Brant/Sequence_Node_By_Currents_and_Winds.png',
+  'for-smiles-and-cheers': './assets/characters/5star/Brant/Sequence_Node_For_Smiles_and_Cheers.png',
+  'through-storms-i-sail': './assets/characters/5star/Brant/Sequence_Node_Through_Storms_I_Sail.png',
+  'to-freedom-i-sing': './assets/characters/5star/Brant/Sequence_Node_To_Freedom_I_Sing.png',
+  'all-the-worlds-an-actors-stage': './assets/characters/5star/Brant/Sequence_Node_All_the_World%27s_an_Actor%27s_Stage.png',
+  'all-the-worlds-a-captains-carnevale': './assets/characters/5star/Brant/Sequence_Node_All_the_World%27s_a_Captain%27s_Carnevale.png',
+};
 export const cantarellaSkillIconPaths: Readonly<Record<string, string>> = {
   'dance-with-shadows': './assets/characters/5star/Cantarella/Skill_Dance_with_Shadows.png',
   'beneath-the-sea': './assets/characters/5star/Cantarella/Skill_Beneath_the_Sea.png',
@@ -81,7 +98,14 @@ const characterSkillIconMaps: Readonly<Record<string, Readonly<Record<string, st
   aemeath: aemeathSkillIconPaths,
   galbrena: galbrenaSkillIconPaths,
   augusta: augustaSkillIconPaths,
+  brant: brantSkillIconPaths,
   cantarella: cantarellaSkillIconPaths,
+};
+const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  aemeath: aemeathChainIconPaths,
+  galbrena: galbrenaChainIconPaths,
+  augusta: augustaChainIconPaths,
+  brant: brantChainIconPaths,
 };
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
 export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {

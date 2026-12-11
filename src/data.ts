@@ -1,5 +1,6 @@
 import { aemeathReference } from './aemeathReference';
 import { augustaReference } from './augustaReference';
+import { brantReference } from './brantReference';
 import { cantarellaReference } from './cantarellaReference';
 import { galbrenaReference } from './galbrenaReference';
 import { hsinReference } from './hsinReference';
@@ -22,7 +23,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
   },
   {
-    id: 'brant', name: 'Brant', rarity: 5, element: 'Fusion', weaponType: 'Sword',
+    id: 'brant', reference: brantReference, name: 'Brant', rarity: 5, element: 'Fusion', weaponType: 'Sword',
     bestWeapon: 'Unflickering Valor', bestEcho: 'Dragon of Dirge', recommendedSets: '5-pc Tidebreaking Courage',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Energy Regen or Fusion DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0, 'Energy Regen': 0.5 }
