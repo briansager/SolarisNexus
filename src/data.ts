@@ -1,6 +1,8 @@
 import { aemeathReference } from './aemeathReference';
 import { augustaReference } from './augustaReference';
 import { brantReference } from './brantReference';
+import { calcharoReference } from './calcharoReference';
+import { camellyaReference } from './camellyaReference';
 import { cantarellaReference } from './cantarellaReference';
 import { galbrenaReference } from './galbrenaReference';
 import { hsinReference } from './hsinReference';
@@ -29,13 +31,13 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0, 'Energy Regen': 0.5 }
   },
   {
-    id: 'calcharo', name: 'Calcharo', rarity: 5, element: 'Electro', weaponType: 'Broadblade',
+    id: 'calcharo', reference: calcharoReference, name: 'Calcharo', rarity: 5, element: 'Electro', weaponType: 'Broadblade',
     bestWeapon: 'Lustrous Razor', bestEcho: 'Nightmare: Thundering Mephis', recommendedSets: '5-pc Void Thunder',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Electro DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
   },
   {
-    id: 'camellya', name: 'Camellya', rarity: 5, element: 'Havoc', weaponType: 'Sword',
+    id: 'camellya', reference: camellyaReference, name: 'Camellya', rarity: 5, element: 'Havoc', weaponType: 'Sword',
     bestWeapon: 'Red Spring', bestEcho: 'Nightmare: Crownless', recommendedSets: '5-pc Havoc Eclipse',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Havoc DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }

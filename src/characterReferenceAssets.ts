@@ -84,6 +84,40 @@ export const brantChainIconPaths: Readonly<Record<string, string>> = {
   'all-the-worlds-an-actors-stage': './assets/characters/5star/Brant/Sequence_Node_All_the_World%27s_an_Actor%27s_Stage.png',
   'all-the-worlds-a-captains-carnevale': './assets/characters/5star/Brant/Sequence_Node_All_the_World%27s_a_Captain%27s_Carnevale.png',
 };
+export const calcharoSkillIconPaths: Readonly<Record<string, string>> = {
+  'extermination-order': './assets/characters/5star/Calcharo/Skill_Extermination_Order.png',
+  'phantom-etching': './assets/characters/5star/Calcharo/Skill_Phantom_Etching.png',
+  'hunting-mission': './assets/characters/5star/Calcharo/Skill_Hunting_Mission.png',
+  'wanted-outlaw': './assets/characters/5star/Calcharo/Skill_Wanted_Outlaw.png',
+  'shadowy-raid': './assets/characters/5star/Calcharo/Skill_Shadowy_Raid.png',
+  'bloodshed-awaken': './assets/characters/5star/Calcharo/Skill_Bloodshed_Awaken.png',
+  'revenant-rush': './assets/characters/5star/Calcharo/Skill_Revenant_Rush.png',
+};
+export const calcharoChainIconPaths: Readonly<Record<string, string>> = {
+  'covert-negotiation': './assets/characters/5star/Calcharo/Sequence_Node_Covert_Negotiation.png',
+  'zero-sum-game': './assets/characters/5star/Calcharo/Sequence_Node_Zero-Sum_Game.png',
+  'iron-fist-diplomacy': './assets/characters/5star/Calcharo/Sequence_Node_Iron_Fist_Diplomacy.png',
+  'dark-alliance': './assets/characters/5star/Calcharo/Sequence_Node_Dark_Alliance.png',
+  'unconventional-compact': './assets/characters/5star/Calcharo/Sequence_Node_Unconventional_Compact.png',
+  'the-ultimatum': './assets/characters/5star/Calcharo/Sequence_Node_The_Ultimatum.png',
+};
+export const camellyaSkillIconPaths: Readonly<Record<string, string>> = {
+  'valse-of-bloom-and-blight': './assets/characters/5star/Camellya/Skill_Valse_of_Bloom_and_Blight.png',
+  'fervor-efflorescent': './assets/characters/5star/Camellya/Skill_Fervor_Efflorescent.png',
+  'vegetative-universe': './assets/characters/5star/Camellya/Skill_Vegetative_Universe.png',
+  'everblooming': './assets/characters/5star/Camellya/Skill_Everblooming.png',
+  'twining': './assets/characters/5star/Camellya/Skill_Twining.png',
+  'seedbed': './assets/characters/5star/Camellya/Skill_Seedbed.png',
+  'epiphyte': './assets/characters/5star/Camellya/Skill_Epiphyte.png',
+};
+export const camellyaChainIconPaths: Readonly<Record<string, string>> = {
+  'somewhere-no-one-travelled': './assets/characters/5star/Camellya/Sequence_Node_Somewhere_No_One_Travelled.png',
+  'calling-upon-the-silent-rose': './assets/characters/5star/Camellya/Sequence_Node_Calling_Upon_the_Silent_Rose.png',
+  'a-bud-adorned-by-thorns': './assets/characters/5star/Camellya/Sequence_Node_A_Bud_Adorned_by_Thorns.png',
+  'roots-set-deep-in-eternity': './assets/characters/5star/Camellya/Sequence_Node_Roots_Set_Deep_In_Eternity.png',
+  'infinity-held-in-your-palm': './assets/characters/5star/Camellya/Sequence_Node_Infinity_Held_in_Your_Palm.png',
+  'bloom-for-you-thousand-times-over': './assets/characters/5star/Camellya/Sequence_Node_Bloom_For_You_Thousand_Times_Over.png',
+};
 export const cantarellaSkillIconPaths: Readonly<Record<string, string>> = {
   'dance-with-shadows': './assets/characters/5star/Cantarella/Skill_Dance_with_Shadows.png',
   'beneath-the-sea': './assets/characters/5star/Cantarella/Skill_Beneath_the_Sea.png',
@@ -99,6 +133,8 @@ const characterSkillIconMaps: Readonly<Record<string, Readonly<Record<string, st
   galbrena: galbrenaSkillIconPaths,
   augusta: augustaSkillIconPaths,
   brant: brantSkillIconPaths,
+  calcharo: calcharoSkillIconPaths,
+  camellya: camellyaSkillIconPaths,
   cantarella: cantarellaSkillIconPaths,
 };
 const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, string>>>> = {
@@ -106,6 +142,8 @@ const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, s
   galbrena: galbrenaChainIconPaths,
   augusta: augustaChainIconPaths,
   brant: brantChainIconPaths,
+  calcharo: calcharoChainIconPaths,
+  camellya: camellyaChainIconPaths,
 };
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
 export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {
