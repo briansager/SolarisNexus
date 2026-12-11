@@ -34,14 +34,16 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
   useEffect(() => { if (active === null) trigger.current?.focus(); }, [active]);
   const inspect = (button: HTMLButtonElement, target: DetailTarget) => { trigger.current = button; setActive(target); };
   const utilities = reference?.skills.filter(skill => skill.treeVisibility !== 'details-only' && (skill.category === 'Outro Skill' || skill.category === 'Tune Break')) ?? [];
-  return <section aria-label="Skills" className={`forte-workspace ${embedded ? 'overview-forte' : active ? 'has-details' : ''}`}>
-    {embedded && <div className="overview-section-heading"><h2>Forte</h2></div>}
+  return <section aria-label="Skills" className={`forte-workspace ${embedded ? 'overview-forte game-panel' : active ? 'has-details' : ''}`}>
+    {embedded && <div className="overview-section-heading"><div><p className="roster-eyebrow">Resonance Circuit</p><h2>Forte</h2></div></div>}
     <div className="forte-stage">
       <div className="forte-branches">
         {skillTracks.map((track, index) => {
           const skill = getTrackReference(reference, track.id);
           const icon = (skill ? getCharacterSkillIcon(characterId, skill.id) : undefined) ?? (track.id === 'basic-attack' ? getNormalAttackIcon(weaponType) : undefined);
-          return <div key={track.id} className={`forte-branch branch-${index}`}>
+          const currentLevel = levels[track.id];
+          const isMax = currentLevel >= 10;
+          return <div key={track.id} className={`forte-branch branch-${index}${isMax ? ' is-maxed' : ''}`}>
             <div className={`branch-upgrades ${reference?.nodes?.some(row => row.category === track.category) ? '' : 'no-known-upgrades'}`}>
               {(['upper', 'lower'] as const).map(position => {
                 const node = reference?.nodes?.find(row => row.category === track.category && row.position === position);
@@ -61,11 +63,12 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
               <span className="node-face">{icon ? <img key={icon} src={icon} alt="" /> : <span aria-hidden="true">?</span>}</span>
             </button>
             <div className="branch-caption">
-              <p className="skill-level">Lv. <output aria-live="off" aria-label={`${track.label} level`}>{levels[track.id]}</output><span>/10</span></p>
+              <p className="skill-level">Lv. <output aria-live="off" aria-label={`${track.label} level`}>{currentLevel}</output><span>/10</span></p>
+              <div className="skill-level-meter" aria-hidden="true"><span style={{ width: `${(currentLevel / 10) * 100}%` }} /></div>
               <h2>{track.label}</h2>
               <div className="level-controls">
-                <button type="button" disabled={levels[track.id] <= 1} aria-label={`Decrease ${track.label} level`} onClick={() => { const next = Math.max(1, levels[track.id] - 1); onLevelChange(track.id, next); setNotice(`${track.label} level ${next}.`); }}>−</button>
-                <button type="button" disabled={levels[track.id] >= 10} aria-label={`Increase ${track.label} level`} onClick={() => { const next = Math.min(10, levels[track.id] + 1); onLevelChange(track.id, next); setNotice(`${track.label} level ${next}.`); }}>+</button>
+                <button type="button" disabled={currentLevel <= 1} aria-label={`Decrease ${track.label} level`} onClick={() => { const next = Math.max(1, currentLevel - 1); onLevelChange(track.id, next); setNotice(`${track.label} level ${next}.`); }}>−</button>
+                <button type="button" disabled={currentLevel >= 10} aria-label={`Increase ${track.label} level`} onClick={() => { const next = Math.min(10, currentLevel + 1); onLevelChange(track.id, next); setNotice(`${track.label} level ${next}.`); }}>+</button>
               </div>
             </div>
           </div>;

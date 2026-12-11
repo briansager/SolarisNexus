@@ -244,11 +244,41 @@ function App() {
             setWeaponNotice(nextId ? 'Weapon selected. Scores are unchanged.' : 'Weapon selection cleared.');
           }}
         />;
+  const orderedRosterIds = charactersData.map(row =>
+    row.id === 'rover-m' || row.id === 'rover-f'
+      ? `${row.id}-${(roverElements[row.id] ?? 'Aero').toLowerCase()}`
+      : row.id
+  );
+  const currentRosterIndex = Math.max(0, orderedRosterIds.indexOf(selectedCharId));
+  const stepCharacter = (delta: number) => {
+    const nextIdx = (currentRosterIndex + delta + orderedRosterIds.length) % orderedRosterIds.length;
+    handleSelectCharacter(orderedRosterIds[nextIdx]);
+  };
+
   const echoContent = <>
-            <div className="build-substat-summary"><span>Build substat score</span><strong>{scoreLabel(substatScore)}</strong>{substatScore.status === 'complete' && <><img src={gradeIconSrc} alt="" className="h-9 w-auto" /><span className={tier.color}>Grade {tier.label}</span></>}</div>
+            <div className="echo-hud-bar">
+              <div className="build-substat-summary">
+                <div className="score-readout">
+                  <span className="score-kicker">Build substat score</span>
+                  <strong>{scoreLabel(substatScore)}</strong>
+                </div>
+                {substatScore.status === 'complete' && (
+                  <div className="score-grade-lockup">
+                    <img src={gradeIconSrc} alt="" className="h-11 w-auto" />
+                    <span className={`score-grade-label ${tier.color}`}>Grade {tier.label}</span>
+                  </div>
+                )}
+              </div>
+              <div className="echo-active-sets" aria-label="Active Sonata sets">
+                {activeSets.length > 0 ? activeSets.map(set => (
+                  <span key={set.setId} className="active-sonata-tag">
+                    {sonataData.find(row => row.id === set.setId)?.name ?? set.setId} · {set.pieces}-pc
+                  </span>
+                )) : <span className="active-sonata-empty">No active Sonata bonus</span>}
+              </div>
+            </div>
             <ScoreDetails score={substatScore} label={`${currentCharacter.name} build`}><p>Reference settings and conditional effects do not change Echo scores or character totals.</p>{observed && <p>Build reference: {observed.characterLevel !== undefined ? `character Lv. ${observed.characterLevel}` : 'character level unknown'} · {observed.weaponLevel !== undefined ? `weapon Lv. ${observed.weaponLevel}` : 'weapon level unknown'}. These levels do not affect scores.</p>}</ScoreDetails>
             <div className="equipped-echo-grid">{echoes.map((echo, index) => <EchoCard key={index} echo={echo} index={index} character={currentCharacter} onChange={handleEchoChange} />)}</div>
-            <div className="echo-active-sets" aria-label="Active Sonata sets">{activeSets.map(set => <span key={set.setId}>{sonataData.find(row => row.id === set.setId)?.name ?? set.setId} · {set.pieces}-pc</span>)}</div>
           </>;
 
   if (workspace.characterPicker) return <>
@@ -258,26 +288,60 @@ function App() {
   </>;
 
   return (
-    <div className="workspace-shell min-h-screen text-slate-200 font-sans">
-      <GameAtmosphere />
+    <div className="workspace-shell min-h-screen font-sans" data-element={currentCharacter.element}>
+      <GameAtmosphere element={currentCharacter.element} />
       <header className="workspace-header">
-        <img src={logoImage} alt="Solaris Nexus" className="h-8 w-auto" />
+        <button type="button" className="brand-home-trigger" onClick={() => navigate({ type: 'open-character' })} aria-label="Return to Resonator archive">
+          <img src={logoImage} alt="Solaris Nexus" className="h-8 w-auto" />
+        </button>
+        <nav className="workspace-quick-nav" aria-label="Build sections">
+          <a href="#workspace-weapon">Weapon</a>
+          <a href="#workspace-forte">Forte</a>
+          <a href="#workspace-chain">Chain</a>
+          <a href="#workspace-echoes">Echoes</a>
+        </nav>
         <button type="button" className="character-switch" onClick={() => navigate({ type: 'open-character' })} aria-label="Change character">
-          <img src={currentIcon} alt="" className="h-11 w-11 rounded-full border border-slate-500 object-cover" />
-          <span className="min-w-0 text-left"><strong className="block truncate">{currentCharacter.name}</strong><span className="text-xs text-slate-400">{currentCharacter.element} · {currentCharacter.weaponType} · Change ▾</span></span>
+          <span className="character-switch-ring">
+            <img src={currentIcon} alt="" className="h-10 w-10 rounded-full object-cover" />
+          </span>
+          <span className="min-w-0 text-left">
+            <strong className="block truncate">{currentCharacter.name}</strong>
+            <span className="character-switch-meta">{currentCharacter.element} · {currentCharacter.weaponType} · Switch ▾</span>
+          </span>
         </button>
       </header>
       {storagePanel}
       <div className="combined-workspace">
         <main className="workspace-main">
-          <div className="workspace-title"><div><p className="text-xs uppercase tracking-widest text-slate-400">{currentCharacter.name}</p>
-            <h1 ref={sectionHeading} tabIndex={-1} className="text-2xl font-semibold outline-none">Build workspace</h1></div>
-            <div className="workspace-scan-actions"><button type="button" className="workspace-action workspace-scan" onClick={() => { setDetailsScan(null); navigate({ type: 'open-scanner' }); }}>Scan build</button><ScanInfo /></div>
+          <div className="workspace-title">
+            <div>
+              <p className="workspace-kicker">{currentCharacter.element} · {currentCharacter.rarity}★ {currentCharacter.weaponType}</p>
+              <h1 ref={sectionHeading} tabIndex={-1} className="workspace-heading outline-none">{currentCharacter.name} Build</h1>
+            </div>
+            <div className="workspace-scan-actions">
+              <button type="button" className="game-cta-primary workspace-scan" onClick={() => { setDetailsScan(null); navigate({ type: 'open-scanner' }); }}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M7 12h10M12 7v10" />
+                </svg>
+                <span>Scan build</span>
+              </button>
+              <ScanInfo />
+            </div>
           </div>
-          {scanNotice.length > 0 && <div role="status" className="mb-4 rounded border border-indigo-500 p-3 text-sm"><div className="flex flex-wrap gap-2 my-2">{repository.document.undo && <button className="workspace-action" onClick={undoImport}>Undo import</button>}{lastScan && <button className="workspace-action" onClick={() => { setDetailsScan(lastScan); navigate({ type: 'open-scanner' }); }}>View details / correct fields</button>}</div><p>{scanNotice[0]}</p><InfoDisclosure label={scanNotice.length > 1 ? `${scanNotice.length - 1} items need attention` : 'Import info'}><ul className="list-disc pl-5">{scanNotice.slice(1).map(notice => <li key={notice}>{notice}</li>)}</ul><p>Unknown fields were kept where safe. Use a card’s Edit action for targeted corrections.</p></InfoDisclosure></div>}
-          <BuildOverview character={currentCharacter} characterId={selectedCharId} observed={observed}
+          {scanNotice.length > 0 && <div role="status" className="scan-notice-banner"><div className="flex flex-wrap gap-2 mb-2">{repository.document.undo && <button className="workspace-action" onClick={undoImport}>Undo import</button>}{lastScan && <button className="workspace-action" onClick={() => { setDetailsScan(lastScan); navigate({ type: 'open-scanner' }); }}>View details / correct fields</button>}</div><p>{scanNotice[0]}</p><InfoDisclosure label={scanNotice.length > 1 ? `${scanNotice.length - 1} items need attention` : 'Import info'}><ul className="list-disc pl-5">{scanNotice.slice(1).map(notice => <li key={notice}>{notice}</li>)}</ul><p>Unknown fields were kept where safe. Use a card’s Edit action for targeted corrections.</p></InfoDisclosure></div>}
+          <BuildOverview
+            character={currentCharacter}
+            characterId={selectedCharId}
+            rosterIndex={currentRosterIndex}
+            rosterCount={orderedRosterIds.length}
+            onStepCharacter={stepCharacter}
+            onOpenRoster={() => navigate({ type: 'open-character' })}
+            observed={observed}
             onCharacterLevelChange={level => setObserved(current => ({ ...current, characterLevel: level }))}
-            skills={skillsEditor} chain={chainEditor} weapon={weaponEditor} echoes={echoContent}
+            skills={skillsEditor}
+            chain={chainEditor}
+            weapon={weaponEditor}
+            echoes={echoContent}
             referenceDetails={currentCharacter.reference && <CharacterReferenceDetails key={`reference-${selectedCharId}`} reference={currentCharacter.reference} characterName={currentCharacter.name} />}
           />
         </main>

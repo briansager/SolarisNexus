@@ -1,5 +1,6 @@
 import { aemeathReference } from './aemeathReference';
 import { augustaReference } from './augustaReference';
+import { cantarellaReference } from './cantarellaReference';
 import { galbrenaReference } from './galbrenaReference';
 import { hsinReference } from './hsinReference';
 import type { Character } from './types';
@@ -39,7 +40,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }
   },
   {
-    id: 'cantarella', name: 'Cantarella', rarity: 5, element: 'Havoc', weaponType: 'Rectifier',
+    id: 'cantarella', reference: cantarellaReference, name: 'Cantarella', rarity: 5, element: 'Havoc', weaponType: 'Rectifier',
     bestWeapon: 'Whispers of Sirens', bestEcho: 'Lorelei', recommendedSets: '5-pc Midnight Veil',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Havoc DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }

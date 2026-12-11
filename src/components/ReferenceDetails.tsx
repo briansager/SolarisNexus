@@ -4,8 +4,8 @@ import { checkpointSecondary, totalUpgradeCosts } from '../referenceTypes';
 import { getWeapon } from '../weaponData';
 import WeaponPassiveDetails from './WeaponPassiveDetails';
 
-const summaryStyle = 'cursor-pointer rounded py-2 font-semibold text-indigo-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400';
-const blockStyle = 'mt-3 min-w-0 rounded-lg border border-slate-700 bg-slate-900/50 p-3 text-sm';
+const summaryStyle = 'reference-summary';
+const blockStyle = 'reference-block';
 const number = (value: number) => value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 function SourceNote({ provenance }: { provenance: Provenance }) {
