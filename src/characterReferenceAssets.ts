@@ -277,6 +277,160 @@ export const jianxinChainIconPaths: Readonly<Record<string, string>> = {
   'mirroring-introspection': './assets/characters/5star/Jianxin/Sequence_Node_Mirroring_Introspection.png',
   'truth-from-within': './assets/characters/5star/Jianxin/Sequence_Node_Truth_from_Within.png',
 };
+export const jingranSkillIconPaths: Readonly<Record<string, string>> = {
+  'malevolent-encounter': './assets/characters/5star/Jingran/Skill_Malevolent_Encounter.png',
+  'burial-of-thousand-souls': './assets/characters/5star/Jingran/Skill_Burial_of_Thousand_Souls.png',
+  'upstream-along-santu': './assets/characters/5star/Jingran/Skill_Upstream_Along_Santu.png',
+  'question-the-tombs': './assets/characters/5star/Jingran/Skill_Question_the_Tombs.png',
+  'rising-fortune-and-ebbing-evil': './assets/characters/5star/Jingran/Skill_Rising_Fortune_and_Ebbing_Evil.png',
+  'hark-the-dust': './assets/characters/5star/Jingran/Skill_Hark_the_Dust.png',
+  'trace-the-vestige': './assets/characters/5star/Jingran/Skill_Trace_the_Vestige.png',
+};
+export const jingranChainIconPaths: Readonly<Record<string, string>> = {
+  'yin-and-yang-in-harmony-the-ultimate-law-of-being': './assets/characters/5star/Jingran/Sequence_Node_Yin_and_Yang_in_Harmony%2C_the_Ultimate_Law_of_Being.png',
+  'a-solitary-lantern-across-lands-shade-trodden': './assets/characters/5star/Jingran/Sequence_Node_A_Solitary_Lantern%2C_Across_Lands_Shade-Trodden.png',
+  'worlds-course-shifts-each-to-their-rightful-paths': './assets/characters/5star/Jingran/Sequence_Node_World%27s_Course_Shifts%2C_Each_to_Their_Rightful_Paths.png',
+  'where-reality-meets-illusion-where-living-meet-dead': './assets/characters/5star/Jingran/Sequence_Node_Where_Reality_Meets_Illusion%2C_Where_Living_Meet_Dead.png',
+  'ends-return-to-beginnings-truth-of-life-laid-bare': './assets/characters/5star/Jingran/Sequence_Node_Ends_Return_to_Beginnings%2C_Truth_of_Life_Laid_Bare.png',
+  'as-favors-and-feuds-fade-new-stories-await': './assets/characters/5star/Jingran/Sequence_Node_As_Favors_and_Feuds_Fade%2C_New_Stories_Await.png',
+};
+export const jinhsiSkillIconPaths: Readonly<Record<string, string>> = {
+  'trailing-lights-of-eons': './assets/characters/5star/Jinhsi/Skill_Trailing_Lights_of_Eons.png',
+  'purge-of-light': './assets/characters/5star/Jinhsi/Skill_Purge_of_Light.png',
+  'luminal-synthesis': './assets/characters/5star/Jinhsi/Skill_Luminal_Synthesis.png',
+  'loongs-halo': './assets/characters/5star/Jinhsi/Skill_Loong%27s_Halo.png',
+  'temporal-bender': './assets/characters/5star/Jinhsi/Skill_Temporal_Bender.png',
+  'radiant-surge': './assets/characters/5star/Jinhsi/Skill_Radiant_Surge.png',
+  'converged-flash': './assets/characters/5star/Jinhsi/Skill_Converged_Flash.png',
+};
+export const jinhsiChainIconPaths: Readonly<Record<string, string>> = {
+  'abyssal-ascension': './assets/characters/5star/Jinhsi/Sequence_Node_Abyssal_Ascension.png',
+  'chronofrost-repose': './assets/characters/5star/Jinhsi/Sequence_Node_Chronofrost_Repose.png',
+  'celestial-incarnate': './assets/characters/5star/Jinhsi/Sequence_Node_Celestial_Incarnate.png',
+  'benevolent-grace': './assets/characters/5star/Jinhsi/Sequence_Node_Benevolent_Grace.png',
+  'frostfire-illumination': './assets/characters/5star/Jinhsi/Sequence_Node_Frostfire_Illumination.png',
+  'thawing-triumph': './assets/characters/5star/Jinhsi/Sequence_Node_Thawing_Triumph.png',
+};
+export const jiyanSkillIconPaths: Readonly<Record<string, string>> = {
+  'windqueller': './assets/characters/5star/Jiyan/Skill_Windqueller.png',
+  'emerald-storm-prelude': './assets/characters/5star/Jiyan/Skill_Emerald_Storm_Prelude.png',
+  'qingloong-at-war': './assets/characters/5star/Jiyan/Skill_Qingloong_at_War.png',
+  'tactical-strike': './assets/characters/5star/Jiyan/Skill_Tactical_Strike.png',
+  'discipline': './assets/characters/5star/Jiyan/Skill_Discipline.png',
+  'heavenly-balance': './assets/characters/5star/Jiyan/Skill_Heavenly_Balance.png',
+  'tempest-taming': './assets/characters/5star/Jiyan/Skill_Tempest_Taming.png',
+};
+export const jiyanChainIconPaths: Readonly<Record<string, string>> = {
+  'benevolence': './assets/characters/5star/Jiyan/Sequence_Node_Benevolence.png',
+  'versatility': './assets/characters/5star/Jiyan/Sequence_Node_Versatility.png',
+  'spectation': './assets/characters/5star/Jiyan/Sequence_Node_Spectation.png',
+  'prudence': './assets/characters/5star/Jiyan/Sequence_Node_Prudence.png',
+  'resolution': './assets/characters/5star/Jiyan/Sequence_Node_Resolution.png',
+  'fortitude': './assets/characters/5star/Jiyan/Sequence_Node_Fortitude.png',
+};
+export const lingyangSkillIconPaths: Readonly<Record<string, string>> = {
+  'majestic-fists': './assets/characters/5star/Lingyang/Skill_Majestic_Fists.png',
+  'ancient-arts': './assets/characters/5star/Lingyang/Skill_Ancient_Arts.png',
+  'strive-lions-vigor': './assets/characters/5star/Lingyang/Skill_Strive_Lion%27s_Vigor.png',
+  'unification-of-spirits': './assets/characters/5star/Lingyang/Skill_Unification_of_Spirits.png',
+  'lion-awakens': './assets/characters/5star/Lingyang/Skill_Lion_Awakens.png',
+  'frosty-marks': './assets/characters/5star/Lingyang/Skill_Frosty_Marks.png',
+  'lions-pride': './assets/characters/5star/Lingyang/Skill_Lion%27s_Pride.png',
+  'diligent-practice': './assets/characters/5star/Lingyang/Skill_Diligent_Practice.png',
+};
+export const lingyangChainIconPaths: Readonly<Record<string, string>> = {
+  'lion-of-light-blessings-abound': './assets/characters/5star/Lingyang/Sequence_Node_Lion_of_Light%2C_Blessings_Abound.png',
+  'dominant-and-fierce-power-unbound': './assets/characters/5star/Lingyang/Sequence_Node_Dominant_and_Fierce%2C_Power_Unbound.png',
+  'jaw-dropping-feats-loud-and-wide': './assets/characters/5star/Lingyang/Sequence_Node_Jaw-Dropping_Feats%2C_Loud_and_Wide.png',
+  'immortals-bow-in-reverence-flawed': './assets/characters/5star/Lingyang/Sequence_Node_Immortals_Bow%2C_in_Reverence_Flawed.png',
+  'seven-stars-shine-stepped-upon-high': './assets/characters/5star/Lingyang/Sequence_Node_Seven_Stars_Shine%2C_Stepped_upon_High.png',
+  'demons-tremble-divine-power-nigh': './assets/characters/5star/Lingyang/Sequence_Node_Demons_Tremble%2C_Divine_Power_Nigh.png',
+};
+export const lupaSkillIconPaths: Readonly<Record<string, string>> = {
+  'shewolfs-hunt': './assets/characters/5star/Lupa/Skill_Shewolf%27s_Hunt.png',
+  'fire-kissed-glory': './assets/characters/5star/Lupa/Skill_Fire-Kissed_Glory.png',
+  'ignis-lupa': './assets/characters/5star/Lupa/Skill_Ignis_Lupa.png',
+  'try-focusing-eh': './assets/characters/5star/Lupa/Skill_Try_Focusing%2C_Eh%3F.png',
+  'stand-by-me-warrior': './assets/characters/5star/Lupa/Skill_Stand_by_Me%2C_Warrior.png',
+  'remember-my-name': './assets/characters/5star/Lupa/Skill_Remember_My_Name.png',
+  'applause-of-victory': './assets/characters/5star/Lupa/Skill_Applause_of_Victory.png',
+};
+export const lupaChainIconPaths: Readonly<Record<string, string>> = {
+  'behold-the-nameless-one': './assets/characters/5star/Lupa/Sequence_Node_Behold_the_Nameless_One.png',
+  'every-ground-her-hunting-field': './assets/characters/5star/Lupa/Sequence_Node_Every_Ground%2C_Her_Hunting_Field.png',
+  'wolflame-howls-in-her-wake': './assets/characters/5star/Lupa/Sequence_Node_Wolflame_Howls_in_Her_Wake.png',
+  'high-and-aflame-is-her-banner': './assets/characters/5star/Lupa/Sequence_Node_High_and_Aflame_Is_Her_Banner.png',
+  'embrace-the-thunderous-triumph': './assets/characters/5star/Lupa/Sequence_Node_Embrace_the_Thunderous_Triumph.png',
+  'to-the-brightest-flaming-star': './assets/characters/5star/Lupa/Sequence_Node_To_the_Brightest_Flaming_Star.png',
+};
+export const rocciaSkillIconPaths: Readonly<Record<string, string>> = {
+  'acrobatic-trick': './assets/characters/5star/Roccia/Skill_Acrobatic_Trick.png',
+  'commedia-improvviso': './assets/characters/5star/Roccia/Skill_Commedia_Improvviso%21.png',
+  'a-prop-master-prepares': './assets/characters/5star/Roccia/Skill_A_Prop_Master_Prepares.png',
+  'pero-help': './assets/characters/5star/Roccia/Skill_Pero%2C_Help.png',
+  'applause-please': './assets/characters/5star/Roccia/Skill_Applause%2C_Please%21.png',
+  'immersive-performance': './assets/characters/5star/Roccia/Skill_Immersive_Performance.png',
+  'super-attractive-magic-box': './assets/characters/5star/Roccia/Skill_Super_Attractive_Magic_Box.png',
+};
+export const rocciaChainIconPaths: Readonly<Record<string, string>> = {
+  'when-shadows-engulf-the-hull': './assets/characters/5star/Roccia/Sequence_Node_When_Shadows_Engulf_the_Hull.png',
+  'when-the-luceanite-gleams': './assets/characters/5star/Roccia/Sequence_Node_When_the_Luceanite_Gleams.png',
+  'when-the-heart-sees-and-hands-feel': './assets/characters/5star/Roccia/Sequence_Node_When_the_Heart_Sees_and_Hands_Feel.png',
+  'when-wonders-gather-in-the-box': './assets/characters/5star/Roccia/Sequence_Node_When_Wonders_Gather_in_the_Box.png',
+  'when-dreams-are-reborn-on-stage': './assets/characters/5star/Roccia/Sequence_Node_When_Dreams_Are_Reborn_on_Stage.png',
+  'when-the-golden-wings-fly': './assets/characters/5star/Roccia/Sequence_Node_When_the_Golden_Wings_Fly.png',
+};
+export const shorekeeperSkillIconPaths: Readonly<Record<string, string>> = {
+  'chaos-theory': './assets/characters/5star/Shorekeeper/Skill_Chaos_Theory.png',
+  'end-loop': './assets/characters/5star/Shorekeeper/Skill_End_Loop.png',
+  'astral-chord': './assets/characters/5star/Shorekeeper/Skill_Astral_Chord.png',
+  'proof-of-existence': './assets/characters/5star/Shorekeeper/Skill_Proof_of_Existence.png',
+  'binary-butterfly': './assets/characters/5star/Shorekeeper/Skill_Binary_Butterfly.png',
+  'life-entwined': './assets/characters/5star/Shorekeeper/Skill_Life_Entwined.png',
+  'self-gravitation': './assets/characters/5star/Shorekeeper/Skill_Self_Gravitation.png',
+};
+export const shorekeeperChainIconPaths: Readonly<Record<string, string>> = {
+  'unspoken-conjecture': './assets/characters/5star/Shorekeeper/Sequence_Node_Unspoken_Conjecture.png',
+  'nights-gift-and-refusal': './assets/characters/5star/Shorekeeper/Sequence_Node_Night%27s_Gift_and_Refusal.png',
+  'infinity-awaits-me': './assets/characters/5star/Shorekeeper/Sequence_Node_Infinity_Awaits_Me.png',
+  'overflowing-quietude': './assets/characters/5star/Shorekeeper/Sequence_Node_Overflowing_Quietude.png',
+  'echoes-in-silence': './assets/characters/5star/Shorekeeper/Sequence_Node_Echoes_in_Silence.png',
+  'to-the-new-world': './assets/characters/5star/Shorekeeper/Sequence_Node_To_the_New_World.png',
+};
+export const verinaSkillIconPaths: Readonly<Record<string, string>> = {
+  'botany-experiment': './assets/characters/5star/Verina/Skill_Botany_Experiment.png',
+  'arboreal-flourish': './assets/characters/5star/Verina/Skill_Arboreal_Flourish.png',
+  'starflower-blooms': './assets/characters/5star/Verina/Skill_Starflower_Blooms.png',
+  'verdant-growth': './assets/characters/5star/Verina/Skill_Verdant_Growth.png',
+  'blossom': './assets/characters/5star/Verina/Skill_Blossom.png',
+  'grace-of-life': './assets/characters/5star/Verina/Skill_Grace_of_Life.png',
+  'gift-of-nature': './assets/characters/5star/Verina/Skill_Gift_of_Nature.png',
+};
+export const verinaChainIconPaths: Readonly<Record<string, string>> = {
+  'moment-of-emergence': './assets/characters/5star/Verina/Sequence_Node_Moment_of_Emergence.png',
+  'sprouting-reflections': './assets/characters/5star/Verina/Sequence_Node_Sprouting_Reflections.png',
+  'the-choice-to-flourish': './assets/characters/5star/Verina/Sequence_Node_The_Choice_to_Flourish.png',
+  'blossoming-embrace': './assets/characters/5star/Verina/Sequence_Node_Blossoming_Embrace.png',
+  'miraculous-blooms': './assets/characters/5star/Verina/Sequence_Node_Miraculous_Blooms.png',
+  'joyous-harvest': './assets/characters/5star/Verina/Sequence_Node_Joyous_Harvest.png',
+};
+export const xiangliYaoSkillIconPaths: Readonly<Record<string, string>> = {
+  'deduction': './assets/characters/5star/Xiangli Yao/Skill_Deduction.png',
+  'cogitation-model': './assets/characters/5star/Xiangli Yao/Skill_Cogitation_Model.png',
+  'forever-seeking': './assets/characters/5star/Xiangli Yao/Skill_Forever_Seeking.png',
+  'principle': './assets/characters/5star/Xiangli Yao/Skill_Principle.png',
+  'chain-rule': './assets/characters/5star/Xiangli Yao/Skill_Chain_Rule.png',
+  'knowing': './assets/characters/5star/Xiangli Yao/Skill_Knowing.png',
+  'focus': './assets/characters/5star/Xiangli Yao/Skill_Focus.png',
+};
+export const xiangliYaoChainIconPaths: Readonly<Record<string, string>> = {
+  'prodigy-of-proteges': './assets/characters/5star/Xiangli Yao/Sequence_Node_Prodigy_of_Prot%C3%A9g%C3%A9s.png',
+  'traces-of-predecessors': './assets/characters/5star/Xiangli Yao/Sequence_Node_Traces_of_Predecessors.png',
+  'ruins-of-ancient': './assets/characters/5star/Xiangli Yao/Sequence_Node_Ruins_of_Ancient.png',
+  'vessel-of-rebirth': './assets/characters/5star/Xiangli Yao/Sequence_Node_Vessel_of_Rebirth.png',
+  'end-of-stars': './assets/characters/5star/Xiangli Yao/Sequence_Node_End_of_Stars.png',
+  'solace-of-the-ordinary': './assets/characters/5star/Xiangli Yao/Sequence_Node_Solace_of_the_Ordinary.png',
+};
 const modules = import.meta.glob<string>([
   './assets/characters/{5star,4star}/**/*.{png,webp,jpg,jpeg}',
   './assets/characters/normal attacks/*.{png,webp,jpg,jpeg}',
@@ -299,6 +453,15 @@ const characterSkillIconMaps: Readonly<Record<string, Readonly<Record<string, st
   hiyuki: hiyukiSkillIconPaths,
   iuno: iunoSkillIconPaths,
   jianxin: jianxinSkillIconPaths,
+  jingran: jingranSkillIconPaths,
+  jinhsi: jinhsiSkillIconPaths,
+  jiyan: jiyanSkillIconPaths,
+  lingyang: lingyangSkillIconPaths,
+  lupa: lupaSkillIconPaths,
+  roccia: rocciaSkillIconPaths,
+  shorekeeper: shorekeeperSkillIconPaths,
+  verina: verinaSkillIconPaths,
+  'xiangli-yao': xiangliYaoSkillIconPaths,
 };
 const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   aemeath: aemeathChainIconPaths,
@@ -316,6 +479,15 @@ const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, s
   hiyuki: hiyukiChainIconPaths,
   iuno: iunoChainIconPaths,
   jianxin: jianxinChainIconPaths,
+  jingran: jingranChainIconPaths,
+  jinhsi: jinhsiChainIconPaths,
+  jiyan: jiyanChainIconPaths,
+  lingyang: lingyangChainIconPaths,
+  lupa: lupaChainIconPaths,
+  roccia: rocciaChainIconPaths,
+  shorekeeper: shorekeeperChainIconPaths,
+  verina: verinaChainIconPaths,
+  'xiangli-yao': xiangliYaoChainIconPaths,
 };
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
 export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {

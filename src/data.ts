@@ -15,6 +15,15 @@ import { hiyukiReference } from './hiyukiReference';
 import { hsinReference } from './hsinReference';
 import { iunoReference } from './iunoReference';
 import { jianxinReference } from './jianxinReference';
+import { jingranReference } from './jingranReference';
+import { jinhsiReference } from './jinhsiReference';
+import { jiyanReference } from './jiyanReference';
+import { lingyangReference } from './lingyangReference';
+import { lupaReference } from './lupaReference';
+import { rocciaReference } from './rocciaReference';
+import { shorekeeperReference } from './shorekeeperReference';
+import { verinaReference } from './verinaReference';
+import { xiangliYaoReference } from './xiangliYaoReference';
 import type { Character } from './types';
 
 export const charactersData: Character[] = [
@@ -130,19 +139,19 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
   },
   {
-    id: 'jingran', name: 'Jingran', rarity: 5, element: 'Fusion', weaponType: 'Broadblade',
+    id: 'jingran', reference: jingranReference, name: 'Jingran', rarity: 5, element: 'Fusion', weaponType: 'Broadblade',
     bestWeapon: 'Thousandfold Deliverance', bestEcho: 'Myriad Snare: Rustfire Chassis', recommendedSets: '5-pc Lamp of Nether Road',
     mainStat4: 'Crit DMG or Crit Rate', mainStat3: '-', mainStat1: 'HP%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'HP%': 1.0, 'Fusion DMG Bonus': 1.0 }
   },
   {
-    id: 'jinhsi', name: 'Jinhsi', rarity: 5, element: 'Spectro', weaponType: 'Broadblade',
+    id: 'jinhsi', reference: jinhsiReference, name: 'Jinhsi', rarity: 5, element: 'Spectro', weaponType: 'Broadblade',
     bestWeapon: 'Ages of Harvest', bestEcho: 'Jué', recommendedSets: '5-pc Celestial Light',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Spectro DMG or ATK%', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Spectro DMG Bonus': 1.0 }
   },
   {
-    id: 'jiyan', name: 'Jiyan', rarity: 5, element: 'Aero', weaponType: 'Broadblade',
+    id: 'jiyan', reference: jiyanReference, name: 'Jiyan', rarity: 5, element: 'Aero', weaponType: 'Broadblade',
     bestWeapon: 'Verdant Summit', bestEcho: 'Nightmare: Feilian Beringal', recommendedSets: '5-pc Sierra Gale',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Aero DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
@@ -154,7 +163,7 @@ export const charactersData: Character[] = [
     weights: { 'Energy Regen': 1.5, 'HP%': 1.0, 'Healing Bonus': 1.0 }
   },
   {
-    id: 'lingyang', name: 'Lingyang', rarity: 5, element: 'Glacio', weaponType: 'Gauntlet',
+    id: 'lingyang', reference: lingyangReference, name: 'Lingyang', rarity: 5, element: 'Glacio', weaponType: 'Gauntlet',
     bestWeapon: 'Abyss Surges', bestEcho: 'Sentry Construct', recommendedSets: '5-pc Frosty Resolve',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Glacio DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }
@@ -172,7 +181,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Spectro DMG Bonus': 1.0 }
   },
   {
-    id: 'lupa', name: 'Lupa', rarity: 5, element: 'Fusion', weaponType: 'Broadblade',
+    id: 'lupa', reference: lupaReference, name: 'Lupa', rarity: 5, element: 'Fusion', weaponType: 'Broadblade',
     bestWeapon: 'Wildfire Mark', bestEcho: 'Lioness of Glory', recommendedSets: '5-pc Flaming Clawprint',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Fusion DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
@@ -226,7 +235,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
   },
   {
-    id: 'roccia', name: 'Roccia', rarity: 5, element: 'Havoc', weaponType: 'Gauntlet',
+    id: 'roccia', reference: rocciaReference, name: 'Roccia', rarity: 5, element: 'Havoc', weaponType: 'Gauntlet',
     bestWeapon: 'Tragicomedy', bestEcho: 'Nightmare: Impermanence Heron', recommendedSets: '5-pc Midnight Veil',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Havoc DMG or Energy Regen', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }
@@ -242,7 +251,7 @@ export const charactersData: Character[] = [
     mainStat4: '-', mainStat3: '-', mainStat1: '-', weights: {}
   },
   {
-    id: 'shorekeeper', name: 'Shorekeeper', rarity: 5, element: 'Spectro', weaponType: 'Rectifier',
+    id: 'shorekeeper', reference: shorekeeperReference, name: 'Shorekeeper', rarity: 5, element: 'Spectro', weaponType: 'Rectifier',
     bestWeapon: 'Stellar Symphony', bestEcho: 'Fallacy of No Return', recommendedSets: '5-pc Rejuvenating Glow',
     mainStat4: 'Healing Bonus or Crit DMG', mainStat3: 'Energy Regen or HP%', mainStat1: 'HP%',
     weights: { 'Energy Regen': 2.0, 'HP%': 1.5, 'Crit DMG': 1.0, 'Resonance Skill DMG Bonus': 0.5 }
@@ -266,13 +275,13 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
   },
   {
-    id: 'verina', name: 'Verina', rarity: 5, element: 'Spectro', weaponType: 'Rectifier',
+    id: 'verina', reference: verinaReference, name: 'Verina', rarity: 5, element: 'Spectro', weaponType: 'Rectifier',
     bestWeapon: 'Stellar Symphony', bestEcho: 'Fallacy of No Return', recommendedSets: '5-pc Rejuvenating Glow',
     mainStat4: 'Healing Bonus or ATK%', mainStat3: 'Energy Regen', mainStat1: 'ATK%',
     weights: { 'Energy Regen': 1.5, 'ATK%': 1.0, 'Healing Bonus': 1.0 }
   },
   {
-    id: 'xiangli-yao', name: 'Xiangli Yao', rarity: 5, element: 'Electro', weaponType: 'Gauntlet',
+    id: 'xiangli-yao', reference: xiangliYaoReference, name: 'Xiangli Yao', rarity: 5, element: 'Electro', weaponType: 'Gauntlet',
     bestWeapon: "Verity's Handle", bestEcho: 'Nightmare: Thundering Mephis', recommendedSets: '5-pc Void Thunder',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Electro DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
