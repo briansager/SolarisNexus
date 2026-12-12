@@ -19,11 +19,21 @@ import { jingranReference } from './jingranReference';
 import { jinhsiReference } from './jinhsiReference';
 import { jiyanReference } from './jiyanReference';
 import { lingyangReference } from './lingyangReference';
+import { lucillaReference } from './lucillaReference';
 import { lupaReference } from './lupaReference';
+import { luukHerssenReference } from './luukHerssenReference';
+import { lynaeReference } from './lynaeReference';
+import { mornyeReference } from './mornyeReference';
+import { phrolovaReference } from './phrolovaReference';
+import { qiuyuanReference } from './qiuyuanReference';
 import { rocciaReference } from './rocciaReference';
 import { shorekeeperReference } from './shorekeeperReference';
+import { sigrikaReference } from './sigrikaReference';
 import { verinaReference } from './verinaReference';
 import { xiangliYaoReference } from './xiangliYaoReference';
+import { yinlinReference } from './yinlinReference';
+import { zaniReference } from './zaniReference';
+import { zhezhiReference } from './zhezhiReference';
 import type { Character } from './types';
 
 export const charactersData: Character[] = [
@@ -169,7 +179,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }
   },
   {
-    id: 'lucilla', name: 'Lucilla', rarity: 5, element: 'Glacio', weaponType: 'Rectifier',
+    id: 'lucilla', reference: lucillaReference, name: 'Lucilla', rarity: 5, element: 'Glacio', weaponType: 'Rectifier',
     bestWeapon: 'Freeze Frame', bestEcho: 'Glommoth', recommendedSets: '5-pc Wishes of Quiet Snowfall',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Glacio DMG or ATK%', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }
@@ -187,19 +197,19 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
   },
   {
-    id: 'luuk-herssen', name: 'Luuk Herssen', rarity: 5, element: 'Spectro', weaponType: 'Gauntlet',
+    id: 'luuk-herssen', reference: luukHerssenReference, name: 'Luuk Herssen', rarity: 5, element: 'Spectro', weaponType: 'Gauntlet',
     bestWeapon: "Daybreaker's Spine", bestEcho: 'Twin Nova - Nebulous Cannon', recommendedSets: '5-pc Rite of Gilded Revelation',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Spectro DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Spectro DMG Bonus': 1.0 }
   },
   {
-    id: 'lynae', name: 'Lynae', rarity: 5, element: 'Spectro', weaponType: 'Pistol',
+    id: 'lynae', reference: lynaeReference, name: 'Lynae', rarity: 5, element: 'Spectro', weaponType: 'Pistol',
     bestWeapon: 'Spectrum Blaster', bestEcho: 'Hyvatia', recommendedSets: '5-pc Pact of Neonlight Leap',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Spectro DMG or Energy Regen', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Spectro DMG Bonus': 1.0 }
   },
   {
-    id: 'mornye', name: 'Mornye', rarity: 5, element: 'Fusion', weaponType: 'Broadblade',
+    id: 'mornye', reference: mornyeReference, name: 'Mornye', rarity: 5, element: 'Fusion', weaponType: 'Broadblade',
     bestWeapon: 'Starfield Calibrator', bestEcho: 'Reactor Husk', recommendedSets: '5-pc Halo of Starry Radiance',
     mainStat4: 'Healing Bonus', mainStat3: 'Energy Regen', mainStat1: 'DEF%',
     weights: { 'Energy Regen': 1.5, 'DEF%': 1.0, 'Healing Bonus': 1.0 }
@@ -211,7 +221,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Spectro DMG Bonus': 1.0 }
   },
   {
-    id: 'phrolova', name: 'Phrolova', rarity: 5, element: 'Havoc', weaponType: 'Rectifier',
+    id: 'phrolova', reference: phrolovaReference, name: 'Phrolova', rarity: 5, element: 'Havoc', weaponType: 'Rectifier',
     bestWeapon: 'Lethean Elegy', bestEcho: 'Nightmare: Hecate', recommendedSets: '3-pc Dream of the Lost + 2-pc Havoc Eclipse',
     mainStat4: 'Crit DMG or Crit Rate', mainStat3: 'Havoc DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }
@@ -223,7 +233,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
   },
   {
-    id: 'qiuyuan', name: 'Qiuyuan', rarity: 5, element: 'Aero', weaponType: 'Sword',
+    id: 'qiuyuan', reference: qiuyuanReference, name: 'Qiuyuan', rarity: 5, element: 'Aero', weaponType: 'Sword',
     bestWeapon: 'Emerald Sentence', bestEcho: 'Reminiscence: Fenrico', recommendedSets: '3-pc Law of Harmony + 2-pc Sierra Gale',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Aero DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
@@ -257,7 +267,7 @@ export const charactersData: Character[] = [
     weights: { 'Energy Regen': 2.0, 'HP%': 1.5, 'Crit DMG': 1.0, 'Resonance Skill DMG Bonus': 0.5 }
   },
   {
-    id: 'sigrika', name: 'Sigrika', rarity: 5, element: 'Aero', weaponType: 'Gauntlet',
+    id: 'sigrika', reference: sigrikaReference, name: 'Sigrika', rarity: 5, element: 'Aero', weaponType: 'Gauntlet',
     bestWeapon: 'Solsworn Ciphers', bestEcho: 'Nameless Explorer', recommendedSets: '5-pc Sound of True Name',
     mainStat4: 'Crit DMG or Crit Rate', mainStat3: 'Energy Regen or ATK%', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
@@ -293,19 +303,19 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }
   },
   {
-    id: 'yinlin', name: 'Yinlin', rarity: 5, element: 'Electro', weaponType: 'Rectifier',
+    id: 'yinlin', reference: yinlinReference, name: 'Yinlin', rarity: 5, element: 'Electro', weaponType: 'Rectifier',
     bestWeapon: 'Stringmaster', bestEcho: 'Impermanence Heron', recommendedSets: '5-pc Moonlit Clouds',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Electro DMG or Energy Regen', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
   },
   {
-    id: 'zani', name: 'Zani', rarity: 5, element: 'Spectro', weaponType: 'Gauntlet',
+    id: 'zani', reference: zaniReference, name: 'Zani', rarity: 5, element: 'Spectro', weaponType: 'Gauntlet',
     bestWeapon: 'Blazing Justice', bestEcho: 'Capitaneus', recommendedSets: '5-pc Eternal Radiance',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Spectro DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Spectro DMG Bonus': 1.0 }
   },
   {
-    id: 'zhezhi', name: 'Zhezhi', rarity: 5, element: 'Glacio', weaponType: 'Rectifier',
+    id: 'zhezhi', reference: zhezhiReference, name: 'Zhezhi', rarity: 5, element: 'Glacio', weaponType: 'Rectifier',
     bestWeapon: 'Rime-Draped Sprouts', bestEcho: 'Nightmare: Lampylumen Myriad', recommendedSets: '5-pc Empyrean Anthem',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Glacio DMG or Energy Regen', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }

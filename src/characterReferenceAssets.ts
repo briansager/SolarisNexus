@@ -431,6 +431,178 @@ export const xiangliYaoChainIconPaths: Readonly<Record<string, string>> = {
   'end-of-stars': './assets/characters/5star/Xiangli Yao/Sequence_Node_End_of_Stars.png',
   'solace-of-the-ordinary': './assets/characters/5star/Xiangli Yao/Sequence_Node_Solace_of_the_Ordinary.png',
 };
+export const yinlinSkillIconPaths: Readonly<Record<string, string>> = {
+  'magnetic-roar': './assets/characters/5star/Yinlin/Skill_Magnetic_Roar.png',
+  'thundering-wrath': './assets/characters/5star/Yinlin/Skill_Thundering_Wrath.png',
+  'chameleon-cipher': './assets/characters/5star/Yinlin/Skill_Chameleon_Cipher.png',
+  'raging-storm': './assets/characters/5star/Yinlin/Skill_Raging_Storm.png',
+  'strategist': './assets/characters/5star/Yinlin/Skill_Strategist.png',
+  'pain-immersion': './assets/characters/5star/Yinlin/Skill_Pain_Immersion.png',
+  'deadly-focus': './assets/characters/5star/Yinlin/Skill_Deadly_Focus.png',
+};
+export const yinlinChainIconPaths: Readonly<Record<string, string>> = {
+  'moralitys-crossroad': './assets/characters/5star/Yinlin/Sequence_Node_Morality%27s_Crossroad.png',
+  'ensnarled-by-rapport': './assets/characters/5star/Yinlin/Sequence_Node_Ensnarled_By_Rapport.png',
+  'unyielding-verdict': './assets/characters/5star/Yinlin/Sequence_Node_Unyielding_Verdict.png',
+  'steadfast-conviction': './assets/characters/5star/Yinlin/Sequence_Node_Steadfast_Conviction.png',
+  'resounding-will': './assets/characters/5star/Yinlin/Sequence_Node_Resounding_Will.png',
+  'pursuit-of-justice': './assets/characters/5star/Yinlin/Sequence_Node_Pursuit_of_Justice.png',
+};
+export const zhezhiSkillIconPaths: Readonly<Record<string, string>> = {
+  'manifestation': './assets/characters/5star/Zhezhi/Skill_Manifestation.png',
+  'living-canvas': './assets/characters/5star/Zhezhi/Skill_Living_Canvas.png',
+  'ink-and-wash': './assets/characters/5star/Zhezhi/Skill_Ink_and_Wash.png',
+  'radiant-ruin': './assets/characters/5star/Zhezhi/Skill_Radiant_Ruin.png',
+  'carve-and-draw': './assets/characters/5star/Zhezhi/Skill_Carve_and_Draw.png',
+  'calligraphers-touch': './assets/characters/5star/Zhezhi/Skill_Calligrapher%27s_Touch.png',
+  'flourish': './assets/characters/5star/Zhezhi/Skill_Flourish.png',
+};
+export const zhezhiChainIconPaths: Readonly<Record<string, string>> = {
+  'brushworks-finish': './assets/characters/5star/Zhezhi/Sequence_Node_Brushwork%27s_Finish.png',
+  'vivid-strokes': './assets/characters/5star/Zhezhi/Sequence_Node_Vivid_Strokes.png',
+  'reflections-grace': './assets/characters/5star/Zhezhi/Sequence_Node_Reflection%27s_Grace.png',
+  'hues-spectrum': './assets/characters/5star/Zhezhi/Sequence_Node_Hue%27s_Spectrum.png',
+  'compositions-clue': './assets/characters/5star/Zhezhi/Sequence_Node_Composition%27s_Clue.png',
+  'infinite-legacy': './assets/characters/5star/Zhezhi/Sequence_Node_Infinite_Legacy.png',
+};
+export const zaniSkillIconPaths: Readonly<Record<string, string>> = {
+  'restless-watch': './assets/characters/5star/Zani/Skill_Restless_Watch.png',
+  'between-dawn-and-dusk': './assets/characters/5star/Zani/Skill_Between_Dawn_and_Dusk.png',
+  'there-will-be-a-light': './assets/characters/5star/Zani/Skill_There_Will_Be_A_Light.png',
+  'immediate-execution': './assets/characters/5star/Zani/Skill_Immediate_Execution.png',
+  'beacon-for-the-future': './assets/characters/5star/Zani/Skill_Beacon_For_the_Future.png',
+  'quick-response': './assets/characters/5star/Zani/Skill_Quick_Response.png',
+  'fear-no-pain': './assets/characters/5star/Zani/Skill_Fear_No_Pain.png',
+};
+export const zaniChainIconPaths: Readonly<Record<string, string>> = {
+  'when-the-alarm-clock-rings': './assets/characters/5star/Zani/Sequence_Node_When_the_Alarm_Clock_Rings.png',
+  'stale-bread-with-energy-drink': './assets/characters/5star/Zani/Sequence_Node_Stale_Bread_With_Energy_Drink.png',
+  'each-day-a-new-commute': './assets/characters/5star/Zani/Sequence_Node_Each_Day_A_New_Commute.png',
+  'more-efficiency-less-drama': './assets/characters/5star/Zani/Sequence_Node_More_Efficiency%2C_Less_Drama.png',
+  'delivered-in-full-on-time': './assets/characters/5star/Zani/Sequence_Node_Delivered_In_Full_On_Time.png',
+  'first-things-first-clock-out': './assets/characters/5star/Zani/Sequence_Node_First_Things_First%3F_Clock_Out%21.png',
+};
+export const phrolovaSkillIconPaths: Readonly<Record<string, string>> = {
+  'whispers-in-a-fleeting-dream': './assets/characters/5star/Phrolova/Skill_Whispers_in_a_Fleeting_Dream.png',
+  'waltz-of-forsaken-depths': './assets/characters/5star/Phrolova/Skill_Waltz_of_Forsaken_Depths.png',
+  'rhapsody-of-a-new-world': './assets/characters/5star/Phrolova/Skill_Rhapsody_of_a_New_World.png',
+  'suite-of-quietus': './assets/characters/5star/Phrolova/Skill_Suite_of_Quietus.png',
+  'unfinished-piece': './assets/characters/5star/Phrolova/Skill_Unfinished_Piece.png',
+  'accidental': './assets/characters/5star/Phrolova/Skill_Accidental.png',
+  'octet': './assets/characters/5star/Phrolova/Skill_Octet.png',
+};
+export const phrolovaChainIconPaths: Readonly<Record<string, string>> = {
+  'a-key-to-netherworlds-secrets': './assets/characters/5star/Phrolova/Sequence_Node_A_Key_to_Netherworld%27s_Secrets.png',
+  'a-rope-tied-to-a-life-beyond': './assets/characters/5star/Phrolova/Sequence_Node_A_Rope_Tied_to_a_Life_Beyond.png',
+  'a-dagger-to-cut-clean-obsessions': './assets/characters/5star/Phrolova/Sequence_Node_A_Dagger_to_Cut_Clean_Obsessions.png',
+  'a-torch-illuminating-the-path': './assets/characters/5star/Phrolova/Sequence_Node_A_Torch_Illuminating_the_Path.png',
+  'a-forked-road-in-fates-heartland': './assets/characters/5star/Phrolova/Sequence_Node_A_Forked_Road_in_Fate%27s_Heartland.png',
+  'a-night-to-depart-from-eternal-rest': './assets/characters/5star/Phrolova/Sequence_Node_A_Night_to_Depart_From_Eternal_Rest.png',
+};
+export const qiuyuanSkillIconPaths: Readonly<Record<string, string>> = {
+  'through-the-groves': './assets/characters/5star/Qiuyuan/Skill_Through_the_Groves.png',
+  'sundering-strike': './assets/characters/5star/Qiuyuan/Skill_Sundering_Strike.png',
+  'verdant-edge': './assets/characters/5star/Qiuyuan/Skill_Verdant_Edge.png',
+  'attack-the-must-defend': './assets/characters/5star/Qiuyuan/Skill_Attack_the_Must-Defend.png',
+  'strike-before-ready': './assets/characters/5star/Qiuyuan/Skill_Strike_Before_Ready.png',
+  'quietude-within': './assets/characters/5star/Qiuyuan/Skill_Quietude_Within.png',
+  'drink-away-woes-age-old': './assets/characters/5star/Qiuyuan/Skill_Drink_Away_Woes_Age-Old.png',
+};
+export const qiuyuanChainIconPaths: Readonly<Record<string, string>> = {
+  'sword-sheathed-mind-unclouded': './assets/characters/5star/Qiuyuan/Sequence_Node_Sword_Sheathed%2C_Mind_Unclouded.png',
+  'o-blade-i-who-teach-no-more': './assets/characters/5star/Qiuyuan/Sequence_Node_O_Blade%2C_I%2C_Who_Teach_No_More.png',
+  'o-blade-i-who-save-no-more': './assets/characters/5star/Qiuyuan/Sequence_Node_O_Blade%2C_I%2C_Who_Save_No_More.png',
+  'o-blade-i-who-sacrifice-no-more': './assets/characters/5star/Qiuyuan/Sequence_Node_O_Blade%2C_I%2C_Who_Sacrifice_No_More.png',
+  'o-blade-i-who-await-to-be-wielded': './assets/characters/5star/Qiuyuan/Sequence_Node_O_Blade%2C_I%2C_Who_Await_to_be_Wielded.png',
+  'thus-i-heard-thus-i-saw-thus-i-spoke': './assets/characters/5star/Qiuyuan/Sequence_Node_Thus_I_Heard%2C_Thus_I_Saw%2C_Thus_I_Spoke.png',
+};
+export const luukHerssenSkillIconPaths: Readonly<Record<string, string>> = {
+  'reunion-of-all-the-fallen': './assets/characters/5star/Luuk Herssen/Skill_Reunion_of_All_the_Fallen.png',
+  'rewritten-in-winters-margins': './assets/characters/5star/Luuk Herssen/Skill_Rewritten_in_Winter%27s_Margins.png',
+  'spark-from-the-frost': './assets/characters/5star/Luuk Herssen/Skill_Spark_from_the_Frost.png',
+  'silent-debate-of-light': './assets/characters/5star/Luuk Herssen/Skill_Silent_Debate_of_Light.png',
+  'before-injection-of-dawn': './assets/characters/5star/Luuk Herssen/Skill_Before_Injection_of_Dawn.png',
+  'bow-to-the-last-light': './assets/characters/5star/Luuk Herssen/Skill_Bow_to_the_Last_Light.png',
+  'pulses-under-the-snow': './assets/characters/5star/Luuk Herssen/Skill_Pulses_Under_the_Snow.png',
+  'uncaused-diagnosis': './assets/characters/5star/Luuk Herssen/Skill_Uncaused_Diagnosis.png',
+};
+export const luukHerssenChainIconPaths: Readonly<Record<string, string>> = {
+  'gold-kindled-in-ash': './assets/characters/5star/Luuk Herssen/Sequence_Node_Gold_Kindled_in_Ash.png',
+  'avalanche-roaring-in-eyes': './assets/characters/5star/Luuk Herssen/Sequence_Node_Avalanche_Roaring_in_Eyes.png',
+  'spine-tempered-by-golden-rain': './assets/characters/5star/Luuk Herssen/Sequence_Node_Spine_Tempered_by_Golden_Rain.png',
+  'pulse-thrumming-under-rime': './assets/characters/5star/Luuk Herssen/Sequence_Node_Pulse_Thrumming_Under_Rime.png',
+  'through-the-stillness-of-snowstorm': './assets/characters/5star/Luuk Herssen/Sequence_Node_Through_the_Stillness_of_Snowstorm.png',
+  'dawn-unfurling-over-frostlands': './assets/characters/5star/Luuk Herssen/Sequence_Node_Dawn_Unfurling_over_Frostlands.png',
+};
+export const lynaeSkillIconPaths: Readonly<Record<string, string>> = {
+  'lynae-style-palettes': './assets/characters/5star/Lynae/Skill_Lynae-Style_Palettes.png',
+  'prismatic-overblast': './assets/characters/5star/Lynae/Skill_Prismatic_Overblast.png',
+  'chromaticity-modeling': './assets/characters/5star/Lynae/Skill_Chromaticity_Modeling.png',
+  'time-to-show-some-colors': './assets/characters/5star/Lynae/Skill_Time_to_Show_Some_Colors%21.png',
+  'lets-hit-the-road': './assets/characters/5star/Lynae/Skill_Let%27s_Hit_the_Road%21.png',
+  'colors-never-fade': './assets/characters/5star/Lynae/Skill_Colors_Never_Fade%21.png',
+  'adaptive-optics-everyday-applications': './assets/characters/5star/Lynae/Skill_%22Adaptive_Optics-_Everyday_Applications%22.png',
+  'tune-break': './assets/characters/5star/Lynae/Skill_Tune_Break_Pistols.png',
+};
+export const lynaeChainIconPaths: Readonly<Record<string, string>> = {
+  'days-to-be-painted-like-a-canvas': './assets/characters/5star/Lynae/Sequence_Node_Days_to_be_Painted_Like_a_Canvas.png',
+  'into-lights-vanishing-point': './assets/characters/5star/Lynae/Sequence_Node_Into_Lights%27_Vanishing_Point.png',
+  'for-one-brilliant-moment': './assets/characters/5star/Lynae/Sequence_Node_For_One_Brilliant_Moment.png',
+  'shadows-of-a-wind-racer': './assets/characters/5star/Lynae/Sequence_Node_Shadows_of_a_Wind_Racer.png',
+  'visions-of-a-future-unbound': './assets/characters/5star/Lynae/Sequence_Node_Visions_of_a_Future_Unbound.png',
+  'painted-in-my-true-color': './assets/characters/5star/Lynae/Sequence_Node_Painted_in_My_True_Color.png',
+};
+export const mornyeSkillIconPaths: Readonly<Record<string, string>> = {
+  'resolution-mornye': './assets/characters/5star/Mornye/Skill_Resolution_%28Mornye%29.png',
+  'critical-protocol': './assets/characters/5star/Mornye/Skill_Critical_Protocol.png',
+  'mass-energy-equivalence': './assets/characters/5star/Mornye/Skill_Mass-Energy_Equivalence.png',
+  'convergence': './assets/characters/5star/Mornye/Skill_Convergence.png',
+  'recursion': './assets/characters/5star/Mornye/Skill_Recursion.png',
+  'blueprint': './assets/characters/5star/Mornye/Skill_Blueprint.png',
+  'boundedness': './assets/characters/5star/Mornye/Skill_Boundedness.png',
+  'tune-break': './assets/characters/5star/Mornye/Skill_Tune_Break_Broadblade.png',
+};
+export const mornyeChainIconPaths: Readonly<Record<string, string>> = {
+  'the-silent-observer': './assets/characters/5star/Mornye/Sequence_Node_The_Silent_Observer.png',
+  'morning-star-of-entropy': './assets/characters/5star/Mornye/Sequence_Node_Morning_Star_of_Entropy.png',
+  'blueprint-of-recursion': './assets/characters/5star/Mornye/Sequence_Node_Blueprint_of_Recursion.png',
+  'latent-variables-of-the-cosmos': './assets/characters/5star/Mornye/Sequence_Node_Latent_Variables_of_the_Cosmos.png',
+  'time-dilation-effect': './assets/characters/5star/Mornye/Sequence_Node_Time_Dilation_Effect.png',
+  'to-the-far-shores-of-the-stars': './assets/characters/5star/Mornye/Sequence_Node_To_the_Far_Shores_of_the_Stars.png',
+};
+export const sigrikaSkillIconPaths: Readonly<Record<string, string>> = {
+  'royan-close-quarters-combat': './assets/characters/5star/Sigrika/Skill_Royan_Close_Quarters_Combat.png',
+  'where-trust-leads-me': './assets/characters/5star/Sigrika/Skill_Where_Trust_Leads_Me%21.png',
+  'within-infinitys-embrace': './assets/characters/5star/Sigrika/Skill_Within_Infinity%27s_Embrace.png',
+  'solsworn-etymology': './assets/characters/5star/Sigrika/Skill_Solsworn_Etymology.png',
+  'in-this-very-moment': './assets/characters/5star/Sigrika/Skill_In_This_Very_Moment.png',
+  'true-names-invoked': './assets/characters/5star/Sigrika/Skill_True_Names_Invoked.png',
+  'true-names-aligned': './assets/characters/5star/Sigrika/Skill_True_Names_Aligned.png',
+};
+export const sigrikaChainIconPaths: Readonly<Record<string, string>> = {
+  'the-bitterness-steeped-in-hope': './assets/characters/5star/Sigrika/Sequence_Node_The_Bitterness_Steeped_in_Hope.png',
+  'i-flee-yet-i-seek': './assets/characters/5star/Sigrika/Sequence_Node_I_Flee%2C_Yet_I_Seek.png',
+  'i-lose-yet-i-gain': './assets/characters/5star/Sigrika/Sequence_Node_I_Lose%2C_Yet_I_Gain.png',
+  'until-submerged-by-the-dark': './assets/characters/5star/Sigrika/Sequence_Node_Until_Submerged_by_the_Dark.png',
+  'the-gleam-meant-for-radiance': './assets/characters/5star/Sigrika/Sequence_Node_The_Gleam_Meant_for_Radiance.png',
+  'true-names-resurfaced-rising-in-light': './assets/characters/5star/Sigrika/Sequence_Node_True_Names_Resurfaced%2C_Rising_in_Light.png',
+};
+export const lucillaSkillIconPaths: Readonly<Record<string, string>> = {
+  'phantom-frame': './assets/characters/5star/Lucilla/Skill_Phantom_Frame.png',
+  'clear-as-day': './assets/characters/5star/Lucilla/Skill_Clear_as_Day.png',
+  'memory-palace': './assets/characters/5star/Lucilla/Skill_Memory_Palace.png',
+  'clip-it': './assets/characters/5star/Lucilla/Skill_Clip_It.png',
+  'montage': './assets/characters/5star/Lucilla/Skill_Montage.png',
+  'slow-motion': './assets/characters/5star/Lucilla/Skill_Slow_Motion.png',
+  'remembrance': './assets/characters/5star/Lucilla/Skill_Remembrance.png',
+};
+export const lucillaChainIconPaths: Readonly<Record<string, string>> = {
+  'distant-noon': './assets/characters/5star/Lucilla/Sequence_Node_Distant_Noon.png',
+  'slumbering-moonlight': './assets/characters/5star/Lucilla/Sequence_Node_Slumbering_Moonlight.png',
+  'days-fade-unheard': './assets/characters/5star/Lucilla/Sequence_Node_Days_Fade_Unheard.png',
+  'time-is-like-a-stream': './assets/characters/5star/Lucilla/Sequence_Node_Time_is_Like_a_Stream.png',
+  'gazing-in-the-mist-of-time': './assets/characters/5star/Lucilla/Sequence_Node_Gazing_In_the_Mist_of_Time.png',
+};
 const modules = import.meta.glob<string>([
   './assets/characters/{5star,4star}/**/*.{png,webp,jpg,jpeg}',
   './assets/characters/normal attacks/*.{png,webp,jpg,jpeg}',
@@ -457,11 +629,21 @@ const characterSkillIconMaps: Readonly<Record<string, Readonly<Record<string, st
   jinhsi: jinhsiSkillIconPaths,
   jiyan: jiyanSkillIconPaths,
   lingyang: lingyangSkillIconPaths,
+  lucilla: lucillaSkillIconPaths,
   lupa: lupaSkillIconPaths,
+  'luuk-herssen': luukHerssenSkillIconPaths,
+  lynae: lynaeSkillIconPaths,
+  mornye: mornyeSkillIconPaths,
+  phrolova: phrolovaSkillIconPaths,
+  qiuyuan: qiuyuanSkillIconPaths,
   roccia: rocciaSkillIconPaths,
   shorekeeper: shorekeeperSkillIconPaths,
+  sigrika: sigrikaSkillIconPaths,
   verina: verinaSkillIconPaths,
   'xiangli-yao': xiangliYaoSkillIconPaths,
+  yinlin: yinlinSkillIconPaths,
+  zani: zaniSkillIconPaths,
+  zhezhi: zhezhiSkillIconPaths,
 };
 const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   aemeath: aemeathChainIconPaths,
@@ -483,11 +665,21 @@ const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, s
   jinhsi: jinhsiChainIconPaths,
   jiyan: jiyanChainIconPaths,
   lingyang: lingyangChainIconPaths,
+  lucilla: lucillaChainIconPaths,
   lupa: lupaChainIconPaths,
+  'luuk-herssen': luukHerssenChainIconPaths,
+  lynae: lynaeChainIconPaths,
+  mornye: mornyeChainIconPaths,
+  phrolova: phrolovaChainIconPaths,
+  qiuyuan: qiuyuanChainIconPaths,
   roccia: rocciaChainIconPaths,
   shorekeeper: shorekeeperChainIconPaths,
+  sigrika: sigrikaChainIconPaths,
   verina: verinaChainIconPaths,
   'xiangli-yao': xiangliYaoChainIconPaths,
+  yinlin: yinlinChainIconPaths,
+  zani: zaniChainIconPaths,
+  zhezhi: zhezhiChainIconPaths,
 };
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
 export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {

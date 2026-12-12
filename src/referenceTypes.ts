@@ -41,7 +41,7 @@ export function totalUpgradeCosts(costs: readonly UpgradeCost[]): MaterialTotals
   }
   return { shellCredit, materials };
 }
-export type DamageClassification = 'Resonance Skill DMG' | 'Resonance Liberation DMG' | 'Tune Rupture DMG' | 'Heavy Attack DMG' | 'Echo Skill DMG' | 'Basic Attack DMG';
+export type DamageClassification = 'Resonance Skill DMG' | 'Resonance Liberation DMG' | 'Tune Rupture DMG' | 'Heavy Attack DMG' | 'Echo Skill DMG' | 'Basic Attack DMG' | 'Spectro Frazzle DMG';
 export interface ReferenceAction {
   readonly name: string;
   readonly form?: 'Answering' | 'Illumining' | 'Aemeath' | 'Mech' | 'Threshold State' | 'Demon Hypostasis';
