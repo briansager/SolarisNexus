@@ -12,6 +12,8 @@ import type { BuildObservation, Character, Echo, StatType } from '../types';
 import { getWeapon, weaponCatalog } from '../weaponData';
 import type { Weapon } from '../weaponData';
 import { characterWeaponType } from '../weaponSelection';
+import { getActiveForteStatBonuses } from './forteStats';
+import type { ActiveForteStatBonuses } from './forteStats';
 
 export const buildPillarWeights = {
   echoes: 0.5,
@@ -64,6 +66,7 @@ export interface StatsPillarResult {
   targets: EndgameStatTargets;
   actual: FinalBuildStats;
   items: StatThresholdItem[];
+  forteBonuses: ActiveForteStatBonuses;
 }
 
 export type SonataFitTier = 'optimal' | 'viable' | 'partial' | 'none';
@@ -110,6 +113,7 @@ export interface CharacterBuildScoreInput {
   weaponId?: string | null;
   observed?: BuildObservation;
   finalStats?: FinalBuildStats;
+  unlockedForteNodes?: Readonly<Record<string, boolean>>;
 }
 
 const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
@@ -310,12 +314,13 @@ function estimateWeaponStats(weapon: Weapon | undefined, weaponLevel?: number): 
   };
 }
 
-/** Estimates final character combat stats from checkpoints, equipped weapon, Echo main/substats, and active 2-pc Sonata effects. */
+/** Estimates final character combat stats from checkpoints, equipped weapon, Echo main/substats, active 2-pc Sonata effects, and toggled Forte stat nodes. */
 export function estimateFinalBuildStats(
   character: CharacterScoringContext & Partial<Character>,
   echoes: readonly (Echo | undefined)[],
   weaponId?: string | null,
   observed?: BuildObservation,
+  unlockedForteNodes?: Readonly<Record<string, boolean>>,
 ): FinalBuildStats {
   const checkpoints = character.reference?.checkpoints;
   let baseHp = 10500;
@@ -331,13 +336,14 @@ export function estimateFinalBuildStats(
 
   const weapon = weaponId ? getWeapon(weaponId) : undefined;
   const wStats = estimateWeaponStats(weapon, observed?.weaponLevel);
+  const forteBonuses = getActiveForteStatBonuses(character.reference, unlockedForteNodes);
 
-  let critRate = 5 + wStats.critRate;
-  let critDmg = 150 + wStats.critDmg;
-  let energyRegen = 100 + wStats.energyRegen;
-  let atkPct = wStats.atkPct;
-  let hpPct = wStats.hpPct;
-  let defPct = wStats.defPct;
+  let critRate = 5 + wStats.critRate + forteBonuses.critRate;
+  let critDmg = 150 + wStats.critDmg + forteBonuses.critDmg;
+  let energyRegen = 100 + wStats.energyRegen + forteBonuses.energyRegen;
+  let atkPct = wStats.atkPct + forteBonuses.atkPct;
+  let hpPct = wStats.hpPct + forteBonuses.hpPct;
+  let defPct = wStats.defPct + forteBonuses.defPct;
   let flatAtk = 0;
   let flatHp = 0;
   let flatDef = 0;
@@ -439,6 +445,7 @@ function evaluateStatsPillar(
   actual: FinalBuildStats,
   targets: EndgameStatTargets,
   estimated: boolean,
+  forteBonuses: ActiveForteStatBonuses,
 ): StatsPillarResult {
   const items: StatThresholdItem[] = [];
   const hasCritRate = targets.critRate !== undefined;
@@ -522,6 +529,7 @@ function evaluateStatsPillar(
     targets,
     actual,
     items,
+    forteBonuses,
   };
 }
 
@@ -830,14 +838,16 @@ function evaluateWeaponPillar(
 
 /** Computes the 4-pillar Character Build Score (Echoes 50%, Stats 25%, Sonata 15%, Weapon 10%), grade (SSS–B), and bottlenecks. */
 export function scoreCharacterBuild(input: CharacterBuildScoreInput): CharacterBuildScore {
-  const { character, echoes, weaponId, observed, finalStats } = input;
+  const { character, echoes, weaponId, observed, finalStats, unlockedForteNodes } = input;
   const profile = resolveCharacterScoringProfile(character);
 
   const echoesPillar = evaluateEchoesPillar(echoes, character);
   const targets = getEndgameStatTargets(character, profile);
   const estimated = !finalStats;
-  const resolvedStats = finalStats ?? estimateFinalBuildStats(character, echoes, weaponId, observed);
-  const statsPillar = evaluateStatsPillar(resolvedStats, targets, estimated);
+  const forteBonuses = getActiveForteStatBonuses(character.reference, unlockedForteNodes);
+  const resolvedStats =
+    finalStats ?? estimateFinalBuildStats(character, echoes, weaponId, observed, unlockedForteNodes);
+  const statsPillar = evaluateStatsPillar(resolvedStats, targets, estimated, forteBonuses);
   const sonataPillar = evaluateSonataPillar(echoes, character, profile);
   const weaponPillar = evaluateWeaponPillar(weaponId, character, profile);
 

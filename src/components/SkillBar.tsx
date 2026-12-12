@@ -1,9 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CharacterReference, ReferenceSkill } from '../referenceTypes';
 import type { WeaponType } from '../weaponData';
-import type { SkillLevels, SkillTrackId } from '../buildSettings';
+import type { SkillLevels, SkillTrackId, UnlockedForteNodes } from '../buildSettings';
 import { getTrackReference, scalingForLevel, skillTracks, skillPresentation } from '../buildSettings';
 import { getCharacterSkillIcon, getNormalAttackIcon } from '../characterReferenceAssets';
+import { getForteStatIcon } from '../iconAssets';
+import { getForteStatNodeIds, resolveForteStatNode } from '../utils/forteStats';
 import SkillDetailsPanel from './SkillDetailsPanel';
 
 const focusStyle = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300';
@@ -20,9 +22,24 @@ interface Props {
   reference?: CharacterReference;
   levels: SkillLevels;
   onLevelChange: (id: SkillTrackId, level: number) => void;
+  unlockedForteNodes?: UnlockedForteNodes;
+  onToggleForteNode?: (nodeId: string, unlocked: boolean) => void;
+  onToggleAllForteNodes?: (nodeIds: string[], unlocked: boolean) => void;
 }
 
-export default function SkillBar({ characterId, characterName, weaponType, chainLevel, reference, levels, onLevelChange, embedded = false }: Props) {
+export default function SkillBar({
+  characterId,
+  characterName,
+  weaponType,
+  chainLevel,
+  reference,
+  levels,
+  onLevelChange,
+  unlockedForteNodes = {},
+  onToggleForteNode,
+  onToggleAllForteNodes,
+  embedded = false,
+}: Props) {
   const [active, setActive] = useState<DetailTarget | null>(null);
   const [notice, setNotice] = useState('');
   const trigger = useRef<HTMLButtonElement | null>(null);
@@ -34,8 +51,58 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
   useEffect(() => { if (active === null) trigger.current?.focus(); }, [active]);
   const inspect = (button: HTMLButtonElement, target: DetailTarget) => { trigger.current = button; setActive(target); };
   const utilities = reference?.skills.filter(skill => skill.treeVisibility !== 'details-only' && (skill.category === 'Outro Skill' || skill.category === 'Tune Break')) ?? [];
+  const statNodeIds = getForteStatNodeIds(reference);
+  const activeStatCount = statNodeIds.filter(id => Boolean(unlockedForteNodes[id])).length;
+  const allStatNodesOn = statNodeIds.length > 0 && activeStatCount === statNodeIds.length;
+  const allStatNodesOff = activeStatCount === 0;
+
+  const statToggleControls = statNodeIds.length > 0 && (
+    <div
+      className="forte-stat-bulk-controls"
+      role="group"
+      aria-label="Forte stat bonus node toggles"
+      title="Toggle Forte stat-bonus nodes into estimated build stats. Leave off if entering final stats manually."
+    >
+      <span className="forte-stat-count">
+        Stat nodes {activeStatCount}/{statNodeIds.length}
+      </span>
+      <button
+        type="button"
+        className={`forte-bulk-btn ${focusStyle}`}
+        disabled={allStatNodesOn}
+        onClick={() => {
+          onToggleAllForteNodes?.(statNodeIds, true);
+          setNotice(`Enabled all ${statNodeIds.length} Forte stat nodes.`);
+        }}
+      >
+        All On
+      </button>
+      <button
+        type="button"
+        className={`forte-bulk-btn ${focusStyle}`}
+        disabled={allStatNodesOff}
+        onClick={() => {
+          onToggleAllForteNodes?.(statNodeIds, false);
+          setNotice('Disabled all Forte stat nodes.');
+        }}
+      >
+        All Off
+      </button>
+    </div>
+  );
+
   return <section aria-label="Skills" className={`forte-workspace ${embedded ? 'overview-forte game-panel' : active ? 'has-details' : ''}`}>
-    {embedded && <div className="overview-section-heading"><div><p className="roster-eyebrow">Resonance Circuit</p><h2>Forte</h2></div></div>}
+    {embedded ? (
+      <div className="overview-section-heading">
+        <div>
+          <p className="roster-eyebrow">Resonance Circuit</p>
+          <h2>Forte</h2>
+        </div>
+        {statToggleControls}
+      </div>
+    ) : statToggleControls ? (
+      <div className="forte-standalone-controls">{statToggleControls}</div>
+    ) : null}
     <div className="forte-stage">
       <div className="forte-branches">
         {skillTracks.map((track, index) => {
@@ -49,12 +116,49 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
                 const node = reference?.nodes?.find(row => row.category === track.category && row.position === position);
                 const knownSkill = node?.kind === 'inherent' ? reference?.skills.find(row => row.id === node.skillId) : undefined;
                 const nodeIcon = knownSkill ? getCharacterSkillIcon(characterId, knownSkill.id) : undefined;
+                if (knownSkill) {
+                  return <div className="upgrade-position" key={position}>
+                    <button type="button" className="tree-node diamond small-node" aria-label={`${knownSkill.name} inherent details (${position} Forte node)`}
+                      aria-expanded={secondaryId === knownSkill.id} aria-controls={secondaryId === knownSkill.id ? panelId : undefined}
+                      onClick={event => inspect(event.currentTarget, { skillId: knownSkill.id })}>
+                      <span className="node-face">{nodeIcon ? <img src={nodeIcon} alt="" /> : <span>?</span>}</span>
+                    </button>
+                  </div>;
+                }
+                if (node?.kind === 'stat') {
+                  const resolved = resolveForteStatNode(node);
+                  const statIcon = getForteStatIcon(node.statType ?? node.suppliedSymbol);
+                  const isUnlocked = Boolean(unlockedForteNodes[node.id]);
+                  const tooltip = `${resolved.fullLabel} ${resolved.formattedValue} (${track.label} ${position} Forte node) — ${isUnlocked ? 'Active; click to disable' : 'Off; click to enable'}`;
+                  return <div className="upgrade-position upgrade-position-stat" key={position}>
+                    <button
+                      type="button"
+                      className={`forte-stat-node-btn ${isUnlocked ? 'is-active' : 'is-inactive'} ${focusStyle}`}
+                      aria-pressed={isUnlocked}
+                      aria-label={`${resolved.fullLabel} ${resolved.formattedValue} (${track.label} ${position} node)`}
+                      title={tooltip}
+                      onClick={() => {
+                        const next = !isUnlocked;
+                        onToggleForteNode?.(node.id, next);
+                        setNotice(`${resolved.fullLabel} ${resolved.formattedValue} ${next ? 'enabled' : 'disabled'}.`);
+                      }}
+                    >
+                      <span className={`tree-node circle forte-stat-circle${statIcon ? ' has-png-icon' : ''}`}>
+                        <span className="node-face" aria-hidden="true">
+                          {statIcon ? <img src={statIcon} alt="" /> : <span>{resolved.glyph}</span>}
+                        </span>
+                      </span>
+                      <span className="forte-stat-caption">
+                        <span className="forte-stat-label">{resolved.shortLabel}</span>
+                        <span className="forte-stat-value">{resolved.formattedValue}</span>
+                      </span>
+                    </button>
+                  </div>;
+                }
                 return <div className="upgrade-position" key={position}>
-                  {knownSkill ? <button type="button" className="tree-node diamond small-node" aria-label={`${knownSkill.name} inherent details (${position} Forte node)`}
-                    aria-expanded={secondaryId === knownSkill.id} aria-controls={secondaryId === knownSkill.id ? panelId : undefined}
-                    onClick={event => inspect(event.currentTarget, { skillId: knownSkill.id })}>
-                    <span className="node-face">{nodeIcon ? <img src={nodeIcon} alt="" /> : <span>?</span>}</span>
-                  </button> : node?.kind === 'stat' ? <span className="tree-node circle reference-stat-node" role="img" aria-label={`${track.label} ${position} stat reference: ${node.suppliedSymbol}; bonus and unlock state unavailable`}><span className="node-face" aria-hidden="true">{node.suppliedSymbol === 'star' ? '✧' : '⚔︎'}</span></span> : embedded ? <span className="unknown-upgrade-spacer" aria-hidden="true" /> : <span className={`tree-node unavailable-node ${track.id === 'forte-circuit' ? 'diamond' : 'circle'}`} role="img" aria-label={`${track.label} ${position} upgrade node: data unavailable`}><span className="node-face">—</span></span>}
+                  {embedded
+                    ? <span className="unknown-upgrade-spacer" aria-hidden="true" />
+                    : <span className={`tree-node unavailable-node ${track.id === 'forte-circuit' ? 'diamond' : 'circle'}`} role="img" aria-label={`${track.label} ${position} upgrade node: data unavailable`}><span className="node-face">—</span></span>}
                 </div>;
               })}
             </div>
@@ -83,7 +187,7 @@ export default function SkillBar({ characterId, characterName, weaponType, chain
     </div>
     <p role="status" className="sr-only">{notice}</p>
     {active && <SkillDetailsPanel forceDialog={embedded} id={panelId} titleId={titleId} onClose={close} title={`${characterName} · ${activeTrack ? `${skillTracks.find(track => track.id === activeTrack)?.label} · Level ${levels[activeTrack]}` : 'Additional skills'}`}>
-      <p className="my-3 text-xs text-slate-400">Stat symbols are reference only; bonuses and unlock states are unavailable. Known inherent nodes open reference details, without changing activation.</p>
+      <p className="my-3 text-xs text-slate-400">Toggle Forte stat-bonus nodes directly in the tree to include their bonuses in estimated build stats. Known inherent nodes open reference details.</p>
       {characterId === 'hsin' && <p className="mb-3 text-xs text-slate-400">Hsin's inherent skills remain available below; their upper/lower positions and Tune Break data are not established in the supplied reference.</p>}
       {characterId === 'galbrena' && <p className="mb-3 text-xs text-slate-400">Oathbound Hunt above Sin Feaster is a presentation choice; their order is unverified. No stat-node bonuses, unlock data or Galbrena-specific Tune Break were supplied.</p>}
       {characterId === 'augusta' && <p className="mb-3 text-xs text-slate-400">Blazing Valor above Glory's Favor is supplied, unconfirmed ordering. Outro remains accessible in this details picker without an asserted tree position. No stat-node bonuses, unlock data or Augusta-specific Tune Break were supplied.</p>}

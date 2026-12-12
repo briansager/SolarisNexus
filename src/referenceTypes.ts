@@ -77,7 +77,16 @@ export interface ReferenceMode {
 }
 export type SkillTreeNode =
   | { readonly id: string; readonly category: ReferenceSkill['category']; readonly position: 'upper' | 'lower'; readonly kind: 'inherent'; readonly skillId: string }
-  | { readonly id: string; readonly category: ReferenceSkill['category']; readonly position: 'upper' | 'lower'; readonly kind: 'stat'; readonly suppliedSymbol: 'star' | 'crossed-swords' };
+  | {
+      readonly id: string;
+      readonly category: ReferenceSkill['category'];
+      readonly position: 'upper' | 'lower';
+      readonly kind: 'stat';
+      readonly suppliedSymbol?: 'star' | 'crossed-swords';
+      readonly statType?: string;
+      readonly label?: string;
+      readonly value?: number;
+    };
 export interface ResonanceChainNode {
   readonly sequence: 1 | 2 | 3 | 4 | 5 | 6;
   readonly id: string;

@@ -119,6 +119,109 @@ export const scoreGradeAssets: Readonly<Record<ScoreGradeIconKey, string | undef
 export const getScoreGradeIcon = (grade: ScoreGradeIconKey | null | undefined): string | undefined =>
   scoreGradeAssets[grade ?? 'Unavailable'] ?? scoreGradeAssets.Unavailable;
 
+export type ForteStatId =
+  | 'crit-rate'
+  | 'crit-dmg'
+  | 'atk'
+  | 'hp'
+  | 'def'
+  | 'healing-bonus'
+  | 'energy-regen'
+  | 'fusion-dmg-bonus'
+  | 'aero-dmg-bonus'
+  | 'glacio-dmg-bonus'
+  | 'electro-dmg-bonus'
+  | 'spectro-dmg-bonus'
+  | 'havoc-dmg-bonus';
+
+const FORTE_STAT_ALIASES: Readonly<Record<string, ForteStatId>> = {
+  'crit-rate': 'crit-rate',
+  'crit rate': 'crit-rate',
+  'crit. rate': 'crit-rate',
+  cr: 'crit-rate',
+  star: 'crit-rate',
+  'crit-dmg': 'crit-dmg',
+  'crit dmg': 'crit-dmg',
+  'crit. dmg': 'crit-dmg',
+  cd: 'crit-dmg',
+  atk: 'atk',
+  'atk%': 'atk',
+  attack: 'atk',
+  'crossed-swords': 'atk',
+  hp: 'hp',
+  'hp%': 'hp',
+  def: 'def',
+  'def%': 'def',
+  defense: 'def',
+  'healing-bonus': 'healing-bonus',
+  'healing bonus': 'healing-bonus',
+  heal: 'healing-bonus',
+  healing: 'healing-bonus',
+  'energy-regen': 'energy-regen',
+  'energy regen': 'energy-regen',
+  er: 'energy-regen',
+  'fusion-dmg-bonus': 'fusion-dmg-bonus',
+  'fusion dmg bonus': 'fusion-dmg-bonus',
+  'fusion dmg': 'fusion-dmg-bonus',
+  fusion: 'fusion-dmg-bonus',
+  'aero-dmg-bonus': 'aero-dmg-bonus',
+  'aero dmg bonus': 'aero-dmg-bonus',
+  'aero dmg': 'aero-dmg-bonus',
+  aero: 'aero-dmg-bonus',
+  'glacio-dmg-bonus': 'glacio-dmg-bonus',
+  'glacio dmg bonus': 'glacio-dmg-bonus',
+  'glacio dmg': 'glacio-dmg-bonus',
+  glacio: 'glacio-dmg-bonus',
+  'electro-dmg-bonus': 'electro-dmg-bonus',
+  'electro dmg bonus': 'electro-dmg-bonus',
+  'electro dmg': 'electro-dmg-bonus',
+  electro: 'electro-dmg-bonus',
+  'spectro-dmg-bonus': 'spectro-dmg-bonus',
+  'spectro dmg bonus': 'spectro-dmg-bonus',
+  'spectro dmg': 'spectro-dmg-bonus',
+  spectro: 'spectro-dmg-bonus',
+  'havoc-dmg-bonus': 'havoc-dmg-bonus',
+  'havoc dmg bonus': 'havoc-dmg-bonus',
+  'havoc dmg': 'havoc-dmg-bonus',
+  havoc: 'havoc-dmg-bonus',
+};
+
+export function normalizeForteStatId(value: string | null | undefined): ForteStatId | null {
+  if (!value) return null;
+  const trimmed = value.trim().toLowerCase().replace(/^\+/, '').replace(/\s+/g, ' ');
+  if (FORTE_STAT_ALIASES[trimmed]) return FORTE_STAT_ALIASES[trimmed];
+  const hyphenated = trimmed.replace(/[.\s_]+/g, '-').replace(/%$/, '');
+  return FORTE_STAT_ALIASES[hyphenated] ?? null;
+}
+
+const forteElementIconModules = import.meta.glob<string>('./assets/gameicons/{fusion,aero,glacio,electro,spectro,havoc}-icon.png', {
+  eager: true,
+  import: 'default',
+});
+
+export const forteStatIconPaths: Readonly<Partial<Record<ForteStatId, string>>> = {
+  'fusion-dmg-bonus': './assets/gameicons/fusion-icon.png',
+  'aero-dmg-bonus': './assets/gameicons/aero-icon.png',
+  'glacio-dmg-bonus': './assets/gameicons/glacio-icon.png',
+  'electro-dmg-bonus': './assets/gameicons/electro-icon.png',
+  'spectro-dmg-bonus': './assets/gameicons/spectro-icon.png',
+  'havoc-dmg-bonus': './assets/gameicons/havoc-icon.png',
+};
+
+export const forteStatAssets: Readonly<Partial<Record<ForteStatId, string | undefined>>> = {
+  'fusion-dmg-bonus': forteElementIconModules[forteStatIconPaths['fusion-dmg-bonus']!],
+  'aero-dmg-bonus': forteElementIconModules[forteStatIconPaths['aero-dmg-bonus']!],
+  'glacio-dmg-bonus': forteElementIconModules[forteStatIconPaths['glacio-dmg-bonus']!],
+  'electro-dmg-bonus': forteElementIconModules[forteStatIconPaths['electro-dmg-bonus']!],
+  'spectro-dmg-bonus': forteElementIconModules[forteStatIconPaths['spectro-dmg-bonus']!],
+  'havoc-dmg-bonus': forteElementIconModules[forteStatIconPaths['havoc-dmg-bonus']!],
+};
+
+export const getForteStatIcon = (value: string | null | undefined): string | undefined => {
+  const id = normalizeForteStatId(value);
+  return id ? forteStatAssets[id] : undefined;
+};
+
 export const getEchoIcon = (echoId: string): string | undefined => echoAssets.urls[echoId];
 export const getSonataIcon = (setId: string): string | undefined => sonataAssets.urls[setId];
 

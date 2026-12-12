@@ -20,6 +20,8 @@ import { scoreBuildSubstats } from './scoring';
 import { scoreCharacterBuild } from './utils/buildScoring';
 import ScoreDetails from './components/ScoreDetails';
 import BuildScoreSummary from './components/BuildScoreSummary';
+import BackupControls from './components/BackupControls';
+import type { BackupImportResult } from './utils/backupStorage';
 import type { Character, Echo, RoverElement } from './types';
 import EchoCard from './components/EchoCard';
 import CharacterPicker from './components/CharacterPicker';
@@ -27,7 +29,7 @@ import BuildScanner from './components/BuildScanner';
 import WeaponSection from './components/WeaponSection';
 import SkillBar from './components/SkillBar';
 import ResonanceChain from './components/ResonanceChain';
-import { getChainLevel, updateChainLevel, getSkillLevels, normalizeBuildSettings, reconcileBuildWeapon, selectBuildWeapon, updateSkillLevel, updateWeaponRank } from './buildSettings';
+import { getChainLevel, updateChainLevel, getSkillLevels, getUnlockedForteNodes, toggleForteStatNode, setAllForteStatNodes, normalizeBuildSettings, reconcileBuildWeapon, selectBuildWeapon, updateSkillLevel, updateWeaponRank } from './buildSettings';
 import { CharacterReferenceDetails } from './components/ReferenceDetails';
 import { characterWeaponType, compatibleWeaponId } from './weaponSelection';
 import logoImage from './assets/logo.png';
@@ -158,11 +160,13 @@ function App() {
   };
 
   const substatScore = scoreBuildSubstats(echoes, currentCharacter);
+  const unlockedForteNodes = getUnlockedForteNodes(buildSettings, selectedCharId);
   const characterBuildScore = scoreCharacterBuild({
     character: currentCharacter,
     echoes,
     weaponId: selectedWeaponId,
     observed,
+    unlockedForteNodes,
   });
 
   const handleEchoChange = (index: number, newEcho: Echo) => {
@@ -199,6 +203,18 @@ function App() {
   };
   const undoImport = () => { try { installLibrary(repository.undo()); setScanNotice(['Import undone. The pre-import character snapshot was restored.']); setLastScan(null); } catch (cause) { setScanNotice([cause instanceof Error ? cause.message : 'Undo failed.']); } };
   const restoreBuild = (id: string) => { try { installLibrary(repository.restore(id)); setScanNotice(['Saved revision restored as a new revision.']); setLastScan(null); } catch (cause) { setScanNotice([cause instanceof Error ? cause.message : 'Restore failed.']); } };
+  const handleBackupImported = (result: BackupImportResult) => {
+    if (result.document) repository.syncDocument(result.document);
+    if (result.library) {
+      installLibrary(result.library);
+      setLastScan(null);
+      setScanNotice([
+        result.mode === 'merge'
+          ? `JSON backup merged (${result.characterCount} saved character ${result.characterCount === 1 ? 'build' : 'builds'}).`
+          : `JSON backup imported (${result.characterCount} saved character ${result.characterCount === 1 ? 'build' : 'builds'}).`,
+      ]);
+    }
+  };
   const storagePanel = <BuildHistoryPanel document={repository.document} status={repository.status} error={repository.error} onUndo={undoImport} onRestore={restoreBuild} onExport={repository.exportRecovery} />;
   const scanner = workspace.scanner ? <BuildScanner initialScan={detailsScan} previousCharacterName={hasSelectedCharacter ? currentCharacter.name : undefined} onComplete={handleBuildImported} onClose={() => { setDetailsScan(null); navigate({ type: 'close-scanner' }); }} /> : null;
 
@@ -211,6 +227,9 @@ function App() {
           reference={currentCharacter.reference}
           levels={getSkillLevels(buildSettings, selectedCharId)}
           onLevelChange={(track, level) => setBuildSettings(current => updateSkillLevel(current, selectedCharId, track, level))}
+          unlockedForteNodes={unlockedForteNodes}
+          onToggleForteNode={(nodeId, unlocked) => setBuildSettings(current => toggleForteStatNode(current, selectedCharId, nodeId, unlocked))}
+          onToggleAllForteNodes={(nodeIds, unlocked) => setBuildSettings(current => setAllForteStatNodes(current, selectedCharId, nodeIds, unlocked))}
         />;
   const chainEditor = <ResonanceChain compact
           key={`chain-${selectedCharId}`}
@@ -251,7 +270,22 @@ function App() {
   };
 
   const echoContent = <>
-            <BuildScoreSummary characterName={currentCharacter.name} buildScore={characterBuildScore} />
+            <BuildScoreSummary
+              characterName={currentCharacter.name}
+              buildScore={characterBuildScore}
+              exportData={{
+                characterId: selectedCharId,
+                character: currentCharacter,
+                echoes,
+                weaponId: selectedWeaponId,
+                weaponRank: buildSettings.weapon?.rank ?? null,
+                observed,
+                skillLevels: getSkillLevels(buildSettings, selectedCharId),
+                chainLevel: getChainLevel(buildSettings, selectedCharId),
+                unlockedForteNodes,
+                buildScore: characterBuildScore,
+              }}
+            />
             <ScoreDetails score={substatScore} label={`${currentCharacter.name} build`}><p>Reference settings and conditional effects do not change Echo scores or character totals.</p>{observed && <p>Build reference: {observed.characterLevel !== undefined ? `character Lv. ${observed.characterLevel}` : 'character level unknown'} · {observed.weaponLevel !== undefined ? `weapon Lv. ${observed.weaponLevel}` : 'weapon level unknown'}.</p>}</ScoreDetails>
             <div className="equipped-echo-grid">{echoes.map((echo, index) => <EchoCard key={index} echo={echo} index={index} character={currentCharacter} onChange={handleEchoChange} />)}</div>
           </>;
@@ -275,15 +309,18 @@ function App() {
           <a href="#workspace-chain">Chain</a>
           <a href="#workspace-echoes">Echoes</a>
         </nav>
-        <button type="button" className="character-switch" onClick={() => navigate({ type: 'open-character' })} aria-label="Change character">
-          <span className="character-switch-ring">
-            <img src={currentIcon} alt="" className="h-10 w-10 rounded-full object-cover" />
-          </span>
-          <span className="min-w-0 text-left">
-            <strong className="block truncate">{currentCharacter.name}</strong>
-            <span className="character-switch-meta">{currentCharacter.element} · {currentCharacter.weaponType} · Switch ▾</span>
-          </span>
-        </button>
+        <div className="workspace-header-actions">
+          <BackupControls onImported={handleBackupImported} />
+          <button type="button" className="character-switch" onClick={() => navigate({ type: 'open-character' })} aria-label="Change character">
+            <span className="character-switch-ring">
+              <img src={currentIcon} alt="" className="h-10 w-10 rounded-full object-cover" />
+            </span>
+            <span className="min-w-0 text-left">
+              <strong className="block truncate">{currentCharacter.name}</strong>
+              <span className="character-switch-meta">{currentCharacter.element} · {currentCharacter.weaponType} · Switch ▾</span>
+            </span>
+          </button>
+        </div>
       </header>
       {storagePanel}
       <div className="combined-workspace">

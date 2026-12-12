@@ -12,9 +12,11 @@ export const skillTracks = [
 ] as const;
 export type SkillTrackId = typeof skillTracks[number]['id'];
 export type SkillLevels = Readonly<Record<SkillTrackId, number>>;
+export type UnlockedForteNodes = Readonly<Record<string, boolean>>;
 export interface BuildSettings {
   readonly chainLevels: Readonly<Record<string, number>>;
   readonly skillLevels: Readonly<Record<string, SkillLevels>>;
+  readonly unlockedForteNodes: Readonly<Record<string, UnlockedForteNodes>>;
   readonly weapon: { readonly weaponId: string; readonly rank: number | null } | null;
 }
 
@@ -22,6 +24,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 const validInteger = (value: unknown, max: number): number =>
   typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= max ? value : 1;
+const safeKey = (id: string): boolean => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
 export const normalizeSkillLevel = (value: unknown) => validInteger(value, 10);
 export const normalizeWeaponRank = (value: unknown) => validInteger(value, 5);
 
@@ -30,22 +33,44 @@ export function normalizeSkillLevels(value: unknown): SkillLevels {
   return Object.fromEntries(skillTracks.map(track => [track.id, normalizeSkillLevel(record[track.id])])) as Record<SkillTrackId, number>;
 }
 
+export function normalizeUnlockedForteNodes(value: unknown): UnlockedForteNodes {
+  const record = isRecord(value) ? value : {};
+  const result: Record<string, boolean> = Object.create(null);
+  for (const [nodeId, active] of Object.entries(record)) {
+    if (safeKey(nodeId) && typeof active === 'boolean') {
+      result[nodeId] = active;
+    }
+  }
+  return result;
+}
+
 /** Older builds can omit these fields. No persistence is introduced here. */
 export function normalizeBuildSettings(value: unknown): BuildSettings {
   const record = isRecord(value) ? value : {};
   const skillLevels: Record<string, SkillLevels> = Object.create(null);
   if (isRecord(record.skillLevels)) {
     for (const [id, levels] of Object.entries(record.skillLevels)) {
-      if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) skillLevels[id] = normalizeSkillLevels(levels);
+      if (safeKey(id)) skillLevels[id] = normalizeSkillLevels(levels);
     }
   }
   const chainLevels: Record<string, number> = Object.create(null);
   if (isRecord(record.chainLevels)) for (const [id, level] of Object.entries(record.chainLevels)) {
-    if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) chainLevels[id] = normalizeChainLevel(level);
+    if (safeKey(id)) chainLevels[id] = normalizeChainLevel(level);
+  }
+  const unlockedForteNodes: Record<string, UnlockedForteNodes> = Object.create(null);
+  if (isRecord(record.unlockedForteNodes)) {
+    for (const [id, nodes] of Object.entries(record.unlockedForteNodes)) {
+      if (safeKey(id)) unlockedForteNodes[id] = normalizeUnlockedForteNodes(nodes);
+    }
   }
   const selected = isRecord(record.weapon) ? record.weapon : {};
   const weaponId = compatibleWeaponId(selected.weaponId, undefined);
-  return { skillLevels, chainLevels, weapon: weaponId ? { weaponId, rank: selected.rank === null ? null : normalizeWeaponRank(selected.rank) } : null };
+  return {
+    skillLevels,
+    chainLevels,
+    unlockedForteNodes,
+    weapon: weaponId ? { weaponId, rank: selected.rank === null ? null : normalizeWeaponRank(selected.rank) } : null,
+  };
 }
 
 export function getSkillLevels(settings: BuildSettings, characterId: string): SkillLevels {
@@ -56,6 +81,48 @@ export function updateSkillLevel(settings: BuildSettings, characterId: string, t
   return {
     ...settings,
     skillLevels: { ...settings.skillLevels, [characterId]: { ...getSkillLevels(settings, characterId), [track]: normalizeSkillLevel(level) } },
+  };
+}
+
+export function getUnlockedForteNodes(settings: BuildSettings, characterId: string): UnlockedForteNodes {
+  return normalizeUnlockedForteNodes(settings.unlockedForteNodes?.[characterId]);
+}
+
+export function toggleForteStatNode(
+  settings: BuildSettings,
+  characterId: string,
+  nodeId: string,
+  unlocked?: boolean,
+): BuildSettings {
+  if (!safeKey(nodeId)) return settings;
+  const current = getUnlockedForteNodes(settings, characterId);
+  const nextValue = unlocked !== undefined ? Boolean(unlocked) : !current[nodeId];
+  return {
+    ...settings,
+    unlockedForteNodes: {
+      ...settings.unlockedForteNodes,
+      [characterId]: { ...current, [nodeId]: nextValue },
+    },
+  };
+}
+
+export function setAllForteStatNodes(
+  settings: BuildSettings,
+  characterId: string,
+  nodeIds: readonly string[],
+  unlocked: boolean,
+): BuildSettings {
+  const current = getUnlockedForteNodes(settings, characterId);
+  const next: Record<string, boolean> = { ...current };
+  for (const nodeId of nodeIds) {
+    if (safeKey(nodeId)) next[nodeId] = unlocked;
+  }
+  return {
+    ...settings,
+    unlockedForteNodes: {
+      ...settings.unlockedForteNodes,
+      [characterId]: next,
+    },
   };
 }
 

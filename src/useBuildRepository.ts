@@ -37,6 +37,14 @@ export function useBuildRepository(initial: BuildDocument | null, library: Build
     const changed = (event: StorageEvent) => { if (event.key !== documentStorageKey) return; try { if (JSON.parse(event.newValue ?? 'null')?.revision === savedRevision.current) return; } catch { /* Treat malformed external data as a conflict. */ } blocked.current = true; setError('Another tab changed the saved builds. Export this tab’s edits, then reload the saved revision. Automatic saving is paused.'); };
     window.addEventListener('storage', changed); return () => window.removeEventListener('storage', changed);
   }, []);
+  const syncDocument = useCallback((next: BuildDocument) => {
+    current.current = next;
+    savedRevision.current = next.revision;
+    blocked.current = false;
+    setError('');
+    setDocument(next);
+    setStatus('Backup imported and saved on this device.');
+  }, []);
   const exportRecovery = useCallback(() => { const url = URL.createObjectURL(new Blob([JSON.stringify(current.current, null, 2)], {type:'application/json'})); const link = window.document.createElement('a'); link.href = url; link.download = 'solarisnexus-build-recovery.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }, []);
-  return {document,status,error,save,restore,undo,exportRecovery};
+  return {document,status,error,save,restore,undo,syncDocument,exportRecovery};
 }
