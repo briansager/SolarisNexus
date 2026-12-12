@@ -1,6 +1,9 @@
+import { aaltoReference } from './aaltoReference';
 import { aemeathReference } from './aemeathReference';
 import { augustaReference } from './augustaReference';
+import { baizhiReference } from './baizhiReference';
 import { brantReference } from './brantReference';
+import { bulingReference } from './bulingReference';
 import { calcharoReference } from './calcharoReference';
 import { camellyaReference } from './camellyaReference';
 import { cantarellaReference } from './cantarellaReference';
@@ -8,8 +11,11 @@ import { carlottaReference } from './carlottaReference';
 import { cartethyiaReference } from './cartethyiaReference';
 import { changliReference } from './changliReference';
 import { chisaReference } from './chisaReference';
+import { chixiaReference } from './chixiaReference';
 import { ciacconaReference } from './ciacconaReference';
+import { danjinReference } from './danjinReference';
 import { deniaReference } from './deniaReference';
+import { encoreReference } from './encoreReference';
 import { galbrenaReference } from './galbrenaReference';
 import { hiyukiReference } from './hiyukiReference';
 import { hsinReference } from './hsinReference';
@@ -20,18 +26,26 @@ import { jinhsiReference } from './jinhsiReference';
 import { jiyanReference } from './jiyanReference';
 import { lingyangReference } from './lingyangReference';
 import { lucillaReference } from './lucillaReference';
+import { lumiReference } from './lumiReference';
 import { lupaReference } from './lupaReference';
 import { luukHerssenReference } from './luukHerssenReference';
 import { lynaeReference } from './lynaeReference';
 import { mornyeReference } from './mornyeReference';
+import { mortefiReference } from './mortefiReference';
+import { phoebeReference } from './phoebeReference';
 import { phrolovaReference } from './phrolovaReference';
 import { qiuyuanReference } from './qiuyuanReference';
 import { rocciaReference } from './rocciaReference';
+import { sanhuaReference } from './sanhuaReference';
 import { shorekeeperReference } from './shorekeeperReference';
 import { sigrikaReference } from './sigrikaReference';
+import { taoqiReference } from './taoqiReference';
 import { verinaReference } from './verinaReference';
 import { xiangliYaoReference } from './xiangliYaoReference';
+import { yangyangReference } from './yangyangReference';
 import { yinlinReference } from './yinlinReference';
+import { youhuReference } from './youhuReference';
+import { yuanwuReference } from './yuanwuReference';
 import { zaniReference } from './zaniReference';
 import { zhezhiReference } from './zhezhiReference';
 import type { Character } from './types';
@@ -113,7 +127,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
   },
   {
-    id: 'encore', name: 'Encore', rarity: 5, element: 'Fusion', weaponType: 'Rectifier',
+    id: 'encore', reference: encoreReference, name: 'Encore', rarity: 5, element: 'Fusion', weaponType: 'Rectifier',
     bestWeapon: 'Stringmaster', bestEcho: 'Nightmare: Inferno Rider', recommendedSets: '5-pc Molten Rift',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Fusion DMG', mainStat1: 'ATK% or Energy Regen',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
@@ -215,7 +229,7 @@ export const charactersData: Character[] = [
     weights: { 'Energy Regen': 1.5, 'DEF%': 1.0, 'Healing Bonus': 1.0 }
   },
   {
-    id: 'phoebe', name: 'Phoebe', rarity: 5, element: 'Spectro', weaponType: 'Rectifier',
+    id: 'phoebe', reference: phoebeReference, name: 'Phoebe', rarity: 5, element: 'Spectro', weaponType: 'Rectifier',
     bestWeapon: 'Luminous Hymn', bestEcho: 'Capitaneus', recommendedSets: '5-pc Eternal Radiance',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Spectro DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Spectro DMG Bonus': 1.0 }
@@ -325,73 +339,73 @@ export const charactersData: Character[] = [
   // 4-STAR CHARACTERS
   // ============================================
   {
-    id: 'aalto', name: 'Aalto', rarity: 4, element: 'Aero', weaponType: 'Pistol',
+    id: 'aalto', reference: aaltoReference, name: 'Aalto', rarity: 4, element: 'Aero', weaponType: 'Pistol',
     bestWeapon: 'The Last Dance', bestEcho: 'Impermanence Heron', recommendedSets: '5-pc Moonlit Clouds',
     mainStat4: 'Crit DMG or Crit Rate', mainStat3: 'Aero DMG or Energy Regen', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
   },
   {
-    id: 'baizhi', name: 'Baizhi', rarity: 4, element: 'Glacio', weaponType: 'Rectifier',
+    id: 'baizhi', reference: baizhiReference, name: 'Baizhi', rarity: 4, element: 'Glacio', weaponType: 'Rectifier',
     bestWeapon: 'Stellar Symphony', bestEcho: 'Bell-Borne Geochelone', recommendedSets: '5-pc Rejuvenating Glow',
     mainStat4: 'Healing Bonus or HP%', mainStat3: 'Energy Regen', mainStat1: 'HP%',
     weights: { 'Energy Regen': 1.5, 'HP%': 1.0, 'Healing Bonus': 1.0 }
   },
   {
-    id: 'buling', name: 'Buling', rarity: 4, element: 'Electro', weaponType: 'Rectifier',
+    id: 'buling', reference: bulingReference, name: 'Buling', rarity: 4, element: 'Electro', weaponType: 'Rectifier',
     bestWeapon: 'Stellar Symphony', bestEcho: 'Fallacy of No Return', recommendedSets: '5-pc Rejuvenating Glow',
     mainStat4: 'Healing Bonus or ATK%', mainStat3: 'Energy Regen', mainStat1: 'ATK%',
     weights: { 'Energy Regen': 1.5, 'ATK%': 1.0, 'Healing Bonus': 1.0 }
   },
   {
-    id: 'chixia', name: 'Chixia', rarity: 4, element: 'Fusion', weaponType: 'Pistol',
+    id: 'chixia', reference: chixiaReference, name: 'Chixia', rarity: 4, element: 'Fusion', weaponType: 'Pistol',
     bestWeapon: 'The Last Dance', bestEcho: 'Nightmare: Inferno Rider', recommendedSets: '5-pc Molten Rift',
     mainStat4: 'Crit DMG or Crit Rate', mainStat3: 'Fusion DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
   },
   {
-    id: 'danjin', name: 'Danjin', rarity: 4, element: 'Havoc', weaponType: 'Sword',
+    id: 'danjin', reference: danjinReference, name: 'Danjin', rarity: 4, element: 'Havoc', weaponType: 'Sword',
     bestWeapon: 'Blazing Brilliance', bestEcho: 'Nightmare: Crownless', recommendedSets: '5-pc Havoc Eclipse',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Havoc DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }
   },
   {
-    id: 'lumi', name: 'Lumi', rarity: 4, element: 'Electro', weaponType: 'Broadblade',
+    id: 'lumi', reference: lumiReference, name: 'Lumi', rarity: 4, element: 'Electro', weaponType: 'Broadblade',
     bestWeapon: 'Lustrous Razor', bestEcho: 'Impermanence Heron', recommendedSets: '5-pc Moonlit Clouds',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Electro DMG or Energy Regen', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
   },
   {
-    id: 'mortefi', name: 'Mortefi', rarity: 4, element: 'Fusion', weaponType: 'Pistol',
+    id: 'mortefi', reference: mortefiReference, name: 'Mortefi', rarity: 4, element: 'Fusion', weaponType: 'Pistol',
     bestWeapon: 'Static Mist', bestEcho: 'Hecate', recommendedSets: '5-pc Empyrean Anthem',
     mainStat4: 'Crit Rate', mainStat3: 'Fusion DMG or Energy Regen', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
   },
   {
-    id: 'sanhua', name: 'Sanhua', rarity: 4, element: 'Glacio', weaponType: 'Sword',
+    id: 'sanhua', reference: sanhuaReference, name: 'Sanhua', rarity: 4, element: 'Glacio', weaponType: 'Sword',
     bestWeapon: 'Emerald of Genesis', bestEcho: 'Impermanence Heron', recommendedSets: '5-pc Moonlit Clouds',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Glacio DMG or Energy Regen', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }
   },
   {
-    id: 'taoqi', name: 'Taoqi', rarity: 4, element: 'Havoc', weaponType: 'Broadblade',
+    id: 'taoqi', reference: taoqiReference, name: 'Taoqi', rarity: 4, element: 'Havoc', weaponType: 'Broadblade',
     bestWeapon: 'Dauntless Evernight', bestEcho: 'Bell-Borne Geochelone', recommendedSets: '5-pc Moonlit Clouds',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Havoc DMG', mainStat1: 'DEF%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'DEF%': 1.0, 'Havoc DMG Bonus': 1.0 }
   },
   {
-    id: 'yangyang', name: 'Yangyang', rarity: 4, element: 'Aero', weaponType: 'Sword',
+    id: 'yangyang', reference: yangyangReference, name: 'Yangyang', rarity: 4, element: 'Aero', weaponType: 'Sword',
     bestWeapon: 'Emerald of Genesis', bestEcho: 'Bell-Borne Geochelone', recommendedSets: '5-pc Moonlit Clouds',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Aero DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
   },
   {
-    id: 'youhu', name: 'Youhu', rarity: 4, element: 'Glacio', weaponType: 'Gauntlet',
+    id: 'youhu', reference: youhuReference, name: 'Youhu', rarity: 4, element: 'Glacio', weaponType: 'Gauntlet',
     bestWeapon: 'Abyss Surges', bestEcho: 'Bell-Borne Geochelone', recommendedSets: '5-pc Rejuvenating Glow',
     mainStat4: 'Healing Bonus or ATK%', mainStat3: 'Energy Regen or ATK%', mainStat1: 'ATK%',
     weights: { 'Energy Regen': 1.5, 'ATK%': 1.0, 'Healing Bonus': 1.0 }
   },
   {
-    id: 'yuanwu', name: 'Yuanwu', rarity: 4, element: 'Electro', weaponType: 'Gauntlet',
+    id: 'yuanwu', reference: yuanwuReference, name: 'Yuanwu', rarity: 4, element: 'Electro', weaponType: 'Gauntlet',
     bestWeapon: 'Abyss Surges', bestEcho: 'Nightmare: Tempest Mephis', recommendedSets: '5-pc Empyrean Anthem',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Electro DMG', mainStat1: 'DEF%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'DEF%': 1.0, 'Electro DMG Bonus': 1.0 }

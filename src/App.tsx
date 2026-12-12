@@ -55,6 +55,7 @@ function resolveCharacter(virtualId: string): Character {
     if (base && variant) {
       return {
         ...base,
+        reference: variant.reference ?? base.reference,
         element,
         bestWeapon: variant.bestWeapon,
         bestEcho: variant.bestEcho,

@@ -1,3 +1,7 @@
+import { roverAeroReference } from './roverAeroReference';
+import { roverElectroReference } from './roverElectroReference';
+import { roverHavocReference } from './roverHavocReference';
+import { roverSpectroReference } from './roverSpectroReference';
 import type { RoverVariantsMap } from './types';
 
 // Per-element build data for Rover (Male & Female share stats; tweak per-gender if they ever diverge).
@@ -5,6 +9,7 @@ import type { RoverVariantsMap } from './types';
 export const roverVariants: RoverVariantsMap = {
   'rover-m': {
     Aero: {
+      reference: roverAeroReference,
       bestWeapon: "Bloodpact's Pledge",
       bestEcho: 'Reminiscence: Fleurdelys',
       recommendedSets: '5-pc Windward Pilgrimage',
@@ -14,6 +19,7 @@ export const roverVariants: RoverVariantsMap = {
       weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 },
     },
     Electro: {
+      reference: roverElectroReference,
       bestWeapon: 'Blazing Brilliance',
       bestEcho: 'Soulfrayer',
       recommendedSets: '5-pc Flash of Electric Reflection',
@@ -23,6 +29,7 @@ export const roverVariants: RoverVariantsMap = {
       weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 },
     },
     Havoc: {
+      reference: roverHavocReference,
       bestWeapon: 'Emerald of Genesis',
       bestEcho: 'Dreamless',
       recommendedSets: '5-pc Havoc Eclipse',
@@ -32,6 +39,7 @@ export const roverVariants: RoverVariantsMap = {
       weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 },
     },
     Spectro: {
+      reference: roverSpectroReference,
       bestWeapon: 'Emerald of Genesis',
       bestEcho: 'Impermanence Heron',
       recommendedSets: '5-pc Moonlit Clouds',
@@ -43,6 +51,7 @@ export const roverVariants: RoverVariantsMap = {
   },
   'rover-f': {
     Aero: {
+      reference: roverAeroReference,
       bestWeapon: "Bloodpact's Pledge",
       bestEcho: 'Reminiscence: Fleurdelys',
       recommendedSets: '5-pc Windward Pilgrimage',
@@ -52,6 +61,7 @@ export const roverVariants: RoverVariantsMap = {
       weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 },
     },
     Electro: {
+      reference: roverElectroReference,
       bestWeapon: 'Blazing Brilliance',
       bestEcho: 'Soulfrayer',
       recommendedSets: '5-pc Flash of Electric Reflection',
@@ -61,6 +71,7 @@ export const roverVariants: RoverVariantsMap = {
       weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 },
     },
     Havoc: {
+      reference: roverHavocReference,
       bestWeapon: 'Emerald of Genesis',
       bestEcho: 'Dreamless',
       recommendedSets: '5-pc Havoc Eclipse',
@@ -70,6 +81,7 @@ export const roverVariants: RoverVariantsMap = {
       weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 },
     },
     Spectro: {
+      reference: roverSpectroReference,
       bestWeapon: 'Emerald of Genesis',
       bestEcho: 'Impermanence Heron',
       recommendedSets: '5-pc Moonlit Clouds',

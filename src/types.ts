@@ -51,6 +51,7 @@ export type RoverGender = 'm' | 'f';
 export type RoverElement = 'Aero' | 'Electro' | 'Havoc' | 'Spectro';
 
 export interface RoverElementVariant {
+  reference?: CharacterReference;
   bestWeapon: string;
   bestEcho: string;
   recommendedSets: string;
