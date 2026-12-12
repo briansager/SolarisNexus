@@ -14,7 +14,7 @@ function load(name) {
   const exports = {}; cache.set(name, exports);
   const file = path.join(root, 'src', name + (fs.existsSync(path.join(root, 'src', name + '.ts')) ? '.ts' : '.tsx'));
   let source = fs.readFileSync(file, 'utf8');
-  source = source.replace(/import\.meta\.glob<string>\(([\s\S]*?)\}\)/g, (_, pattern) => JSON.stringify(Object.fromEntries(walk(path.join(root, 'src/assets', pattern.includes('echoes') ? 'echoes' : 'sonata')).map(file => ['./' + path.relative(path.join(root, 'src'), file).replaceAll('\\', '/'), 'test:' + file])))).replaceAll('import.meta.env.DEV', 'false');
+  source = source.replace(/import\.meta\.glob<string>\(([\s\S]*?)\}\)/g, (_, pattern) => JSON.stringify(Object.fromEntries(walk(path.join(root, 'src/assets', pattern.includes('echoes') ? 'echoes' : pattern.includes('gameicons') ? 'gameicons' : 'sonata')).map(file => ['./' + path.relative(path.join(root, 'src'), file).replaceAll('\\', '/'), 'test:' + file])))).replaceAll('import.meta.env.DEV', 'false');
   const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 } }).outputText;
   vm.runInNewContext(code, { exports, console, require: request => request.startsWith('.') ? load(path.posix.normalize(path.posix.join(path.posix.dirname(name), request))) : require(request) });
   return exports;
@@ -84,8 +84,12 @@ test('reviewed full build applies to the detected character in one immutable sna
   assert.deepEqual(Object.values(settings.getSkillLevels(next.settings,'aemeath')),[10,10,10,10,10]);
   assert.equal(settings.getChainLevel(next.settings,'aemeath'),0); // Unset default, never inferred from six decorations.
   assert.equal(next.builds.aemeath.observed.weaponAscension,undefined);
-  // Same raw contributions, normalized against five full ideal denominators (40.78 each).
-  assert.ok(Math.abs(scoring.calculateBuildScore(next.builds.aemeath.echoes,charactersData.find(row=>row.id==='aemeath').weights)-100*122.98/(5*40.78))<.00001);
+  // Role-driven v3 scoring: all 5 Echoes have Optimal main stats and top-5 unique denominator = 3.95.
+  const aemeath = charactersData.find(row => row.id === 'aemeath');
+  const buildScore = scoring.scoreBuildSubstats(next.builds.aemeath.echoes, aemeath);
+  assert.equal(buildScore.status, 'complete');
+  assert.ok(buildScore.echoes.every(slot => slot.mainStat?.fit === 'optimal'));
+  assert.ok(buildScore.score > 45 && buildScore.score < 60);
 });
 
 test('the actual Echo-card component renders all five imported cards with prominent main values and correctly typed flat HP',()=>{

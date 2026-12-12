@@ -1,5 +1,6 @@
 import { echoDatabase } from './echoData';
 import { sonataData } from './sonataData';
+import type { ScoreGrade } from './scoring';
 
 export interface AssetIndex {
   urls: Readonly<Record<string, string | undefined>>;
@@ -89,6 +90,34 @@ export const echoAssets = buildAssetIndex(echoModules, echoDatabase.map(echo => 
   'reminiscence-threnodian-voidborne-construct': 'reminiscence-threnodian---voidborne-construct',
 });
 export const sonataAssets = buildAssetIndex(sonataModules, sonataData.map(set => set.id));
+
+const gradeIconModules = import.meta.glob<string>('./assets/gameicons/{S_triple,S_double,S_single,A,B,dash}.png', {
+  eager: true,
+  import: 'default',
+});
+
+export type ScoreGradeIconKey = ScoreGrade | 'Unavailable';
+
+export const scoreGradeIconPaths: Readonly<Record<ScoreGradeIconKey, string>> = {
+  SSS: './assets/gameicons/S_triple.png',
+  SS: './assets/gameicons/S_double.png',
+  S: './assets/gameicons/S_single.png',
+  A: './assets/gameicons/A.png',
+  B: './assets/gameicons/B.png',
+  Unavailable: './assets/gameicons/dash.png',
+};
+
+export const scoreGradeAssets: Readonly<Record<ScoreGradeIconKey, string | undefined>> = {
+  SSS: gradeIconModules[scoreGradeIconPaths.SSS],
+  SS: gradeIconModules[scoreGradeIconPaths.SS],
+  S: gradeIconModules[scoreGradeIconPaths.S],
+  A: gradeIconModules[scoreGradeIconPaths.A],
+  B: gradeIconModules[scoreGradeIconPaths.B],
+  Unavailable: gradeIconModules[scoreGradeIconPaths.Unavailable],
+};
+
+export const getScoreGradeIcon = (grade: ScoreGradeIconKey | null | undefined): string | undefined =>
+  scoreGradeAssets[grade ?? 'Unavailable'] ?? scoreGradeAssets.Unavailable;
 
 export const getEchoIcon = (echoId: string): string | undefined => echoAssets.urls[echoId];
 export const getSonataIcon = (setId: string): string | undefined => sonataAssets.urls[setId];

@@ -16,10 +16,11 @@ import type { StoredCharacterBuild } from './buildStorage';
 import { isSelectableCharacterId } from './characterRoster';
 import { charactersData } from './data';
 import { roverVariants } from './roverData';
-import { scoreBuildSubstats, getActiveSonataSets, getScoreTier, scoreLabel } from './scoring';
+import { scoreBuildSubstats } from './scoring';
+import { scoreCharacterBuild } from './utils/buildScoring';
 import ScoreDetails from './components/ScoreDetails';
+import BuildScoreSummary from './components/BuildScoreSummary';
 import type { Character, Echo, RoverElement } from './types';
-import { sonataData } from './sonataData';
 import EchoCard from './components/EchoCard';
 import CharacterPicker from './components/CharacterPicker';
 import BuildScanner from './components/BuildScanner';
@@ -34,16 +35,6 @@ import { applyOfficialScan } from './officialBuildScan';
 import type { OfficialBuildScan } from './officialBuildScan';
 import type { BuildObservation } from './types';
 
-const gradeIconModules = import.meta.glob('./assets/gameicons/{S_triple,S_double,S_single,A,B,dash}.png', { eager: true, import: 'default' });
-
-function getGradeIcon(filename: string): string {
-  for (const key in gradeIconModules) {
-    if (key.endsWith(`/${filename}`) || key.endsWith(`\\${filename}`)) {
-      return gradeIconModules[key] as string;
-    }
-  }
-  return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='50' font-family='sans-serif' font-size='20' fill='%2364748b' text-anchor='middle' dominant-baseline='middle'%3EN/A%3C/text%3E%3C/svg%3E";
-}
 
 function resolveCharacter(virtualId: string): Character {
   const roverMatch = virtualId.match(/^(rover-[mf])-(\w+)$/);
@@ -82,8 +73,8 @@ const initialEchoes: Echo[] = [
   { echoId: 'mourning-aix', cost: 4, setId: 'celestial-light', mainStat: 'Crit Rate', flatAtk: 150, subStats: generateSubStats() },
   { echoId: 'abyssal-mercator', cost: 3, setId: 'eternal-radiance', mainStat: 'Spectro DMG Bonus', flatAtk: 100, subStats: generateSubStats() },
   { echoId: 'diurnus-knight', cost: 3, setId: 'eternal-radiance', mainStat: 'Spectro DMG Bonus', flatAtk: 100, subStats: generateSubStats() },
-  { echoId: 'cruisewing', cost: 1, setId: 'rejuvenating-glow', mainStat: 'ATK', subStats: generateSubStats() },
-  { echoId: 'fission-junrock', cost: 1, setId: 'rejuvenating-glow', mainStat: 'ATK', subStats: generateSubStats() },
+  { echoId: 'cruisewing', cost: 1, setId: 'rejuvenating-glow', mainStat: 'ATK%', subStats: generateSubStats() },
+  { echoId: 'fission-junrock', cost: 1, setId: 'rejuvenating-glow', mainStat: 'ATK%', subStats: generateSubStats() },
 ];
 
 /** A deliberate character choice/import supersedes an old entry URL. */
@@ -166,10 +157,13 @@ function App() {
     navigate({ type: 'character-changed' });
   };
 
-  const substatScore = scoreBuildSubstats(echoes, currentCharacter.weights);
-  const activeSets = getActiveSonataSets(echoes);
-  const tier = getScoreTier(substatScore.score);
-  const gradeIconSrc = getGradeIcon(tier.icon);
+  const substatScore = scoreBuildSubstats(echoes, currentCharacter);
+  const characterBuildScore = scoreCharacterBuild({
+    character: currentCharacter,
+    echoes,
+    weaponId: selectedWeaponId,
+    observed,
+  });
 
   const handleEchoChange = (index: number, newEcho: Echo) => {
     setScanNotice([]);
@@ -257,28 +251,8 @@ function App() {
   };
 
   const echoContent = <>
-            <div className="echo-hud-bar">
-              <div className="build-substat-summary">
-                <div className="score-readout">
-                  <span className="score-kicker">Build substat score</span>
-                  <strong>{scoreLabel(substatScore)}</strong>
-                </div>
-                {substatScore.status === 'complete' && (
-                  <div className="score-grade-lockup">
-                    <img src={gradeIconSrc} alt="" className="h-11 w-auto" />
-                    <span className={`score-grade-label ${tier.color}`}>Grade {tier.label}</span>
-                  </div>
-                )}
-              </div>
-              <div className="echo-active-sets" aria-label="Active Sonata sets">
-                {activeSets.length > 0 ? activeSets.map(set => (
-                  <span key={set.setId} className="active-sonata-tag">
-                    {sonataData.find(row => row.id === set.setId)?.name ?? set.setId} · {set.pieces}-pc
-                  </span>
-                )) : <span className="active-sonata-empty">No active Sonata bonus</span>}
-              </div>
-            </div>
-            <ScoreDetails score={substatScore} label={`${currentCharacter.name} build`}><p>Reference settings and conditional effects do not change Echo scores or character totals.</p>{observed && <p>Build reference: {observed.characterLevel !== undefined ? `character Lv. ${observed.characterLevel}` : 'character level unknown'} · {observed.weaponLevel !== undefined ? `weapon Lv. ${observed.weaponLevel}` : 'weapon level unknown'}. These levels do not affect scores.</p>}</ScoreDetails>
+            <BuildScoreSummary characterName={currentCharacter.name} buildScore={characterBuildScore} />
+            <ScoreDetails score={substatScore} label={`${currentCharacter.name} build`}><p>Reference settings and conditional effects do not change Echo scores or character totals.</p>{observed && <p>Build reference: {observed.characterLevel !== undefined ? `character Lv. ${observed.characterLevel}` : 'character level unknown'} · {observed.weaponLevel !== undefined ? `weapon Lv. ${observed.weaponLevel}` : 'weapon level unknown'}.</p>}</ScoreDetails>
             <div className="equipped-echo-grid">{echoes.map((echo, index) => <EchoCard key={index} echo={echo} index={index} character={currentCharacter} onChange={handleEchoChange} />)}</div>
           </>;
 
