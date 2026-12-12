@@ -122,6 +122,10 @@ export const cantarellaSkillIconPaths: Readonly<Record<string, string>> = {
   'dance-with-shadows': './assets/characters/5star/Cantarella/Skill_Dance_with_Shadows.png',
   'beneath-the-sea': './assets/characters/5star/Cantarella/Skill_Beneath_the_Sea.png',
   'between-illusion-and-reality': './assets/characters/5star/Cantarella/Skill_Between_Illusion_and_Reality.png',
+  'cantarella-intro-unresolved': './assets/characters/5star/Cantarella/Skill_Cruise.png',
+  'cantarella-outro-unresolved': './assets/characters/5star/Cantarella/Skill_Gentle_Tentacles.png',
+  'cantarella-inherent-1-unresolved': './assets/characters/5star/Cantarella/Skill_%22Cure%22.png',
+  'cantarella-inherent-2-unresolved': './assets/characters/5star/Cantarella/Skill_%22Poison%22.png',
 };
 export const carlottaSkillIconPaths: Readonly<Record<string, string>> = {
   'art-of-violence': './assets/characters/5star/Carlotta/Skill_Art_of_Violence.png',

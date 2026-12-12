@@ -55,7 +55,7 @@ export default function EchoCard({ echo, index, character, onChange, showScore =
       </div>
     )}
     <div className="echo-art-area echo-identity-area"><button className="echo-identity" type="button" aria-label={`${data ? 'Change' : 'Choose'} Echo in slot ${index + 1}${data ? `: ${data.name}` : ''}`} aria-haspopup="dialog" onClick={event => open(event.currentTarget, 'choose')}><span className="echo-artwork">{data ? <img src={getEchoIcon(echo.echoId)} alt="" /> : <span className="echo-empty-art" aria-hidden="true">＋</span>}</span><span className="echo-identity-name">{data?.name ?? 'Choose Echo'}</span></button>
-      <button type="button" className="echo-set" aria-label={`Slot ${index + 1} Sonata: ${sonataData.find(row => row.id === echo.setId)?.name ?? 'Unknown'}`} onClick={event => open(event.currentTarget, 'set')}><img src={getSonataIcon(echo.setId)} alt="" />{!echo.setId && '?'}</button>
+      <button type="button" className="echo-set" aria-label={`Slot ${index + 1} Sonata: ${sonataData.find(row => row.id === echo.setId)?.name ?? 'Unknown'}`} onClick={event => open(event.currentTarget, 'set')}>{(() => { const icon = echo.setId ? getSonataIcon(echo.setId) : undefined; return icon ? <img src={icon} alt="" /> : '?'; })()}</button>
       <button type="button" className="echo-cost" aria-label={`Slot ${index + 1} cost ${echo.cost}`} onClick={event => open(event.currentTarget, 'cost')}>{echo.cost}</button>
     </div>
     <button type="button" className="echo-primary echo-field" aria-label={`Edit slot ${index + 1} primary main stat`} onClick={event => open(event.currentTarget, 'main')}><span>{statLabel(echo.mainStat)}</span><strong>{statValue(echo.mainStat, echo.mainStatValue)}</strong></button>

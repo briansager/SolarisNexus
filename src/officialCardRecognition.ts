@@ -39,10 +39,36 @@ function whiteGlyph(data: Uint8ClampedArray): Uint8Array {
   }
   return signature(ink, false);
 }
-function matchSonata(source: Uint8ClampedArray, templates: readonly Template[]): string | undefined {
+function sonataTemplateGlyph(data: Uint8ClampedArray): Uint8Array {
+  // Some official Sonata icons (e.g. Eternal Radiance, Windward Pilgrimage) have dark glyphs on a white disc.
+  let brightInterior = 0, darkInterior = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const x = (i / 4) % 64 - 31.5, y = Math.floor(i / 4 / 64) - 31.5;
+    if (x * x + y * y > 24 * 24 || data[i + 3] <= 100) continue;
+    const minC = Math.min(data[i], data[i + 1], data[i + 2]);
+    const maxC = Math.max(data[i], data[i + 1], data[i + 2]);
+    if (minC > 200 && maxC - minC < 60) brightInterior++;
+    else if (maxC < 75) darkInterior++;
+  }
+  if (brightInterior > darkInterior * 1.5 && darkInterior > 40) {
+    const ink = new Uint8ClampedArray(data.length);
+    for (let i = 0; i < data.length; i += 4) {
+      const x = (i / 4) % 64 - 31.5, y = Math.floor(i / 4 / 64) - 31.5;
+      if (x * x + y * y <= 24 * 24 && data[i + 3] > 100 && Math.max(data[i], data[i + 1], data[i + 2]) < 95) {
+        ink[i] = ink[i + 1] = ink[i + 2] = ink[i + 3] = 255;
+      }
+    }
+    return signature(ink, false);
+  }
+  return whiteGlyph(data);
+}
+function matchSonata(source: Uint8ClampedArray, templates: readonly Template[], allowedSetIds?: readonly string[]): string | undefined {
+  if (allowedSetIds?.length === 1) return allowedSetIds[0];
+  const pool = allowedSetIds?.length ? templates.filter(row => allowedSetIds.includes(row.id)) : templates;
+  if (!pool.length) return undefined;
   const glyph = whiteGlyph(source);
-  const scores = templates.map(row => ({ id: row.id, score: .8 * shapeSimilarity(glyph, whiteGlyph(row.pixels)) + .2 * Math.max(0, artworkCorrelation(source, row.pixels)) })).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
-  return confidentImageMatch(scores, .55, .05) ?? rankedArtwork(source, templates, undefined, .6, .08);
+  const scores = pool.map(row => ({ id: row.id, score: .8 * shapeSimilarity(glyph, sonataTemplateGlyph(row.pixels)) + .2 * Math.max(0, artworkCorrelation(source, row.pixels)) })).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+  return confidentImageMatch(scores, .55, .05) ?? rankedArtwork(source, pool, undefined, .6, .08);
 }
 /** Find the visible gold level badge without depending on the character name's width. */
 function characterLevelBadge(image: HTMLImageElement): Rect | undefined {
@@ -184,8 +210,9 @@ export async function recognizeOfficialCard(image: HTMLImageElement, control: Re
     const cost = costNumber === 1 || costNumber === 3 || costNumber === 4 ? costNumber : undefined;
     const art = size64(crop(image, image.width, image.height, { x: left, y: .603, w: .099, h: .167 }));
     const echoId = rankedArtwork(art, templates.echoes, cost);
+    const matchedEcho = echoId ? echoDatabase.find(row => row.id === echoId) : undefined;
     const setImage = size64(crop(image, image.width, image.height, { x: left + .127, y: .614, w: .0265, h: .047 }));
-    const setId = matchSonata(setImage, templates.sets);
+    const setId = matchSonata(setImage, templates.sets, matchedEcho?.sonataSets);
     const primary = parseCardStat(await text({ x: left + width * .55, y: .668, w: width * .45, h: .09 }));
     const secondary = parseCardStat(await text({ x: left + .021, y: .779, w: width - .023, h: .03 }));
     const subStats = [];
