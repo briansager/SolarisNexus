@@ -6,13 +6,15 @@ const load = require('./helpers/loadSource.cjs')();
 
 const { charactersData } = load('data');
 const { roverVariants } = load('roverData');
+const { filterCharacters } = load('characterRoster');
 const { getCharacterSkillIcon, getTuneBreakIcon } = load('characterReferenceAssets');
 const settings = load('buildSettings');
 const SkillBar = load('components/SkillBar').default;
 
-test('all 61 distinct kits render Outro Skill and Tune Break (8 specific + 53 standard)', () => {
+test('all 61 published kits render Outro Skill and Tune Break (8 specific + 53 standard), and preliminary Anna/Luciel render cleanly', () => {
+  const preliminaryIds = new Set(['anna', 'luciel']);
   const all = [
-    ...charactersData.filter(c => c.reference),
+    ...charactersData.filter(c => c.reference && !preliminaryIds.has(c.id)),
     ...Object.entries(roverVariants['rover-m']).map(([el, data]) => ({
       id: `rover-m-${el.toLowerCase()}`,
       name: `Rover (${el})`,
@@ -21,6 +23,26 @@ test('all 61 distinct kits render Outro Skill and Tune Break (8 specific + 53 st
     })),
   ];
   assert.equal(all.length, 61);
+
+  for (const prelimId of ['anna', 'luciel']) {
+    const c = charactersData.find(row => row.id === prelimId);
+    assert(c, `Missing preliminary character ${prelimId}`);
+    assert.equal(c.reference.checkpoints.length, 0);
+    assert(c.reference.provenance.unresolved.length > 0);
+    const html = renderToStaticMarkup(
+      React.createElement(SkillBar, {
+        embedded: true,
+        characterId: c.id,
+        characterName: c.name,
+        weaponType: c.weaponType === 'Rectifier' ? 'Rectifier' : undefined,
+        chainLevel: 0,
+        reference: c.reference,
+        levels: settings.getSkillLevels(settings.normalizeBuildSettings(undefined), c.id),
+        onLevelChange: () => {},
+      }),
+    );
+    assert(html.includes('Standard Tune Break details'), `${c.id} should render Standard Tune Break utility node`);
+  }
 
   for (const weaponType of ['Broadblade', 'Pistols', 'Rectifier', 'Sword']) {
     assert(getTuneBreakIcon(weaponType), `Missing shared Tune Break icon for ${weaponType}`);
@@ -130,4 +152,22 @@ test('SkillBar renders dual-mode / Tune Shifting switcher and icon toggler clean
   for (const glyph of ['BA', 'RS', 'FC', 'RL', 'IN', 'OT', 'TB']) {
     assert(htmlWithoutIcons.includes(`>${glyph}<`), `Missing compact glyph ${glyph}`);
   }
+});
+
+test('filterCharacters supports Order of Appearance alongside Alphabetical sorting', () => {
+  const roverElements = { 'rover-m': 'Aero', 'rover-f': 'Spectro' };
+  const alpha = filterCharacters('', 'All', roverElements, 'alphabetical');
+  const byAppearance = filterCharacters('', 'All', roverElements, 'appearance');
+
+  assert.equal(alpha.length, charactersData.length);
+  assert.equal(byAppearance.length, charactersData.length);
+  assert.equal(alpha[0].id, 'aemeath');
+  assert.equal(byAppearance[0].id, 'rover-m');
+
+  const idx = (list, id) => list.findIndex(row => row.id === id);
+  assert(idx(byAppearance, 'rover-m') < idx(byAppearance, 'jinhsi'));
+  assert(idx(byAppearance, 'jinhsi') < idx(byAppearance, 'carlotta'));
+  assert(idx(byAppearance, 'carlotta') < idx(byAppearance, 'lynae'));
+  assert(idx(byAppearance, 'lynae') < idx(byAppearance, 'anna'));
+  assert(idx(byAppearance, 'anna') < idx(byAppearance, 'luciel'));
 });

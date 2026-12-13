@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { charactersData } from '../data';
 import { roverVariants } from '../roverData';
 import { elementNames, filterCharacters, isRover, rosterElement, roverElementOrder } from '../characterRoster';
+import type { RosterSortMode } from '../characterRoster';
 import { getCharacterIcon, getElementIcon } from '../characterAssets';
 import type { RoverElement, RoverGender } from '../types';
 import logoImage from '../assets/logo.png';
@@ -16,11 +17,22 @@ interface Props {
 }
 
 const padIndex = (value: number) => String(value).padStart(2, '0');
+const ROSTER_SORT_KEY = 'solarisnexus-roster-sort';
+
+function readSortPreference(): RosterSortMode {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return 'alphabetical';
+    return window.localStorage.getItem(ROSTER_SORT_KEY) === 'appearance' ? 'appearance' : 'alphabetical';
+  } catch {
+    return 'alphabetical';
+  }
+}
 
 /** Full-page Resonator archive with interactive elemental showcase dock and collector grid. */
 export default function CharacterPicker({ selectedCharId, roverElements, onSelect, onScan }: Props) {
   const [search, setSearch] = useState('');
   const [element, setElement] = useState('All');
+  const [sortMode, setSortMode] = useState<RosterSortMode>(readSortPreference);
   const [roverGender, setRoverGender] = useState<RoverGender | null>(null);
   const [featuredId, setFeaturedId] = useState<string | null>(() => {
     if (!selectedCharId) return null;
@@ -33,7 +45,17 @@ export default function CharacterPicker({ selectedCharId, roverElements, onSelec
   const roverTrigger = useRef<string | null>(null);
   const wasRoverStep = useRef(false);
 
-  const visible = useMemo(() => filterCharacters(search, element, roverElements), [search, element, roverElements]);
+  const visible = useMemo(() => filterCharacters(search, element, roverElements, sortMode), [search, element, roverElements, sortMode]);
+  const handleSortChange = (next: RosterSortMode) => {
+    setSortMode(next);
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(ROSTER_SORT_KEY, next);
+      }
+    } catch {
+      // Ignore storage errors in restricted environments.
+    }
+  };
   const reset = () => { setSearch(''); setElement('All'); };
 
   const activeFeaturedIndex = useMemo(() => {
@@ -257,6 +279,24 @@ export default function CharacterPicker({ selectedCharId, roverElements, onSelec
                     ))}
                   </div>
                 </fieldset>
+                <div className="roster-sort-group" role="group" aria-label="Sort Resonators">
+                  <button
+                    type="button"
+                    className={`roster-sort-btn${sortMode === 'alphabetical' ? ' is-active' : ''}`}
+                    aria-pressed={sortMode === 'alphabetical'}
+                    onClick={() => handleSortChange('alphabetical')}
+                  >
+                    A–Z
+                  </button>
+                  <button
+                    type="button"
+                    className={`roster-sort-btn${sortMode === 'appearance' ? ' is-active' : ''}`}
+                    aria-pressed={sortMode === 'appearance'}
+                    onClick={() => handleSortChange('appearance')}
+                  >
+                    Appearance
+                  </button>
+                </div>
                 <button type="button" className="workspace-action roster-reset" onClick={reset}>
                   Reset filters
                 </button>

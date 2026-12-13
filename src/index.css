@@ -1514,6 +1514,35 @@ button.tree-node.circle:hover { transform: scale(1.07); }
 }
 .reference-stat-node .node-face { background: transparent; color: #1a2c38; font-size: 20px; }
 
+.roster-sort-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-solid) 75%, transparent);
+}
+.roster-sort-btn {
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+.roster-sort-btn:hover {
+  color: var(--text);
+}
+.roster-sort-btn.is-active {
+  border-color: var(--element-bright);
+  background: var(--element-tint);
+  color: var(--text);
+}
 .forte-header-controls {
   display: inline-flex;
   align-items: center;

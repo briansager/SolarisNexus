@@ -1,5 +1,6 @@
 import { aaltoReference } from './aaltoReference';
 import { aemeathReference } from './aemeathReference';
+import { annaReference } from './annaReference';
 import { augustaReference } from './augustaReference';
 import { baizhiReference } from './baizhiReference';
 import { brantReference } from './brantReference';
@@ -33,6 +34,7 @@ import { jinhsiReference } from './jinhsiReference';
 import { jiyanReference } from './jiyanReference';
 import { lingyangReference } from './lingyangReference';
 import { lucillaReference } from './lucillaReference';
+import { lucielReference } from './lucielReference';
 import { lumiReference } from './lumiReference';
 import { lupaReference } from './lupaReference';
 import { luukHerssenReference } from './luukHerssenReference';
@@ -66,6 +68,12 @@ export const charactersData: Character[] = [
     bestWeapon: 'Everbright Polestar', bestEcho: 'Sigillum', recommendedSets: '5-pc Trailblazing Star',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Fusion DMG or ATK%', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Fusion DMG Bonus': 1.0 }
+  },
+  {
+    id: 'anna', reference: annaReference, name: 'Anna', rarity: 5, element: 'Fusion', weaponType: 'Rectifier',
+    bestWeapon: 'TBD', bestEcho: 'TBD', recommendedSets: 'TBD',
+    mainStat4: 'TBD', mainStat3: 'TBD', mainStat1: 'TBD',
+    weights: {}
   },
   {
     id: 'augusta', reference: augustaReference, name: 'Augusta', rarity: 5, element: 'Electro', weaponType: 'Broadblade',
@@ -198,6 +206,12 @@ export const charactersData: Character[] = [
     bestWeapon: 'Abyss Surges', bestEcho: 'Sentry Construct', recommendedSets: '5-pc Frosty Resolve',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Glacio DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }
+  },
+  {
+    id: 'luciel', reference: lucielReference, name: 'Luciel', rarity: 5, element: 'TBD', weaponType: 'TBD',
+    bestWeapon: 'TBD', bestEcho: 'TBD', recommendedSets: 'TBD',
+    mainStat4: 'TBD', mainStat3: 'TBD', mainStat1: 'TBD',
+    weights: {}
   },
   {
     id: 'lucilla', reference: lucillaReference, name: 'Lucilla', rarity: 5, element: 'Glacio', weaponType: 'Rectifier',
