@@ -198,8 +198,19 @@ const forteElementIconModules = import.meta.glob<string>('./assets/gameicons/{fu
   eager: true,
   import: 'default',
 });
+const forteCoreIconModules = import.meta.glob<string>('./assets/forte/*.png', {
+  eager: true,
+  import: 'default',
+});
 
-export const forteStatIconPaths: Readonly<Partial<Record<ForteStatId, string>>> = {
+export const forteStatIconPaths: Readonly<Record<ForteStatId, string>> = {
+  'crit-rate': './assets/forte/crit-rate.png',
+  'crit-dmg': './assets/forte/crit-dmg.png',
+  atk: './assets/forte/atk.png',
+  hp: './assets/forte/hp.png',
+  def: './assets/forte/def.png',
+  'healing-bonus': './assets/forte/healing-bonus.png',
+  'energy-regen': './assets/forte/energy-regen.png',
   'fusion-dmg-bonus': './assets/gameicons/fusion-icon.png',
   'aero-dmg-bonus': './assets/gameicons/aero-icon.png',
   'glacio-dmg-bonus': './assets/gameicons/glacio-icon.png',
@@ -208,13 +219,20 @@ export const forteStatIconPaths: Readonly<Partial<Record<ForteStatId, string>>> 
   'havoc-dmg-bonus': './assets/gameicons/havoc-icon.png',
 };
 
-export const forteStatAssets: Readonly<Partial<Record<ForteStatId, string | undefined>>> = {
-  'fusion-dmg-bonus': forteElementIconModules[forteStatIconPaths['fusion-dmg-bonus']!],
-  'aero-dmg-bonus': forteElementIconModules[forteStatIconPaths['aero-dmg-bonus']!],
-  'glacio-dmg-bonus': forteElementIconModules[forteStatIconPaths['glacio-dmg-bonus']!],
-  'electro-dmg-bonus': forteElementIconModules[forteStatIconPaths['electro-dmg-bonus']!],
-  'spectro-dmg-bonus': forteElementIconModules[forteStatIconPaths['spectro-dmg-bonus']!],
-  'havoc-dmg-bonus': forteElementIconModules[forteStatIconPaths['havoc-dmg-bonus']!],
+export const forteStatAssets: Readonly<Record<ForteStatId, string | undefined>> = {
+  'crit-rate': forteCoreIconModules[forteStatIconPaths['crit-rate']],
+  'crit-dmg': forteCoreIconModules[forteStatIconPaths['crit-dmg']],
+  atk: forteCoreIconModules[forteStatIconPaths.atk],
+  hp: forteCoreIconModules[forteStatIconPaths.hp],
+  def: forteCoreIconModules[forteStatIconPaths.def],
+  'healing-bonus': forteCoreIconModules[forteStatIconPaths['healing-bonus']],
+  'energy-regen': forteCoreIconModules[forteStatIconPaths['energy-regen']],
+  'fusion-dmg-bonus': forteElementIconModules[forteStatIconPaths['fusion-dmg-bonus']],
+  'aero-dmg-bonus': forteElementIconModules[forteStatIconPaths['aero-dmg-bonus']],
+  'glacio-dmg-bonus': forteElementIconModules[forteStatIconPaths['glacio-dmg-bonus']],
+  'electro-dmg-bonus': forteElementIconModules[forteStatIconPaths['electro-dmg-bonus']],
+  'spectro-dmg-bonus': forteElementIconModules[forteStatIconPaths['spectro-dmg-bonus']],
+  'havoc-dmg-bonus': forteElementIconModules[forteStatIconPaths['havoc-dmg-bonus']],
 };
 
 export const getForteStatIcon = (value: string | null | undefined): string | undefined => {
