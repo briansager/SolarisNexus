@@ -124,7 +124,8 @@ test('existing tree and chain components expose five tracks, two inherents, Outr
   const SkillBar=load('components/SkillBar').default, Chain=load('components/ResonanceChain').default;
   const html=renderToStaticMarkup(React.createElement(SkillBar,{embedded:true,characterId:'galbrena',characterName:'Galbrena',weaponType:'Pistols',chainLevel:3,reference:character,levels:settings.getSkillLevels(settings.normalizeBuildSettings(undefined),'galbrena'),onLevelChange:()=>{}}));
   for (const label of ['Normal Attack details','Resonance Skill details','Forte Circuit details','Resonance Liberation details','Intro Skill details','Oathbound Hunt inherent details','Sin Feaster inherent details','Outro Skill details']) assert(html.includes(label),label);
-  assert(!html.includes('Tune Break details'));
+  assert(html.includes('Standard Tune Break details'));
+  assert(!html.includes('"Tune Break details"'));
   const chainHtml=renderToStaticMarkup(React.createElement(Chain,{compact:true,characterId:'galbrena',characterName:'Galbrena',reference:character,level:3,onChange:()=>{}}));
   for(const node of character.chain)assert(chainHtml.includes('Inspect S'+node.sequence+':'),node.name);
   assert.equal((chainHtml.match(/>Active</g)||[]).length,3);assert.equal((chainHtml.match(/>Inactive</g)||[]).length,3);

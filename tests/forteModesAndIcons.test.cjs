@@ -6,28 +6,27 @@ const load = require('./helpers/loadSource.cjs')();
 
 const { charactersData } = load('data');
 const { roverVariants } = load('roverData');
-const { getCharacterSkillIcon } = load('characterReferenceAssets');
+const { getCharacterSkillIcon, getTuneBreakIcon } = load('characterReferenceAssets');
 const settings = load('buildSettings');
 const SkillBar = load('components/SkillBar').default;
 
-test('all 61 distinct kits have Outro Skill icons and all 8 wiki Tune Break kits resolve cleanly', () => {
+test('all 61 distinct kits render Outro Skill and Tune Break (8 specific + 53 standard)', () => {
   const all = [
     ...charactersData.filter(c => c.reference),
     ...Object.entries(roverVariants['rover-m']).map(([el, data]) => ({
       id: `rover-m-${el.toLowerCase()}`,
       name: `Rover (${el})`,
+      weaponType: 'Sword',
       reference: data.reference,
     })),
   ];
   assert.equal(all.length, 61);
 
-  for (const c of all) {
-    const outro = c.reference.skills.find(s => s.category === 'Outro Skill');
-    assert(outro, `${c.id} missing Outro Skill`);
-    assert(getCharacterSkillIcon(c.id, outro.id), `${c.id} missing Outro Skill icon (${outro.id})`);
+  for (const weaponType of ['Broadblade', 'Pistols', 'Rectifier', 'Sword']) {
+    assert(getTuneBreakIcon(weaponType), `Missing shared Tune Break icon for ${weaponType}`);
   }
 
-  const expectedTuneBreakIds = [
+  const expectedTuneBreakIds = new Set([
     'aemeath',
     'denia',
     'lucy',
@@ -36,28 +35,34 @@ test('all 61 distinct kits have Outro Skill icons and all 8 wiki Tune Break kits
     'mornye',
     'qingxiao',
     'rebecca',
-  ];
-  for (const id of expectedTuneBreakIds) {
-    const char = all.find(c => c.id === id);
-    assert(char, `Missing character ${id}`);
-    const tb = char.reference.skills.find(s => s.category === 'Tune Break');
-    assert(tb, `${id} missing Tune Break skill`);
-    assert(getCharacterSkillIcon(id, tb.id), `${id} missing Tune Break icon (${tb.id})`);
+  ]);
+
+  for (const c of all) {
+    const outro = c.reference.skills.find(s => s.category === 'Outro Skill');
+    assert(outro, `${c.id} missing Outro Skill`);
+    assert(getCharacterSkillIcon(c.id, outro.id), `${c.id} missing Outro Skill icon (${outro.id})`);
 
     const html = renderToStaticMarkup(
       React.createElement(SkillBar, {
         embedded: true,
-        characterId: id,
-        characterName: char.name,
-        weaponType: char.weaponType,
+        characterId: c.id,
+        characterName: c.name,
+        weaponType: c.weaponType,
         chainLevel: 0,
-        reference: char.reference,
-        levels: settings.getSkillLevels(settings.normalizeBuildSettings(undefined), id),
+        reference: c.reference,
+        levels: settings.getSkillLevels(settings.normalizeBuildSettings(undefined), c.id),
         onLevelChange: () => {},
       }),
     );
-    assert(html.includes('Tune Break details'), `${id} should render Tune Break utility node`);
-    assert(html.includes('Outro Skill details'), `${id} should render Outro Skill utility node`);
+    assert(html.includes('Outro Skill details'), `${c.id} should render Outro Skill utility node`);
+    if (expectedTuneBreakIds.has(c.id)) {
+      const tb = c.reference.skills.find(s => s.category === 'Tune Break');
+      assert(tb, `${c.id} missing Tune Break skill`);
+      assert(getCharacterSkillIcon(c.id, tb.id), `${c.id} missing Tune Break icon (${tb.id})`);
+      assert(html.includes('"Tune Break details"'), `${c.id} should render character-specific Tune Break utility node`);
+    } else {
+      assert(html.includes('Standard Tune Break details'), `${c.id} should render Standard Tune Break utility node`);
+    }
   }
 });
 

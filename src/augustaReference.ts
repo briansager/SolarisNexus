@@ -464,8 +464,7 @@ export const augustaReference = {
         "The next Resonator switched in gets the following for 14s, ending if they are switched out:",
         "+15% DMG Amplification for all Attributes.",
         "When they cast their Outro Skill, Augusta gains 1 Majesty and 1 Crown of Wills."
-      ],
-      "treeVisibility": "details-only"
+      ]
     },
     {
       "id": "blazing-valor",

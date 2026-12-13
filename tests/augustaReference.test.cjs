@@ -80,8 +80,10 @@ test('existing tree exposes both inherents and five tracks while Outro stays in 
   const allOnMap = Object.fromEntries(getForteStatNodeIds(character).map(id => [id, true]));
   const onBonuses = getActiveForteStatBonuses(character, allOnMap);
   assert.equal(onBonuses.activeNodeCount, 8); assert.equal(onBonuses.critRate, 8); assert.equal(onBonuses.atkPct, 12);
-  assert.equal(skill('battlesong-of-the-unyielding').treeVisibility,'details-only');
-  assert(!html.includes('Outro Skill details'));assert(!html.includes('Tune Break details'));
+  assert.equal(skill('battlesong-of-the-unyielding').treeVisibility, undefined);
+  assert(html.includes('Outro Skill details'));
+  assert(html.includes('Standard Tune Break details'));
+  assert(!html.includes('"Tune Break details"'));
   assert(character.skills.some(s=>s.category==='Outro Skill'));
 });
 

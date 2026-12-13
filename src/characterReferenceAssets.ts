@@ -25,6 +25,13 @@ export const normalAttackIconPaths = {
   Sword: './assets/characters/normal attacks/Skill_Sword.png',
   Pistols: './assets/characters/normal attacks/Skill_Pistols.png',
 } as const;
+export const tuneBreakIconPaths = {
+  Broadblade: './assets/characters/tune breaks/Skill_Tune_Break_Broadblade.png',
+  Gauntlets: './assets/characters/tune breaks/Skill_Tune_Break_Gauntlets.png',
+  Rectifier: './assets/characters/tune breaks/Skill_Tune_Break_Rectifier.png',
+  Sword: './assets/characters/tune breaks/Skill_Tune_Break_Sword.png',
+  Pistols: './assets/characters/tune breaks/Skill_Tune_Break_Pistols.png',
+} as const;
 export const galbrenaSkillIconPaths: Readonly<Record<string, string>> = {
   'edge-transcended': './assets/characters/5star/Galbrena/Skill_Edge_Transcended.png',
   'beyond-threshold': './assets/characters/5star/Galbrena/Skill_Beyond_Threshold.png',
@@ -1184,6 +1191,8 @@ export const getCharacterSkillIcon = (characterId: string, skillId: string): str
 };
 export const getNormalAttackIcon = (type: keyof typeof normalAttackIconPaths | undefined): string | undefined =>
   type ? modules[normalAttackIconPaths[type]] : undefined;
+export const getTuneBreakIcon = (type: keyof typeof tuneBreakIconPaths | undefined): string | undefined =>
+  type ? modules[tuneBreakIconPaths[type]] : undefined;
 export const getChainNodeIcon = (characterId: string, nodeId: string): string | undefined => {
   const paths = characterChainIconPaths[characterId];
   return paths ? modules[paths[nodeId]] : undefined;

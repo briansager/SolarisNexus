@@ -3,7 +3,7 @@ import type { CharacterReference, ReferenceMode, ReferenceSkill } from '../refer
 import type { WeaponType } from '../weaponData';
 import type { SkillLevels, SkillTrackId, UnlockedForteNodes } from '../buildSettings';
 import { getTrackReference, scalingForLevel, skillTracks, skillPresentation } from '../buildSettings';
-import { getCharacterSkillIcon, getNormalAttackIcon } from '../characterReferenceAssets';
+import { getCharacterSkillIcon, getNormalAttackIcon, getTuneBreakIcon } from '../characterReferenceAssets';
 import { getForteStatIcon } from '../iconAssets';
 import { getForteStatNodeIds, resolveForteStatNode } from '../utils/forteStats';
 import SkillDetailsPanel from './SkillDetailsPanel';
@@ -37,7 +37,7 @@ function formatModeLabel(mode: ReferenceMode): string {
     .replace(/\b\w/g, ch => ch.toUpperCase());
 }
 
-type DetailTarget = SkillTrackId | 'other' | { skillId: string };
+type DetailTarget = SkillTrackId | 'other' | 'standard-tune-break' | { skillId: string };
 
 interface Props {
   embedded?: boolean;
@@ -81,12 +81,15 @@ export default function SkillBar({
   const trigger = useRef<HTMLButtonElement | null>(null);
   const panelId = useId();
   const titleId = useId();
-  const activeTrack = typeof active === 'string' && active !== 'other' ? active : undefined;
+  const activeTrack = typeof active === 'string' && active !== 'other' && active !== 'standard-tune-break' ? active : undefined;
   const secondaryId = active && typeof active === 'object' ? active.skillId : undefined;
+  const isStandardTuneBreak = active === 'standard-tune-break';
   const close = () => setActive(null);
   useEffect(() => { if (active === null) trigger.current?.focus(); }, [active]);
   const inspect = (button: HTMLButtonElement, target: DetailTarget) => { trigger.current = button; setActive(target); };
   const utilities = reference?.skills.filter(skill => skill.treeVisibility !== 'details-only' && (skill.category === 'Outro Skill' || skill.category === 'Tune Break')) ?? [];
+  const hasSpecificTuneBreak = utilities.some(skill => skill.category === 'Tune Break');
+  const standardTuneBreakIcon = getTuneBreakIcon(weaponType);
   const statNodeIds = getForteStatNodeIds(reference);
   const activeStatCount = statNodeIds.filter(id => Boolean(unlockedForteNodes[id])).length;
   const allStatNodesOn = statNodeIds.length > 0 && activeStatCount === statNodeIds.length;
@@ -196,7 +199,7 @@ export default function SkillBar({
           })}
         </div>
       </div>
-      {currentModeObj?.descriptions[0] && (
+      {currentModeObj?.descriptions?.[0] && (
         <p className="forte-mode-summary">{currentModeObj.descriptions[0]}</p>
       )}
     </div>
@@ -290,22 +293,54 @@ export default function SkillBar({
           </div>;
         })}
       </div>
-      {utilities.length > 0 && <div className="forte-utilities">{utilities.map(skill => {
-        const icon = getCharacterSkillIcon(characterId, skill.id);
-        const utilityGlyph = skill.category === 'Tune Break' ? 'TB' : 'OT';
-        return <div key={skill.id}><button type="button" className="tree-node circle utility-node" aria-label={`${skill.category} details`} aria-expanded={secondaryId === skill.id}
-          onClick={event => inspect(event.currentTarget, { skillId: skill.id })}><span className="node-face">{iconsVisible && icon ? <img src={icon} alt="" /> : <span className="forte-glyph-fallback" aria-hidden="true">{iconsVisible ? '?' : utilityGlyph}</span>}</span></button><span>{skill.category}</span></div>;
-      })}</div>}
+      {(utilities.length > 0 || !hasSpecificTuneBreak) && <div className="forte-utilities">
+        {utilities.map(skill => {
+          const icon = getCharacterSkillIcon(characterId, skill.id) ?? (skill.category === 'Tune Break' ? standardTuneBreakIcon : undefined);
+          const utilityGlyph = skill.category === 'Tune Break' ? 'TB' : 'OT';
+          return <div key={skill.id}><button type="button" className="tree-node circle utility-node" aria-label={`${skill.category} details`} aria-expanded={secondaryId === skill.id}
+            onClick={event => inspect(event.currentTarget, { skillId: skill.id })}><span className="node-face">{iconsVisible && icon ? <img src={icon} alt="" /> : <span className="forte-glyph-fallback" aria-hidden="true">{iconsVisible ? utilityGlyph : utilityGlyph}</span>}</span></button><span>{skill.category}</span></div>;
+        })}
+        {!hasSpecificTuneBreak && <div key="standard-tune-break">
+          <button
+            type="button"
+            className="tree-node circle utility-node"
+            aria-label="Standard Tune Break details"
+            aria-expanded={isStandardTuneBreak}
+            aria-controls={isStandardTuneBreak ? panelId : undefined}
+            title={`Standard Tune Break (${weaponType ?? 'Weapon'}): universal Off-Tune mechanic; no character-specific Tune Break kit published for ${characterName}.`}
+            onClick={event => inspect(event.currentTarget, 'standard-tune-break')}
+          >
+            <span className="node-face">
+              {iconsVisible && standardTuneBreakIcon
+                ? <img src={standardTuneBreakIcon} alt="" />
+                : <span className="forte-glyph-fallback" aria-hidden="true">TB</span>}
+            </span>
+          </button>
+          <span>Tune Break</span>
+        </div>}
+      </div>}
       <button type="button" className={`forte-reference ${focusStyle}`} onClick={event => inspect(event.currentTarget, 'other')} aria-expanded={active === 'other'}>Additional skill details</button>
     </div>
     <p role="status" className="sr-only">{notice}</p>
-    {active && <SkillDetailsPanel forceDialog={embedded} id={panelId} titleId={titleId} onClose={close} title={`${characterName} · ${activeTrack ? `${skillTracks.find(track => track.id === activeTrack)?.label} · Level ${levels[activeTrack]}` : 'Additional skills'}`}>
+    {active && <SkillDetailsPanel forceDialog={embedded} id={panelId} titleId={titleId} onClose={close} title={`${characterName} · ${isStandardTuneBreak ? 'Tune Break (Standard)' : activeTrack ? `${skillTracks.find(track => track.id === activeTrack)?.label} · Level ${levels[activeTrack]}` : 'Additional skills'}`}>
       <p className="my-3 text-xs text-slate-400">Toggle Forte stat-bonus nodes directly in the tree to include their bonuses in estimated build stats. Known inherent nodes open reference details.</p>
-      {characterId === 'hsin' && <p className="mb-3 text-xs text-slate-400">Hsin's inherent skills remain available below; their upper/lower positions and Tune Break data are not established in the supplied reference.</p>}
-      {characterId === 'galbrena' && <p className="mb-3 text-xs text-slate-400">Oathbound Hunt above Sin Feaster is a presentation choice; their order is unverified. No stat-node bonuses, unlock data or Galbrena-specific Tune Break were supplied.</p>}
-      {characterId === 'augusta' && <p className="mb-3 text-xs text-slate-400">Blazing Valor above Glory's Favor is supplied, unconfirmed ordering. Outro remains accessible in this details picker without an asserted tree position. No stat-node bonuses, unlock data or Augusta-specific Tune Break were supplied.</p>}
+      {characterId === 'hsin' && <p className="mb-3 text-xs text-slate-400">Hsin's inherent skills remain available below; their upper/lower positions and character-specific Tune Break data are not established in the supplied reference.</p>}
+      {characterId === 'galbrena' && <p className="mb-3 text-xs text-slate-400">Oathbound Hunt above Sin Feaster is a presentation choice; their order is unverified. No character-specific Tune Break was supplied.</p>}
+      {characterId === 'augusta' && <p className="mb-3 text-xs text-slate-400">Blazing Valor above Glory's Favor is supplied, unconfirmed ordering. No character-specific Tune Break was supplied.</p>}
       <p className="mb-3 text-xs text-slate-500">User-supplied reference. Form and mode previews do not change build settings. Skill levels do not affect scores.</p>
-      <SkillDetails key={`${characterId}-${activeTrack ?? secondaryId ?? 'other'}-${currentModeId ?? 'none'}`} characterId={characterId} reference={reference} track={activeTrack ?? 'other'} initialSkillId={secondaryId} initialMode={currentModeId} showIcons={iconsVisible} chainLevel={chainLevel} level={activeTrack ? levels[activeTrack] : undefined} />
+      {isStandardTuneBreak ? (
+        <div className="space-y-2 text-sm leading-relaxed text-slate-300">
+          <h4 className="mb-2 text-sm font-semibold">
+            {iconsVisible && standardTuneBreakIcon && <img src={standardTuneBreakIcon} alt="" className="mr-2 inline h-8 w-8 object-contain" />}
+            Tune Break (Standard)
+          </h4>
+          <p className="mb-2 text-xs text-slate-400">Category: Universal Tune Break{weaponType ? ` · ${weaponType}` : ''}</p>
+          <p>When a target's Off-Tune Level reaches maximum, they enter the Mistune state and the active Resonator can perform Tune Break to deal Tune Break DMG and end Mistune.</p>
+          <p className="text-xs text-slate-400">No character-specific Tune Break skill, multiplier, or Tune Shifting response is published for {characterName}.</p>
+        </div>
+      ) : (
+        <SkillDetails key={`${characterId}-${activeTrack ?? secondaryId ?? 'other'}-${currentModeId ?? 'none'}`} characterId={characterId} reference={reference} track={activeTrack ?? 'other'} initialSkillId={secondaryId} initialMode={currentModeId} showIcons={iconsVisible} chainLevel={chainLevel} level={activeTrack ? levels[activeTrack] : undefined} />
+      )}
     </SkillDetailsPanel>}
   </section>;
 }
