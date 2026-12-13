@@ -37,7 +37,7 @@ export default function ScoreDetails({ score, label, children }: Props) {
       const range = row.type && isSubstatType(row.type) ? substatRanges[row.type] : undefined;
       const unit = row.type && !['HP', 'ATK', 'DEF'].includes(row.type) ? '%' : '';
       return <li key={row.index}><strong>Row {row.index + 1}: {row.type ?? 'Unknown'} · {row.value === undefined ? 'Unknown' : String(row.value) + unit}</strong>
-        <p>Documented range: {range ? `${range.minimum}–${range.maximum}${unit}` : 'Unavailable'}. Range quality: {row.quality === null ? 'Unavailable' : scoreNumber(row.quality, 1) + '%'}.</p>
+        <p>Documented range: {range ? `${range.minimum}–${range.maximum}${unit}` : 'Unavailable'}. Range quality: {row.quality === null ? 'Unavailable' : scoreNumber(row.quality, 1) + '%'}{row.ceilingPercent !== null && row.ceilingPercent !== undefined ? ` · Ceiling: ${scoreNumber(row.ceilingPercent, 1)}%${row.rollTier ? ` (${row.rollTier})` : ''}` : ''}.</p>
         <p>Weight: {row.weight === null ? 'Not weighted' : scoreNumber(row.weight, 2)}. Normalized roll: {scoreNumber(row.normalizedRoll, 4)}. Contribution: {row.contribution === null ? 'Not scored' : scoreNumber(row.contribution, 3)}.</p>
         {row.valid && row.weight === null && <p>No supplied priority for this stat; no contribution assigned.</p>}
         {row.issues.length > 0 && <p className="score-issue">{row.issues.join('; ')}. Review through Edit substats.</p>}

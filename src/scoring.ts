@@ -13,6 +13,80 @@ export type ScoreGrade = 'SSS' | 'SS' | 'S' | 'A' | 'B';
 export type ScalingStat = 'ATK' | 'HP' | 'DEF';
 export type RoleArchetype = 'dps' | 'support-healer';
 export type MainStatFit = 'optimal' | 'acceptable' | 'mismatch' | 'unknown';
+export type SubstatRollTierLabel = 'Max' | 'High' | 'Mid' | 'Low';
+
+export interface SubstatRollSpec {
+  readonly min: number;
+  readonly max: number;
+  readonly steps: readonly number[];
+}
+
+export interface SubstatRollTier {
+  readonly label: SubstatRollTierLabel;
+  readonly ceilingRatio: number;
+  readonly ceilingPercent: number;
+  readonly nearestStep: number;
+  readonly stepIndex: number;
+  readonly stepCount: number;
+}
+
+/** Canonical 5-star Echo substat roll ceilings and discrete roll steps. */
+export const SUBSTAT_ROLL_TABLE: Readonly<Record<SubstatType, SubstatRollSpec>> = {
+  'Crit Rate': { min: 6.3, max: 10.5, steps: [6.3, 6.9, 7.5, 8.1, 8.7, 9.3, 9.9, 10.5] },
+  'Crit DMG': { min: 12.6, max: 21.0, steps: [12.6, 13.8, 15.0, 16.2, 17.4, 18.6, 19.8, 21.0] },
+  'ATK%': { min: 6.4, max: 11.6, steps: [6.4, 7.1, 7.9, 8.6, 9.4, 10.1, 10.9, 11.6] },
+  'HP%': { min: 6.4, max: 11.6, steps: [6.4, 7.1, 7.9, 8.6, 9.4, 10.1, 10.9, 11.6] },
+  'Basic Attack DMG Bonus': { min: 6.4, max: 11.6, steps: [6.4, 7.1, 7.9, 8.6, 9.4, 10.1, 10.9, 11.6] },
+  'Heavy Attack DMG Bonus': { min: 6.4, max: 11.6, steps: [6.4, 7.1, 7.9, 8.6, 9.4, 10.1, 10.9, 11.6] },
+  'Resonance Skill DMG Bonus': { min: 6.4, max: 11.6, steps: [6.4, 7.1, 7.9, 8.6, 9.4, 10.1, 10.9, 11.6] },
+  'Resonance Liberation DMG Bonus': { min: 6.4, max: 11.6, steps: [6.4, 7.1, 7.9, 8.6, 9.4, 10.1, 10.9, 11.6] },
+  'DEF%': { min: 8.1, max: 14.7, steps: [8.1, 9.0, 10.0, 10.9, 11.8, 12.8, 13.8, 14.7] },
+  'Energy Regen': { min: 6.8, max: 12.4, steps: [6.8, 7.6, 8.4, 9.2, 10.0, 10.8, 11.6, 12.4] },
+  HP: { min: 320, max: 580, steps: [320, 360, 390, 430, 470, 510, 540, 580] },
+  ATK: { min: 30, max: 70, steps: [30, 40, 50, 60, 70] },
+  DEF: { min: 40, max: 70, steps: [40, 50, 60, 70] },
+};
+
+/** Returns roll efficiency as a ratio against the documented ceiling (0–1), or null if out of range. */
+export function getSubstatCeilingRatio(type: SubstatType, value: number): number | null {
+  if (!Number.isFinite(value)) return null;
+  const spec = SUBSTAT_ROLL_TABLE[type];
+  if (!spec || value < spec.min - 1e-9 || value > spec.max + 1e-9) return null;
+  return Math.min(1, value / spec.max);
+}
+
+/** Classifies a valid substat roll into Max / High / Mid / Low against its discrete ceiling ladder. */
+export function getSubstatRollTier(type: SubstatType, value: number): SubstatRollTier | null {
+  const ceilingRatio = getSubstatCeilingRatio(type, value);
+  if (ceilingRatio === null) return null;
+  const spec = SUBSTAT_ROLL_TABLE[type];
+  let bestIdx = 0;
+  let bestDiff = Math.abs(value - spec.steps[0]);
+  for (let i = 1; i < spec.steps.length; i++) {
+    const diff = Math.abs(value - spec.steps[i]);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      bestIdx = i;
+    }
+  }
+  const ceilingPercent = Math.round(ceilingRatio * 1000) / 10;
+  const label: SubstatRollTierLabel =
+    ceilingPercent >= 98 || bestIdx === spec.steps.length - 1
+      ? 'Max'
+      : ceilingPercent >= 82
+        ? 'High'
+        : ceilingPercent >= 68
+          ? 'Mid'
+          : 'Low';
+  return {
+    label,
+    ceilingRatio,
+    ceilingPercent,
+    nearestStep: spec.steps[bestIdx],
+    stepIndex: bestIdx,
+    stepCount: spec.steps.length,
+  };
+}
 
 export type CombatRoleId =
   | 'main-damage-dealer'
@@ -91,6 +165,8 @@ export interface SubstatScoreRow {
   value?: number;
   quality: number | null;
   normalizedRoll: number | null;
+  ceilingPercent?: number | null;
+  rollTier?: SubstatRollTierLabel | null;
   rawWeight: number | null;
   weight: number | null;
   contribution: number | null;
@@ -194,16 +270,19 @@ const CHARACTER_SCORING_OVERRIDES: Readonly<Record<string, CharacterScoringOverr
   },
 
   // Energy-hungry / Concerto Efficiency Sub-DPS & supports
-  aalto: { energyHungry: 0.75 },
+  aalto: { energyHungry: 0.75, weightOverrides: { 'Basic Attack DMG Bonus': 0.6 } },
+  ciaccona: { energyHungry: 0.75, weightOverrides: { 'Resonance Liberation DMG Bonus': 0.55 } },
   lumi: { energyHungry: 0.75 },
   lynae: { energyHungry: 0.75 },
-  mortefi: { energyHungry: 0.75 },
+  mortefi: { energyHungry: 0.75, weightOverrides: { 'Resonance Liberation DMG Bonus': 0.65 } },
   roccia: { energyHungry: 0.75 },
-  sanhua: { energyHungry: 0.8 },
+  sanhua: { energyHungry: 0.8, weightOverrides: { 'Resonance Liberation DMG Bonus': 0.55, 'Resonance Skill DMG Bonus': 0.55 } },
   sigrika: { energyHungry: 0.75 },
-  yangyang: { energyHungry: 0.8 },
-  yinlin: { energyHungry: 0.75 },
+  yangyang: { energyHungry: 0.8, weightOverrides: { 'Resonance Liberation DMG Bonus': 0.6 } },
+  yinlin: { energyHungry: 0.75, weightOverrides: { 'Resonance Skill DMG Bonus': 0.65 } },
   zhezhi: { energyHungry: 0.75 },
+  'rover-m-spectro': { energyHungry: 0.75, weightOverrides: { 'Resonance Skill DMG Bonus': 0.6, 'Resonance Liberation DMG Bonus': 0.6 } },
+  'rover-f-spectro': { energyHungry: 0.75, weightOverrides: { 'Resonance Skill DMG Bonus': 0.6, 'Resonance Liberation DMG Bonus': 0.6 } },
 };
 
 /** Normalizes reference role strings into canonical IDs while excluding Outro amplification/buff roles from personal DMG types. */
@@ -332,14 +411,15 @@ export function resolveCharacterScoringProfile(character: CharacterScoringContex
   const roleIds = rawRoles.map(normalizeCombatRoleId);
   const override = character.id ? CHARACTER_SCORING_OVERRIDES[character.id] : undefined;
 
-  // Unresolved Rover base records (mainStat1: '-', weights: {}, no reference) and empty contexts remain unavailable.
+  // Unresolved Rover base records (mainStat1: '-') and upcoming TBD kits (mainStat1: 'TBD', weights: {}, no roles) remain unavailable.
+  const hasRealMainStat1 = Boolean(character.mainStat1 && character.mainStat1 !== '-' && character.mainStat1.toUpperCase() !== 'TBD');
   const hasAnyIdentity = Boolean(
     rawRoles.length > 0 ||
     override ||
     character.scalingStat ||
     character.archetype ||
-    (character.mainStat1 && character.mainStat1 !== '-') ||
-    (character.element && character.weights && Object.keys(character.weights).length > 0),
+    hasRealMainStat1 ||
+    (character.element && character.element.toUpperCase() !== 'TBD' && character.weights && Object.keys(character.weights).length > 0),
   );
   if (!hasAnyIdentity) {
     return scoringProfile(character.weights ?? {});
@@ -567,12 +647,15 @@ export function scoreEchoSubstats(
     const rawWeight = weight;
     if (issues.length) return { ...base, rawWeight, weight, issues };
     const normalizedRoll = Math.min(stat.value / substatRanges[type].maximum, 1);
+    const tierInfo = getSubstatRollTier(type, stat.value);
     const contribution = profile.available && weight !== null ? normalizedRoll * weight : null;
     const contributing = Boolean(profile.available && weight !== null && weight > 0);
     return {
       ...base,
       valid: true,
       normalizedRoll,
+      ceilingPercent: tierInfo?.ceilingPercent ?? null,
+      rollTier: tierInfo?.label ?? null,
       rawWeight,
       weight,
       quality: rollQuality(type, stat.value),

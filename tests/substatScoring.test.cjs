@@ -128,3 +128,51 @@ test('rendered Score details expose formula, Main Stat fit, coverage, source lin
  for(const text of ['Echo score','Main: Optimal','Partial / invalid','Score details for Echo slot 1','Known valid coverage: 0/5','6.3–10.5%','Below documented minimum','Edit substats',score.scoringVersion,'prydwen.gg','fandom.com','not probability'])assert(html.includes(text),text);
  const unavailable=renderToStaticMarkup(React.createElement(Card,{echo:echo([max('Crit Rate')]),index:0,character:{weights:{}},onChange:()=>{}}));assert(unavailable.includes('Scoring unavailable'));assert(unavailable.includes('100.0%'));assert(!unavailable.includes('NaN'));
 });
+
+test('SUBSTAT_ROLL_TABLE ceilings, roll tiers, role-accurate scoring, and TBD unavailable handling', () => {
+ assert.equal(score.SUBSTAT_ROLL_TABLE['Crit Rate'].max, 10.5);
+ assert.equal(score.SUBSTAT_ROLL_TABLE['Crit DMG'].max, 21.0);
+ assert.equal(score.SUBSTAT_ROLL_TABLE['ATK%'].max, 11.6);
+ assert.equal(score.SUBSTAT_ROLL_TABLE['Energy Regen'].max, 12.4);
+ assert.equal(score.SUBSTAT_ROLL_TABLE['DEF%'].max, 14.7);
+ assert.equal(score.SUBSTAT_ROLL_TABLE.HP.max, 580);
+ assert.equal(score.SUBSTAT_ROLL_TABLE.ATK.max, 70);
+ assert.equal(score.SUBSTAT_ROLL_TABLE.DEF.max, 70);
+
+ near(score.getSubstatCeilingRatio('Crit Rate', 10.5), 1);
+ near(score.getSubstatCeilingRatio('Crit DMG', 21.0), 1);
+ near(score.getSubstatCeilingRatio('ATK%', 11.6), 1);
+ near(score.getSubstatCeilingRatio('Energy Regen', 12.4), 1);
+
+ assert.equal(score.getSubstatRollTier('Crit Rate', 10.5).label, 'Max');
+ assert.equal(score.getSubstatRollTier('Crit Rate', 9.3).label, 'High');
+ assert.equal(score.getSubstatRollTier('Crit Rate', 7.5).label, 'Mid');
+ assert.equal(score.getSubstatRollTier('Crit Rate', 6.3).label, 'Low');
+
+ // Role-accurate profiles: Basic ATK DPS vs HP/ER Support vs DEF-scaler
+ const camellya = score.resolveCharacterScoringProfile(characterById('camellya'));
+ assert.equal(camellya.scalingStat, 'ATK');
+ assert(camellya.weights['Basic Attack DMG Bonus'] >= 0.65);
+
+ const shorekeeper = score.resolveCharacterScoringProfile(characterById('shorekeeper'));
+ assert.equal(shorekeeper.archetype, 'support-healer');
+ assert.equal(shorekeeper.scalingStat, 'HP');
+ assert.equal(shorekeeper.weights['Energy Regen'], 1.0);
+ const skEcho = { ...echo([{ type: 'Energy Regen', value: 12.4 }, { type: 'HP%', value: 11.6 }, { type: 'Crit DMG', value: 21.0 }, { type: 'HP', value: 580 }, { type: 'Crit Rate', value: 10.5 }]), cost: 4, mainStat: 'Healing Bonus' };
+ near(score.scoreEchoSubstats(skEcho, characterById('shorekeeper')).score, 100);
+
+ const taoqi = score.resolveCharacterScoringProfile(characterById('taoqi'));
+ assert.equal(taoqi.scalingStat, 'DEF');
+ assert(taoqi.weights['DEF%'] >= 0.75);
+
+ // Upcoming TBD characters remain Unavailable rather than receiving fabricated weights
+ for (const id of ['anna', 'luciel']) {
+  const c = characterById(id);
+  const p = score.resolveCharacterScoringProfile(c);
+  assert.equal(p.available, false, `${id} should be unavailable`);
+  const res = score.scoreEchoSubstats(echo([max('Crit Rate')]), c);
+  assert.equal(res.status, 'unavailable');
+  assert.equal(res.score, null);
+  assert.equal(score.getScoreTier(res.score).label, 'Unavailable');
+ }
+});
