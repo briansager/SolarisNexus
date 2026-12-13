@@ -99,6 +99,20 @@ export function slugifyCharacterName(name: string): string {
     .replace(/^-+|-+$/g, '') || 'resonator';
 }
 
+export interface BuildCardArtwork {
+  readonly portraitUrl: string;
+  readonly isFallbackSvg: boolean;
+  readonly monogram: string;
+}
+
+/** Resolves the verified local portrait/splash asset from src/assets/ with a deterministic fallback monogram. */
+export function resolveBuildCardArtwork(characterId: string, characterName: string): BuildCardArtwork {
+  const portraitUrl = getCharacterIcon(characterId);
+  const isFallbackSvg = portraitUrl.startsWith('data:image/svg+xml');
+  const monogram = (characterName.trim().charAt(0) || '?').toUpperCase();
+  return { portraitUrl, isFallbackSvg, monogram };
+}
+
 function loadImageSafe(src: string | undefined): Promise<HTMLImageElement | null> {
   if (!src || typeof Image === 'undefined') return Promise.resolve(null);
   return new Promise(resolve => {
@@ -332,6 +346,8 @@ export async function renderBuildCardCanvas(data: BuildCardExportData): Promise<
     };
   });
 
+  const artwork = resolveBuildCardArtwork(data.characterId, data.character.name);
+
   // Preload all referenced images in parallel before painting
   const [
     portraitImg,
@@ -341,7 +357,7 @@ export async function renderBuildCardCanvas(data: BuildCardExportData): Promise<
     buildGradeImg,
     ...echoImagesFlat
   ] = await Promise.all([
-    loadImageSafe(getCharacterIcon(data.characterId)),
+    artwork.isFallbackSvg ? Promise.resolve(null) : loadImageSafe(artwork.portraitUrl),
     loadImageSafe(getElementIcon(data.character.element)),
     loadImageSafe(weaponType ? getWeaponTypeIcon(weaponType) : undefined),
     loadImageSafe(data.weaponId ? getWeaponIcon(data.weaponId) : undefined),
@@ -393,13 +409,40 @@ export async function renderBuildCardCanvas(data: BuildCardExportData): Promise<
 
   fillRoundRect(ctx, leftX, topY, leftW, topH, 18, colors.panel, colors.borderStrong, 1.2);
 
+  // Atmospheric character splash/portrait backdrop inside the left identity panel
+  if (portraitImg) {
+    ctx.save();
+    roundRectPath(ctx, leftX + 1, topY + 1, leftW - 2, topH - 2, 17);
+    ctx.clip();
+    ctx.globalAlpha = isLight ? 0.16 : 0.24;
+    drawClippedImage(ctx, portraitImg, leftX, topY, leftW, Math.round(topH * 0.72), 0, 'cover');
+    ctx.globalAlpha = 1;
+    const splashFade = ctx.createLinearGradient(leftX, topY, leftX, topY + topH * 0.75);
+    splashFade.addColorStop(0, isLight ? 'rgba(255, 255, 255, 0.25)' : 'rgba(14, 23, 38, 0.22)');
+    splashFade.addColorStop(0.55, isLight ? 'rgba(255, 255, 255, 0.82)' : 'rgba(14, 23, 38, 0.78)');
+    splashFade.addColorStop(1, isLight ? 'rgba(255, 255, 255, 0.98)' : 'rgba(14, 23, 38, 0.96)');
+    ctx.fillStyle = splashFade;
+    ctx.fillRect(leftX, topY, leftW, topH);
+    ctx.restore();
+  }
+
   // Portrait frame
   const portraitSize = 152;
   const portraitX = leftX + 20;
   const portraitY = topY + 20;
   const rarityColor = data.character.rarity >= 5 ? '#e6c572' : '#b98df0';
   fillRoundRect(ctx, portraitX, portraitY, portraitSize, portraitSize, 16, colors.panelSub, rarityColor, 2.5);
-  drawClippedImage(ctx, portraitImg, portraitX + 3, portraitY + 3, portraitSize - 6, portraitSize - 6, 13, 'cover');
+  if (portraitImg) {
+    drawClippedImage(ctx, portraitImg, portraitX + 3, portraitY + 3, portraitSize - 6, portraitSize - 6, 13, 'cover');
+  } else {
+    ctx.save();
+    ctx.fillStyle = colors.muted;
+    ctx.font = `800 58px ${fontDisplay}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(artwork.monogram, portraitX + portraitSize / 2, portraitY + portraitSize / 2 + 2);
+    ctx.restore();
+  }
 
   // Character name & badges beside portrait
   const infoX = portraitX + portraitSize + 18;

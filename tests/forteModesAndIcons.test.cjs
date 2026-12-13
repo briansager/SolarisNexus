@@ -173,7 +173,7 @@ test('SkillBar renders dual-mode / Tune Shifting switcher and icon toggler clean
   }
 });
 
-test('filterCharacters supports Order of Appearance alongside Alphabetical sorting', () => {
+test('filterCharacters supports newest-first Order of Appearance alongside Alphabetical sorting', () => {
   const roverElements = { 'rover-m': 'Aero', 'rover-f': 'Spectro' };
   const alpha = filterCharacters('', 'All', roverElements, 'alphabetical');
   const byAppearance = filterCharacters('', 'All', roverElements, 'appearance');
@@ -181,12 +181,119 @@ test('filterCharacters supports Order of Appearance alongside Alphabetical sorti
   assert.equal(alpha.length, charactersData.length);
   assert.equal(byAppearance.length, charactersData.length);
   assert.equal(alpha[0].id, 'aemeath');
-  assert.equal(byAppearance[0].id, 'rover-m');
+  assert.equal(byAppearance[0].id, 'luciel');
 
   const idx = (list, id) => list.findIndex(row => row.id === id);
-  assert(idx(byAppearance, 'rover-m') < idx(byAppearance, 'jinhsi'));
-  assert(idx(byAppearance, 'jinhsi') < idx(byAppearance, 'carlotta'));
-  assert(idx(byAppearance, 'carlotta') < idx(byAppearance, 'lynae'));
-  assert(idx(byAppearance, 'lynae') < idx(byAppearance, 'anna'));
-  assert(idx(byAppearance, 'anna') < idx(byAppearance, 'luciel'));
+  assert(idx(byAppearance, 'luciel') < idx(byAppearance, 'anna'));
+  assert(idx(byAppearance, 'anna') < idx(byAppearance, 'lynae'));
+  assert(idx(byAppearance, 'lynae') < idx(byAppearance, 'carlotta'));
+  assert(idx(byAppearance, 'carlotta') < idx(byAppearance, 'jinhsi'));
+  assert(idx(byAppearance, 'jinhsi') < idx(byAppearance, 'rover-m'));
+});
+
+test('applyOfficialScan enables all 8 bonus Forte stat nodes by default without breaking manual toggling', () => {
+  const { applyOfficialScan, emptyOfficialScan } = load('officialBuildScan');
+  const { getForteStatNodeIds } = load('utils/forteStats');
+  const augusta = charactersData.find(row => row.id === 'augusta');
+  const expectedIds = getForteStatNodeIds(augusta.reference);
+  assert.equal(expectedIds.length, 8);
+
+  const before = {
+    version: 1,
+    lastCharacterId: 'augusta',
+    roverElements: { 'rover-m': 'Aero', 'rover-f': 'Aero' },
+    settings: settings.normalizeBuildSettings(undefined),
+    builds: {},
+  };
+  const scan = {
+    ...emptyOfficialScan(),
+    characterId: 'augusta',
+    observed: { characterLevel: 90 },
+  };
+  const after = applyOfficialScan(before, scan, []);
+  const unlocked = settings.getUnlockedForteNodes(after.settings, 'augusta');
+  assert.equal(expectedIds.filter(id => unlocked[id] === true).length, 8);
+
+  // Manual toggle outside scanner still works cleanly
+  const toggledOff = settings.toggleForteStatNode(after.settings, 'augusta', expectedIds[0], false);
+  assert.equal(settings.getUnlockedForteNodes(toggledOff, 'augusta')[expectedIds[0]], false);
+});
+
+test('Sonata icon lookup and color-aware matcher recognize Void Thunder without falling back to ?', () => {
+  const { getSonataIcon } = load('iconAssets');
+  const { extractSonataGlyph, matchSonataIcon } = load('sonataRecognition');
+
+  const vtIcon = getSonataIcon('void-thunder');
+  assert(vtIcon, 'void-thunder icon must resolve');
+  assert.equal(getSonataIcon('Void Thunder'), vtIcon);
+  assert.equal(getSonataIcon('void_thunder'), vtIcon);
+
+  // Build synthetic 64x64 colored-glyph discs (dark disc + violet lightning vs teal swirl vs gold crown)
+  const makeDisc = (drawGlyph) => {
+    const buf = new Uint8ClampedArray(64 * 64 * 4);
+    for (let y = 0; y < 64; y++) {
+      for (let x = 0; x < 64; x++) {
+        const dx = x - 31.5, dy = y - 31.5;
+        if (dx * dx + dy * dy > 27 * 27) continue;
+        const i = (y * 64 + x) * 4;
+        buf[i] = 22; buf[i + 1] = 24; buf[i + 2] = 32; buf[i + 3] = 255;
+        drawGlyph(x, y, buf, i);
+      }
+    }
+    return buf;
+  };
+
+  const voidThunderTpl = makeDisc((x, y, buf, i) => {
+    // Diagonal violet lightning bolt
+    if ((y >= 14 && y <= 34 && Math.abs(x - (38 - (y - 14) * 0.5)) <= 3) ||
+        (y >= 30 && y <= 50 && Math.abs(x - (34 - (y - 30) * 0.45)) <= 3)) {
+      buf[i] = 195; buf[i + 1] = 115; buf[i + 2] = 255; buf[i + 3] = 255;
+    }
+  });
+  const sierraGaleTpl = makeDisc((x, y, buf, i) => {
+    // Circular teal ring
+    const r = Math.hypot(x - 31.5, y - 31.5);
+    if (r >= 10 && r <= 16) {
+      buf[i] = 75; buf[i + 1] = 225; buf[i + 2] = 190; buf[i + 3] = 255;
+    }
+  });
+  const crownOfValorTpl = makeDisc((x, y, buf, i) => {
+    // Horizontal gold bar + spikes
+    if ((y >= 36 && y <= 44 && x >= 18 && x <= 46) || (y >= 20 && y <= 36 && (Math.abs(x - 22) <= 2 || Math.abs(x - 32) <= 2 || Math.abs(x - 42) <= 2))) {
+      buf[i] = 245; buf[i + 1] = 200; buf[i + 2] = 95; buf[i + 3] = 255;
+    }
+  });
+
+  // Slightly JPEG-darkened Void Thunder crop from a Discord card
+  const scannedVoidThunder = new Uint8ClampedArray(voidThunderTpl.length);
+  for (let i = 0; i < voidThunderTpl.length; i += 4) {
+    scannedVoidThunder[i] = Math.round(voidThunderTpl[i] * 0.88);
+    scannedVoidThunder[i + 1] = Math.round(voidThunderTpl[i + 1] * 0.88);
+    scannedVoidThunder[i + 2] = Math.round(voidThunderTpl[i + 2] * 0.88);
+    scannedVoidThunder[i + 3] = voidThunderTpl[i + 3];
+  }
+
+  assert(extractSonataGlyph(scannedVoidThunder).some(v => v === 1), 'colored Void Thunder glyph must extract foreground pixels');
+  const matched = matchSonataIcon(
+    scannedVoidThunder,
+    [
+      { id: 'void-thunder', pixels: voidThunderTpl },
+      { id: 'sierra-gale', pixels: sierraGaleTpl },
+      { id: 'crown-of-valor', pixels: crownOfValorTpl },
+    ],
+    ['void-thunder', 'sierra-gale', 'crown-of-valor'],
+  );
+  assert.equal(matched, 'void-thunder');
+});
+
+test('exportBuildCard resolves verified local portrait artwork with graceful monogram fallback', () => {
+  const { resolveBuildCardArtwork } = load('utils/exportBuildCard');
+  const augustaArt = resolveBuildCardArtwork('augusta', 'Augusta');
+  assert.equal(augustaArt.isFallbackSvg, false);
+  assert.equal(augustaArt.monogram, 'A');
+  assert(augustaArt.portraitUrl.includes('augusta-icon'));
+
+  const missingArt = resolveBuildCardArtwork('unreleased-placeholder', 'Zephyr');
+  assert.equal(missingArt.isFallbackSvg, true);
+  assert.equal(missingArt.monogram, 'Z');
 });

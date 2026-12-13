@@ -11,37 +11,38 @@ export const rosterElement = (character: Character, roverElements: Readonly<Reco
 export type RosterSortMode = 'alphabetical' | 'appearance';
 
 /**
- * Chronological order of appearance / release across Wuthering Waves versions
- * (1.0 launch -> 1.x -> 2.x -> 3.x -> upcoming). Unlisted IDs sort deterministically after listed ones.
+ * Reverse-chronological order of appearance / banner release across Wuthering Waves versions
+ * (newest first: upcoming & 3.x -> 2.x -> 1.x -> 1.0 launch). Unlisted IDs sort deterministically after listed ones.
  */
 export const APPEARANCE_ORDER: readonly string[] = [
-  // 1.0 Launch
-  'rover-m', 'rover-f',
-  'yangyang', 'chixia', 'baizhi', 'sanhua', 'aalto', 'danjin', 'mortefi', 'taoqi', 'yuanwu',
-  'calcharo', 'encore', 'jianxin', 'lingyang', 'verina',
-  'jiyan', 'yinlin',
-  // 1.1 – 1.4
-  'jinhsi', 'changli',
-  'zhezhi', 'xiangli-yao',
-  'shorekeeper', 'youhu',
-  'camellya', 'lumi',
+  // Upcoming & 3.3+
+  'luciel', 'anna',
+  'rebecca', 'lucy', 'lily', 'suoming', 'suisui', 'qingxiao',
+  'yangyang-xuanling', 'jingran', 'hsin', 'lucilla', 'hiyuki',
+  // 3.0 – 3.2
+  'denia', 'sigrika',
+  'luuk-herssen', 'aemeath',
+  'mornye', 'lynae',
   // 2.0 – 2.8
-  'carlotta', 'roccia',
-  'phoebe', 'brant',
-  'cantarella',
-  'zani', 'ciaccona',
-  'cartethyia', 'lupa',
+  'buling', 'chisa',
+  'qiuyuan', 'galbrena',
+  'iuno', 'augusta',
   'phrolova',
-  'augusta', 'iuno',
-  'galbrena', 'qiuyuan',
-  'chisa', 'buling',
-  // 3.0+ & Upcoming
-  'lynae', 'mornye',
-  'aemeath', 'luuk-herssen',
-  'sigrika', 'denia',
-  'hiyuki', 'lucilla', 'hsin', 'jingran', 'yangyang-xuanling',
-  'qingxiao', 'suisui', 'suoming', 'lily', 'lucy', 'rebecca',
-  'anna', 'luciel',
+  'lupa', 'cartethyia',
+  'ciaccona', 'zani',
+  'cantarella',
+  'brant', 'phoebe',
+  'roccia', 'carlotta',
+  // 1.1 – 1.4
+  'lumi', 'camellya',
+  'youhu', 'shorekeeper',
+  'xiangli-yao', 'zhezhi',
+  'changli', 'jinhsi',
+  // 1.0 Launch
+  'yinlin', 'jiyan',
+  'verina', 'lingyang', 'jianxin', 'encore', 'calcharo',
+  'yuanwu', 'taoqi', 'mortefi', 'danjin', 'aalto', 'sanhua', 'baizhi', 'chixia', 'yangyang',
+  'rover-m', 'rover-f',
 ];
 
 const appearanceIndexMap = new Map<string, number>(APPEARANCE_ORDER.map((id, index) => [id, index]));

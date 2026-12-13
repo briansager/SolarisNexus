@@ -1,4 +1,5 @@
 import { artworkCorrelation, confidentImageMatch } from './scannerImageMath';
+import { matchSonataIcon } from './sonataRecognition';
 import Tesseract from 'tesseract.js';
 import workerPath from 'tesseract.js/dist/worker.min.js?url';
 import { echoDatabase } from './echoData';
@@ -39,36 +40,8 @@ function whiteGlyph(data: Uint8ClampedArray): Uint8Array {
   }
   return signature(ink, false);
 }
-function sonataTemplateGlyph(data: Uint8ClampedArray): Uint8Array {
-  // Some official Sonata icons (e.g. Eternal Radiance, Windward Pilgrimage) have dark glyphs on a white disc.
-  let brightInterior = 0, darkInterior = 0;
-  for (let i = 0; i < data.length; i += 4) {
-    const x = (i / 4) % 64 - 31.5, y = Math.floor(i / 4 / 64) - 31.5;
-    if (x * x + y * y > 24 * 24 || data[i + 3] <= 100) continue;
-    const minC = Math.min(data[i], data[i + 1], data[i + 2]);
-    const maxC = Math.max(data[i], data[i + 1], data[i + 2]);
-    if (minC > 200 && maxC - minC < 60) brightInterior++;
-    else if (maxC < 75) darkInterior++;
-  }
-  if (brightInterior > darkInterior * 1.5 && darkInterior > 40) {
-    const ink = new Uint8ClampedArray(data.length);
-    for (let i = 0; i < data.length; i += 4) {
-      const x = (i / 4) % 64 - 31.5, y = Math.floor(i / 4 / 64) - 31.5;
-      if (x * x + y * y <= 24 * 24 && data[i + 3] > 100 && Math.max(data[i], data[i + 1], data[i + 2]) < 95) {
-        ink[i] = ink[i + 1] = ink[i + 2] = ink[i + 3] = 255;
-      }
-    }
-    return signature(ink, false);
-  }
-  return whiteGlyph(data);
-}
 function matchSonata(source: Uint8ClampedArray, templates: readonly Template[], allowedSetIds?: readonly string[]): string | undefined {
-  if (allowedSetIds?.length === 1) return allowedSetIds[0];
-  const pool = allowedSetIds?.length ? templates.filter(row => allowedSetIds.includes(row.id)) : templates;
-  if (!pool.length) return undefined;
-  const glyph = whiteGlyph(source);
-  const scores = pool.map(row => ({ id: row.id, score: .8 * shapeSimilarity(glyph, sonataTemplateGlyph(row.pixels)) + .2 * Math.max(0, artworkCorrelation(source, row.pixels)) })).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
-  return confidentImageMatch(scores, .55, .05) ?? rankedArtwork(source, pool, undefined, .6, .08);
+  return matchSonataIcon(source, templates, allowedSetIds);
 }
 /** Find the visible gold level badge without depending on the character name's width. */
 function characterLevelBadge(image: HTMLImageElement): Rect | undefined {

@@ -241,7 +241,18 @@ export const getForteStatIcon = (value: string | null | undefined): string | und
 };
 
 export const getEchoIcon = (echoId: string): string | undefined => echoAssets.urls[echoId];
-export const getSonataIcon = (setId: string): string | undefined => sonataAssets.urls[setId];
+export const getSonataIcon = (setId: string): string | undefined => {
+  if (!setId) return undefined;
+  const direct = sonataAssets.urls[setId];
+  if (direct) return direct;
+  const normalized = setId
+    .trim()
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return sonataAssets.urls[normalized];
+};
 
 if (import.meta.env.DEV) {
   for (const [kind, index] of [['Echo', echoAssets], ['Sonata', sonataAssets]] as const) {

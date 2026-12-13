@@ -1,11 +1,13 @@
 import { validateWeaponObservation, isWeaponObservationCompatible } from './weaponProgression';
 import { charactersData } from './data';
+import { roverVariants } from './roverData';
 import { weaponCatalog } from './weaponData';
 import { echoDatabase } from './echoData';
 import { isSelectableCharacterId, roverElementOrder } from './characterRoster';
 import { baseCharacterId } from './characterIdentity';
 import { characterWeaponType, compatibleWeaponId } from './weaponSelection';
-import { updateChainLevel, updateSkillLevel, skillTracks, normalizeBuildSettings, selectBuildWeapon, updateWeaponRank } from './buildSettings';
+import { updateChainLevel, updateSkillLevel, setAllForteStatNodes, skillTracks, normalizeBuildSettings, selectBuildWeapon, updateWeaponRank } from './buildSettings';
+import { getForteStatNodeIds } from './utils/forteStats';
 import type { SkillTrackId } from './buildSettings';
 import type { BuildLibrary } from './buildStorage';
 import { allEchoStats, isAmount, isEchoStat, mainStatOptions, secondaryMainStat } from './echoModel';
@@ -69,6 +71,15 @@ export function correctedCardEcho(echo: Echo, index: number): CardEcho {
 export function hasUsableOfficialScan(scan: OfficialBuildScan): boolean {
   return weaponCatalog.some(row => row.id === scan.weaponId) || Object.values(scan.skills).some(value => Number.isInteger(value) && value! >= 1 && value! <= 10) || (Number.isInteger(scan.chainLevel) && scan.chainLevel! >= 0 && scan.chainLevel! <= 6) || (Number.isInteger(scan.observed.characterLevel) && scan.observed.characterLevel! >= 1 && scan.observed.characterLevel! <= 90) || scan.echoes.some(row => !row.skip && Number.isInteger(row.index) && row.index >= 0 && row.index < 5 && echoDatabase.some(echo => echo.id === row.echoId));
 }
+function resolveCharacterReference(id: string) {
+  const rover = id.match(/^(rover-[mf])-(.+)$/);
+  if (rover) {
+    const element = roverElementOrder.find(value => value.toLowerCase() === rover[2]);
+    return element ? roverVariants[rover[1]]?.[element]?.reference : undefined;
+  }
+  return charactersData.find(row => row.id === id)?.reference;
+}
+
 /** Produces one complete snapshot; unrecognized data never crosses into another Echo identity. */
 export function applyOfficialScan(library: BuildLibrary, scan: OfficialBuildScan, fallback: readonly Echo[]): BuildLibrary {
   if (!isSelectableCharacterId(scan.characterId) || !hasUsableOfficialScan(scan)) throw new Error('Choose a character and recognize or enter at least one usable field.');
@@ -108,6 +119,8 @@ export function applyOfficialScan(library: BuildLibrary, scan: OfficialBuildScan
     if (Number.isInteger(value) && value! >= 1 && value! <= 10) settings = updateSkillLevel(settings, id, track.id, value!);
   }
   if (Number.isInteger(scan.chainLevel) && scan.chainLevel! >= 0 && scan.chainLevel! <= 6) settings = updateChainLevel(settings, id, scan.chainLevel);
+  const statNodeIds = getForteStatNodeIds(resolveCharacterReference(id));
+  if (statNodeIds.length > 0) settings = setAllForteStatNodes(settings, id, statNodeIds, true);
   settings = { ...settings, weapon: previous?.weapon ?? null };
   if (scan.weaponId) {
     const character = charactersData.find(row => row.id === baseCharacterId(id));
