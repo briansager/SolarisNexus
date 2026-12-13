@@ -1,5 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const load = require('./helpers/loadSource.cjs')();
@@ -24,11 +26,19 @@ test('all 61 published kits render Outro Skill and Tune Break (8 specific + 53 s
   ];
   assert.equal(all.length, 61);
 
+  // Verify Vite's import.meta.glob literally includes the shared tune breaks directory
+  const assetsSource = fs.readFileSync(path.join(__dirname, '../src/characterReferenceAssets.ts'), 'utf8');
+  assert(
+    assetsSource.includes("'./assets/characters/tune breaks/*.{png,webp,jpg,jpeg}'"),
+    'characterReferenceAssets.ts import.meta.glob must include ./assets/characters/tune breaks/',
+  );
+
   for (const prelimId of ['anna', 'luciel']) {
     const c = charactersData.find(row => row.id === prelimId);
     assert(c, `Missing preliminary character ${prelimId}`);
     assert.equal(c.reference.checkpoints.length, 0);
     assert(c.reference.provenance.unresolved.length > 0);
+    assert.equal(c.reference.nodes.filter(n => n.kind === 'stat').length, 8);
     const html = renderToStaticMarkup(
       React.createElement(SkillBar, {
         embedded: true,
@@ -41,7 +51,11 @@ test('all 61 published kits render Outro Skill and Tune Break (8 specific + 53 s
         onLevelChange: () => {},
       }),
     );
+    assert(html.includes('Stat nodes 0/8'), `${c.id} should render 8 Forte stat nodes`);
     assert(html.includes('Standard Tune Break details'), `${c.id} should render Standard Tune Break utility node`);
+    if (prelimId === 'anna') {
+      assert(html.includes('Skill_Tune_Break_Rectifier.png'), 'Anna should render her Rectifier Tune Break PNG');
+    }
   }
 
   for (const weaponType of ['Broadblade', 'Pistols', 'Rectifier', 'Sword']) {

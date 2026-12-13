@@ -1051,6 +1051,7 @@ export const yangyangXuanlingChainIconPaths: Readonly<Record<string, string>> = 
 const modules = import.meta.glob<string>([
   './assets/characters/{5star,4star}/**/*.{png,webp,jpg,jpeg}',
   './assets/characters/normal attacks/*.{png,webp,jpg,jpeg}',
+  './assets/characters/tune breaks/*.{png,webp,jpg,jpeg}',
 ], { eager: true, import: 'default' });
 const characterSkillIconMaps: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   aalto: aaltoSkillIconPaths,
