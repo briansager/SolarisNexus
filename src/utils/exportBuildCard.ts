@@ -1,4 +1,5 @@
 import { getCharacterIcon, getElementIcon } from '../characterAssets';
+import { getCharacterSplash } from '../characterSplashAssets';
 import { secondaryMainStat, statLabel, statValue } from '../echoModel';
 import { echoDatabase } from '../echoData';
 import { getEchoIcon, getScoreGradeIcon, getSonataIcon } from '../iconAssets';
@@ -155,17 +156,20 @@ export function slugifyCharacterName(name: string): string {
 }
 
 export interface BuildCardArtwork {
+  readonly splashUrl: string | undefined;
   readonly portraitUrl: string;
+  readonly hasSplash: boolean;
   readonly isFallbackSvg: boolean;
   readonly monogram: string;
 }
 
-/** Resolves the verified local portrait/splash asset from src/assets/ with a deterministic fallback monogram. */
+/** Resolves the verified local splash artwork first, falling back to portrait/monogram when absent. */
 export function resolveBuildCardArtwork(characterId: string, characterName: string): BuildCardArtwork {
+  const splashUrl = getCharacterSplash(characterId);
   const portraitUrl = getCharacterIcon(characterId);
   const isFallbackSvg = portraitUrl.startsWith('data:image/svg+xml');
   const monogram = (characterName.trim().charAt(0) || '?').toUpperCase();
-  return { portraitUrl, isFallbackSvg, monogram };
+  return { splashUrl, portraitUrl, hasSplash: Boolean(splashUrl), isFallbackSvg, monogram };
 }
 
 function loadImageSafe(src: string | undefined): Promise<HTMLImageElement | null> {
@@ -405,6 +409,7 @@ export async function renderBuildCardCanvas(data: BuildCardExportData): Promise<
 
   // Preload all referenced images in parallel before painting
   const [
+    splashImg,
     portraitImg,
     elementImg,
     weaponTypeImg,
@@ -412,6 +417,7 @@ export async function renderBuildCardCanvas(data: BuildCardExportData): Promise<
     buildGradeImg,
     ...echoImagesFlat
   ] = await Promise.all([
+    artwork.splashUrl ? loadImageSafe(artwork.splashUrl) : Promise.resolve(null),
     artwork.isFallbackSvg ? Promise.resolve(null) : loadImageSafe(artwork.portraitUrl),
     loadImageSafe(getElementIcon(data.character.element)),
     loadImageSafe(weaponType ? getWeaponTypeIcon(weaponType) : undefined),
@@ -464,19 +470,50 @@ export async function renderBuildCardCanvas(data: BuildCardExportData): Promise<
 
   fillRoundRect(ctx, leftX, topY, leftW, topH, 18, colors.panel, colors.borderStrong, 1.2);
 
-  // Atmospheric character splash/portrait backdrop inside the left identity panel
-  if (portraitImg) {
+  // Full-bleed character splash art (primary) or portrait backdrop inside the left identity panel
+  const heroArtImg = splashImg ?? portraitImg;
+  if (heroArtImg) {
     ctx.save();
     roundRectPath(ctx, leftX + 1, topY + 1, leftW - 2, topH - 2, 17);
     ctx.clip();
-    ctx.globalAlpha = isLight ? 0.16 : 0.24;
-    drawClippedImage(ctx, portraitImg, leftX, topY, leftW, Math.round(topH * 0.72), 0, 'cover');
+    const isFullSplash = Boolean(splashImg);
+    ctx.globalAlpha = isFullSplash ? (isLight ? 0.36 : 0.68) : (isLight ? 0.16 : 0.24);
+    const artH = isFullSplash ? topH : Math.round(topH * 0.72);
+    // Cover-crop biased slightly upward (22%) so character faces/upper bodies sit cleanly above the weapon card
+    const imgRatio = heroArtImg.naturalWidth / heroArtImg.naturalHeight;
+    const boxRatio = leftW / artH;
+    let sx = 0, sy = 0, sw = heroArtImg.naturalWidth, sh = heroArtImg.naturalHeight;
+    if (imgRatio > boxRatio) {
+      sw = heroArtImg.naturalHeight * boxRatio;
+      sx = (heroArtImg.naturalWidth - sw) / 2;
+    } else {
+      sh = heroArtImg.naturalWidth / boxRatio;
+      sy = (heroArtImg.naturalHeight - sh) * (isFullSplash ? 0.22 : 0.5);
+    }
+    ctx.drawImage(heroArtImg, sx, sy, sw, sh, leftX, topY, leftW, artH);
     ctx.globalAlpha = 1;
-    const splashFade = ctx.createLinearGradient(leftX, topY, leftX, topY + topH * 0.75);
-    splashFade.addColorStop(0, isLight ? 'rgba(255, 255, 255, 0.25)' : 'rgba(14, 23, 38, 0.22)');
-    splashFade.addColorStop(0.55, isLight ? 'rgba(255, 255, 255, 0.82)' : 'rgba(14, 23, 38, 0.78)');
-    splashFade.addColorStop(1, isLight ? 'rgba(255, 255, 255, 0.98)' : 'rgba(14, 23, 38, 0.96)');
+
+    // Soft vertical + edge gradient blend into the character's palette for crisp text contrast
+    const splashFade = ctx.createLinearGradient(leftX, topY, leftX, topY + topH);
+    if (isLight) {
+      splashFade.addColorStop(0, 'rgba(255, 255, 255, 0.32)');
+      splashFade.addColorStop(0.45, 'rgba(255, 255, 255, 0.72)');
+      splashFade.addColorStop(0.75, 'rgba(255, 255, 255, 0.93)');
+      splashFade.addColorStop(1, 'rgba(255, 255, 255, 0.98)');
+    } else {
+      splashFade.addColorStop(0, 'rgba(10, 14, 24, 0.28)');
+      splashFade.addColorStop(0.45, 'rgba(10, 14, 24, 0.56)');
+      splashFade.addColorStop(0.74, 'rgba(10, 14, 24, 0.88)');
+      splashFade.addColorStop(1, 'rgba(10, 14, 24, 0.96)');
+    }
     ctx.fillStyle = splashFade;
+    ctx.fillRect(leftX, topY, leftW, topH);
+
+    // Subtle character-palette atmospheric rim tint along top-left
+    const rimGrad = ctx.createRadialGradient(leftX + 90, topY + 70, 10, leftX + 90, topY + 70, 260);
+    rimGrad.addColorStop(0, palette.tint);
+    rimGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rimGrad;
     ctx.fillRect(leftX, topY, leftW, topH);
     ctx.restore();
   }

@@ -28,6 +28,7 @@ const SLIM_REMOVE_DIRS = [
   'src/assets/gameicons',
   'src/assets/roles',
   'src/assets/forte',
+  'src/assets/splashes',
   'public/assets/aistudio',
 ];
 

@@ -140,3 +140,30 @@ test('exportBuildCard provides character-specific palettes, Echo CV, and active 
   assert.equal(sets[1].id, 'void-thunder');
   assert.equal(sets[1].pieces, 2);
 });
+
+test('getCharacterSplash resolves all 31 official splashes, aliases, and splash-first fallback in exportBuildCard', () => {
+  const splashAssets = load('characterSplashAssets');
+  assert.equal(splashAssets.availableSplashIds.length, 31);
+
+  for (const id of ['aemeath', 'anna', 'augusta', 'brant', 'camellya', 'carlotta', 'cartethyia', 'denia', 'hiyuki', 'hsin', 'luciel', 'mornye', 'shorekeeper', 'yangyang-xuanling', 'zani']) {
+    assert(splashAssets.getCharacterSplash(id), `Expected splash for ${id}`);
+  }
+
+  // Alias resolution for luciel / lucielle / lucille
+  assert.equal(splashAssets.getCharacterSplash('luciel'), splashAssets.getCharacterSplash('lucielle'));
+  assert.equal(splashAssets.getCharacterSplash('luciel'), splashAssets.getCharacterSplash('lucille'));
+
+  // Rover virtual form IDs resolve safely without throwing
+  assert.equal(splashAssets.getCharacterSplash('rover-m-aero'), undefined);
+  assert.equal(splashAssets.getCharacterSplash('rover-f-havoc'), undefined);
+
+  // exportBuildCard prefers splash when present, falls back to portrait otherwise
+  const augustaArt = exportCard.resolveBuildCardArtwork('augusta', 'Augusta');
+  assert.equal(augustaArt.hasSplash, true);
+  assert(augustaArt.splashUrl.includes('splashes'));
+
+  const changliArt = exportCard.resolveBuildCardArtwork('changli', 'Changli');
+  assert.equal(changliArt.hasSplash, false);
+  assert.equal(changliArt.isFallbackSvg, false);
+  assert(changliArt.portraitUrl.includes('changli-icon'));
+});
