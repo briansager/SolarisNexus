@@ -46,7 +46,7 @@ export interface ReferenceAction {
   readonly name: string;
   readonly form?: 'Answering' | 'Illumining' | 'Aemeath' | 'Mech' | 'Threshold State' | 'Demon Hypostasis';
   readonly state?: 'Mechanism Dominion' | 'Sworn Allegiance';
-  readonly mode?: 'Unison' | 'Electro Flare' | 'Tune Rupture' | 'Fusion Burst';
+  readonly mode?: string;
   readonly scalingBase?: 'Tune AMP';
   readonly sourceNotes?: readonly string[];
   /** Absent means not explicitly established by supplied wording. Never infer from track. */
@@ -72,7 +72,8 @@ export interface ReferenceSkill {
   readonly treeVisibility?: 'details-only';
 }
 export interface ReferenceMode {
-  readonly id: 'Unison' | 'Electro Flare' | 'Tune Rupture' | 'Fusion Burst';
+  readonly id: string;
+  readonly label?: string;
   readonly descriptions: readonly string[];
 }
 export type SkillTreeNode =

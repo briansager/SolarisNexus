@@ -59,7 +59,22 @@ export const lynaeReference = {
     'Polychrome Leap, True Color (max 3), & Visual Impact: with sufficient Lumiflow, press Jump to cast Polychrome Leap (consumes Lumiflow, grants 1 True Color, inflicts Photochromic Flux). At 3 True Color, cast Polychrome Leap then Normal Attack for Visual Impact (grants team bonus alongside Resonance Liberation Prismatic Overblast).',
     'Dual Resonance Modes: Lynae can switch between Resonance Mode - Tune Rupture and Resonance Mode - Tune Strain to inflict Tune Rupture - Shifting or Tune Strain - Shifting on targets.'
   ],
-  modes: [],
+  modes: [
+    {
+      id: 'Tune Rupture',
+      descriptions: [
+        'Resonance Mode - Tune Rupture: Lynae can inflict Tune Rupture - Shifting and respond to Tune Rupture - Interfered.',
+        'When any Resonator in the team deals Tune Break DMG and inflicts Tune Rupture - Interfered, Lynae casts Tune Rupture Response - Spectral Analysis (up to once every 8s per target).'
+      ]
+    },
+    {
+      id: 'Tune Strain',
+      descriptions: [
+        'Resonance Mode - Tune Strain: Lynae can inflict Tune Strain - Shifting and respond to Tune Strain - Interfered.',
+        "For each stack of Tune Strain - Interfered on the target, each point of Lynae's Tune Break Boost increases her total DMG against that target by 0.12%. When Lynae is in the team, the target's max stack limit of Tune Strain - Interfered is increased by 1."
+      ]
+    }
+  ],
   skills: [
     {
       id: 'chroma-drift',
@@ -155,6 +170,18 @@ export const lynaeReference = {
       name: '"Adaptive Optics: Everyday Applications"',
       actions: [],
       descriptions: ['Truncated on wiki fetch; see provenance.unresolved.']
+    },
+    {
+      id: 'spectral-analysis',
+      category: 'Tune Break',
+      name: 'Spectral Analysis',
+      actions: [],
+      descriptions: [
+        'Lynae can inflict Tune Rupture - Shifting or Tune Strain - Shifting and respond to Tune Rupture - Interfered and Tune Strain - Interfered.',
+        'Responding to Tune Rupture - Interfered: when any Resonator in the team deals Tune Break DMG and inflicts Tune Rupture - Interfered, Lynae casts Tune Rupture Response - Spectral Analysis (up to once every 8s per target).',
+        "Responding to Tune Strain - Interfered: for each stack on the target, each point of Lynae's Tune Break Boost increases her total DMG against that target by 0.12%, and increases the target's max Tune Strain - Interfered stack limit by 1.",
+        "When the target's Off-Tune Level is full, Lynae can cast Tune Break on the target."
+      ]
     }
   ],
   nodes: [

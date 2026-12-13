@@ -17,6 +17,7 @@ export interface BuildSettings {
   readonly chainLevels: Readonly<Record<string, number>>;
   readonly skillLevels: Readonly<Record<string, SkillLevels>>;
   readonly unlockedForteNodes: Readonly<Record<string, UnlockedForteNodes>>;
+  readonly activeModes?: Readonly<Record<string, string>>;
   readonly weapon: { readonly weaponId: string; readonly rank: number | null } | null;
 }
 
@@ -63,12 +64,21 @@ export function normalizeBuildSettings(value: unknown): BuildSettings {
       if (safeKey(id)) unlockedForteNodes[id] = normalizeUnlockedForteNodes(nodes);
     }
   }
+  const activeModes: Record<string, string> = Object.create(null);
+  if (isRecord(record.activeModes)) {
+    for (const [id, mode] of Object.entries(record.activeModes)) {
+      if (safeKey(id) && typeof mode === 'string' && mode.trim().length > 0 && mode.length <= 64) {
+        activeModes[id] = mode.trim();
+      }
+    }
+  }
   const selected = isRecord(record.weapon) ? record.weapon : {};
   const weaponId = compatibleWeaponId(selected.weaponId, undefined);
   return {
     skillLevels,
     chainLevels,
     unlockedForteNodes,
+    activeModes,
     weapon: weaponId ? { weaponId, rank: selected.rank === null ? null : normalizeWeaponRank(selected.rank) } : null,
   };
 }
@@ -167,3 +177,31 @@ export function skillPresentation(reference: CharacterReference | undefined, ski
 }
 
 export const activeChainSequences = (level: unknown): number[] => Array.from({ length: normalizeChainLevel(level) }, (_, i) => i + 1);
+
+export function getActiveMode(
+  settings: BuildSettings,
+  characterId: string,
+  reference?: CharacterReference,
+): string | null {
+  const modes = reference?.modes ?? [];
+  if (modes.length === 0) return null;
+  const saved = settings.activeModes?.[characterId];
+  if (saved && modes.some(mode => mode.id === saved)) return saved;
+  return modes[0].id;
+}
+
+export function updateActiveMode(
+  settings: BuildSettings,
+  characterId: string,
+  modeId: string,
+): BuildSettings {
+  const trimmed = modeId.trim();
+  if (!safeKey(characterId) || !trimmed || trimmed.length > 64) return settings;
+  return {
+    ...settings,
+    activeModes: {
+      ...settings.activeModes,
+      [characterId]: trimmed,
+    },
+  };
+}

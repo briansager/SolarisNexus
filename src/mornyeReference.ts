@@ -57,7 +57,20 @@ export const mornyeReference = {
     'Aerial Mobility & Recovery: in Wide Field Observation Mode, moving consumes STA (STA cannot regenerate); directional Dodge flies at speed (up to 10s or until STA depletes); pressing Dodge when hit/launched immediately recovers (counts as a successful Dodge, up to 3 times per mode).',
     'DEF-Scaling Healing & Parry: Resonance Skill Expectation Error heals the team (scaling with DEF) and enters a Parry state (100% DMG reduction); being hit triggers Optimal Solution (Stagnates nearby targets, deals Fusion DMG, reduces Expectation Error CD by 2s).'
   ],
-  modes: [],
+  modes: [
+    {
+      id: 'Ground State',
+      descriptions: [
+        'Default combat stance: 4-stage Ground State Calibration combo and Resonance Skill Expectation Error (DEF-scaling heal + Parry state).'
+      ]
+    },
+    {
+      id: 'Wide Field Observation Mode',
+      descriptions: [
+        'Wide Field Observation Mode (30s): generates a Syntony Field and builds Relative Momentum. Replaces Basic Attack with a 3-stage Wide Field Observation Mode combo, Dodge Counter with Wide Field Observation Mode Dodge Counter, and Resonance Skill with Distributed Array.'
+      ]
+    }
+  ],
   skills: [
     {
       id: 'ground-state-calibration',
@@ -141,6 +154,18 @@ export const mornyeReference = {
       name: 'Boundedness',
       actions: [],
       descriptions: ['Truncated on wiki fetch; see provenance.unresolved.']
+    },
+    {
+      id: 'decoupling',
+      category: 'Tune Break',
+      name: 'Decoupling',
+      actions: [],
+      descriptions: [
+        'Mornye can respond to Tune Rupture - Interfered and Tune Strain - Interfered.',
+        'Responding to Tune Rupture - Interfered: when any Resonator in the team deals Tune Break DMG and inflicts Tune Rupture - Interfered, Mornye casts Tune Rupture Response - Particle Jet (up to once every 8s per target).',
+        "Responding to Tune Strain - Interfered: each stack on the target increases Mornye's total DMG against them (0.12% per point of Tune Break Boost), and increases the max Tune Strain - Interfered stack limit by 1 while Mornye is in the team.",
+        'Mornye can perform Tune Break against targets with full Off-Tune Level.'
+      ]
     }
   ],
   nodes: [

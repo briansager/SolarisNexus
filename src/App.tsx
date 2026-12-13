@@ -29,7 +29,7 @@ const BuildScanner = lazy(() => import('./components/BuildScanner'));
 import WeaponSection from './components/WeaponSection';
 import SkillBar from './components/SkillBar';
 import ResonanceChain from './components/ResonanceChain';
-import { getChainLevel, updateChainLevel, getSkillLevels, getUnlockedForteNodes, toggleForteStatNode, setAllForteStatNodes, normalizeBuildSettings, reconcileBuildWeapon, selectBuildWeapon, updateSkillLevel, updateWeaponRank } from './buildSettings';
+import { getChainLevel, updateChainLevel, getSkillLevels, getUnlockedForteNodes, toggleForteStatNode, setAllForteStatNodes, getActiveMode, updateActiveMode, normalizeBuildSettings, reconcileBuildWeapon, selectBuildWeapon, updateSkillLevel, updateWeaponRank } from './buildSettings';
 import { CharacterReferenceDetails } from './components/ReferenceDetails';
 import { characterWeaponType, compatibleWeaponId } from './weaponSelection';
 import logoImage from './assets/logo.png';
@@ -165,6 +165,7 @@ function App() {
   const unlockedForteNodes = useMemo(() => getUnlockedForteNodes(buildSettings, selectedCharId), [buildSettings, selectedCharId]);
   const skillLevels = useMemo(() => getSkillLevels(buildSettings, selectedCharId), [buildSettings, selectedCharId]);
   const chainLevel = useMemo(() => getChainLevel(buildSettings, selectedCharId), [buildSettings, selectedCharId]);
+  const activeMode = useMemo(() => getActiveMode(buildSettings, selectedCharId, currentCharacter.reference), [buildSettings, selectedCharId, currentCharacter.reference]);
   const characterBuildScore = useMemo(
     () =>
       scoreCharacterBuild({
@@ -242,6 +243,8 @@ function App() {
           unlockedForteNodes={unlockedForteNodes}
           onToggleForteNode={(nodeId, unlocked) => setBuildSettings(current => toggleForteStatNode(current, selectedCharId, nodeId, unlocked))}
           onToggleAllForteNodes={(nodeIds, unlocked) => setBuildSettings(current => setAllForteStatNodes(current, selectedCharId, nodeIds, unlocked))}
+          activeMode={activeMode}
+          onModeChange={modeId => setBuildSettings(current => updateActiveMode(current, selectedCharId, modeId))}
         />;
   const chainEditor = <ResonanceChain compact
           key={`chain-${selectedCharId}`}

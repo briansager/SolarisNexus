@@ -147,6 +147,17 @@ export const luukHerssenReference = {
       name: 'Uncaused Diagnosis',
       actions: [],
       descriptions: ['Truncated on wiki fetch; see provenance.unresolved.']
+    },
+    {
+      id: 'silent-debate-of-light',
+      category: 'Tune Break',
+      name: 'Silent Debate of Light',
+      actions: [],
+      descriptions: [
+        'Luuk Herssen can inflict Tune Strain - Shifting and respond to Tune Strain - Interfered.',
+        "When responding to Tune Strain - Interfered: for each stack of Tune Strain - Interfered on the target, each point of Luuk Herssen's Tune Break Boost increases his total DMG against the target by 0.12%. While Luuk Herssen is in the team, the max stack limit of Tune Strain - Interfered on a target is increased by 1.",
+        "When the target's Off-Tune Level is full, Luuk Herssen can cast Tune Break on the target."
+      ]
     }
   ],
   nodes: [

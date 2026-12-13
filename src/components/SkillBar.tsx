@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import type { CharacterReference, ReferenceSkill } from '../referenceTypes';
+import type { CharacterReference, ReferenceMode, ReferenceSkill } from '../referenceTypes';
 import type { WeaponType } from '../weaponData';
 import type { SkillLevels, SkillTrackId, UnlockedForteNodes } from '../buildSettings';
 import { getTrackReference, scalingForLevel, skillTracks, skillPresentation } from '../buildSettings';
@@ -10,6 +10,32 @@ import SkillDetailsPanel from './SkillDetailsPanel';
 
 const focusStyle = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300';
 const selectStyle = `mt-1 min-h-11 w-full min-w-0 rounded border border-slate-600 bg-slate-800 px-2 text-sm ${focusStyle}`;
+const ICON_PREF_KEY = 'solarisnexus-forte-icons';
+
+const TRACK_GLYPHS: Record<SkillTrackId, string> = {
+  'basic-attack': 'BA',
+  'resonance-skill': 'RS',
+  'forte-circuit': 'FC',
+  'resonance-liberation': 'RL',
+  'intro-skill': 'IN',
+};
+
+function readIconPreference(): boolean {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return true;
+    const raw = window.localStorage.getItem(ICON_PREF_KEY);
+    return raw === 'false' ? false : true;
+  } catch {
+    return true;
+  }
+}
+
+function formatModeLabel(mode: ReferenceMode): string {
+  if (mode.label) return mode.label;
+  return mode.id
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, ch => ch.toUpperCase());
+}
 
 type DetailTarget = SkillTrackId | 'other' | { skillId: string };
 
@@ -25,6 +51,10 @@ interface Props {
   unlockedForteNodes?: UnlockedForteNodes;
   onToggleForteNode?: (nodeId: string, unlocked: boolean) => void;
   onToggleAllForteNodes?: (nodeIds: string[], unlocked: boolean) => void;
+  activeMode?: string | null;
+  onModeChange?: (modeId: string) => void;
+  showIcons?: boolean;
+  onToggleIcons?: (show: boolean) => void;
 }
 
 export default function SkillBar({
@@ -38,10 +68,16 @@ export default function SkillBar({
   unlockedForteNodes = {},
   onToggleForteNode,
   onToggleAllForteNodes,
+  activeMode,
+  onModeChange,
+  showIcons,
+  onToggleIcons,
   embedded = false,
 }: Props) {
   const [active, setActive] = useState<DetailTarget | null>(null);
   const [notice, setNotice] = useState('');
+  const [internalShowIcons, setInternalShowIcons] = useState<boolean>(readIconPreference);
+  const [internalMode, setInternalMode] = useState<string | null>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
   const panelId = useId();
   const titleId = useId();
@@ -56,38 +92,113 @@ export default function SkillBar({
   const allStatNodesOn = statNodeIds.length > 0 && activeStatCount === statNodeIds.length;
   const allStatNodesOff = activeStatCount === 0;
 
-  const statToggleControls = statNodeIds.length > 0 && (
-    <div
-      className="forte-stat-bulk-controls"
-      role="group"
-      aria-label="Forte stat bonus node toggles"
-      title="Toggle Forte stat-bonus nodes into estimated build stats. Leave off if entering final stats manually."
+  const iconsVisible = showIcons ?? internalShowIcons;
+  const handleToggleIcons = () => {
+    const next = !iconsVisible;
+    setInternalShowIcons(next);
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem(ICON_PREF_KEY, String(next));
+      }
+    } catch {
+      // Ignore storage errors in private browsing / restricted environments.
+    }
+    onToggleIcons?.(next);
+    setNotice(next ? 'Forte icons shown.' : 'Forte icons hidden; showing compact symbols.');
+  };
+
+  const availableModes = reference?.modes ?? [];
+  const requestedMode = activeMode ?? internalMode;
+  const currentModeId = requestedMode && availableModes.some(m => m.id === requestedMode)
+    ? requestedMode
+    : availableModes[0]?.id ?? null;
+  const currentModeObj = availableModes.find(m => m.id === currentModeId);
+  const isTuneShifting = availableModes.some(m => m.id === 'Tune Rupture' || m.id === 'Tune Strain');
+
+  const handleSelectMode = (modeId: string) => {
+    setInternalMode(modeId);
+    onModeChange?.(modeId);
+    const chosen = availableModes.find(m => m.id === modeId);
+    setNotice(`Switched ${isTuneShifting ? 'Tune Shifting' : 'Resonance Mode'} to ${chosen ? formatModeLabel(chosen) : modeId}.`);
+  };
+
+  const iconToggleControl = (
+    <button
+      type="button"
+      className={`forte-bulk-btn forte-icon-toggle-btn ${iconsVisible ? 'is-on' : 'is-off'} ${focusStyle}`}
+      aria-pressed={iconsVisible}
+      aria-label="Toggle Forte skill and stat icons"
+      title={iconsVisible ? 'Hide official PNG icons and show compact glyphs' : 'Show official PNG icons'}
+      onClick={handleToggleIcons}
     >
-      <span className="forte-stat-count">
-        Stat nodes {activeStatCount}/{statNodeIds.length}
-      </span>
-      <button
-        type="button"
-        className={`forte-bulk-btn ${focusStyle}`}
-        disabled={allStatNodesOn}
-        onClick={() => {
-          onToggleAllForteNodes?.(statNodeIds, true);
-          setNotice(`Enabled all ${statNodeIds.length} Forte stat nodes.`);
-        }}
-      >
-        All On
-      </button>
-      <button
-        type="button"
-        className={`forte-bulk-btn ${focusStyle}`}
-        disabled={allStatNodesOff}
-        onClick={() => {
-          onToggleAllForteNodes?.(statNodeIds, false);
-          setNotice('Disabled all Forte stat nodes.');
-        }}
-      >
-        All Off
-      </button>
+      {iconsVisible ? 'Icons: On' : 'Icons: Off'}
+    </button>
+  );
+
+  const statToggleControls = (
+    <div className="forte-header-controls">
+      {statNodeIds.length > 0 && (
+        <div
+          className="forte-stat-bulk-controls"
+          role="group"
+          aria-label="Forte stat bonus node toggles"
+          title="Toggle Forte stat-bonus nodes into estimated build stats. Leave off if entering final stats manually."
+        >
+          <span className="forte-stat-count">
+            Stat nodes {activeStatCount}/{statNodeIds.length}
+          </span>
+          <button
+            type="button"
+            className={`forte-bulk-btn ${focusStyle}`}
+            disabled={allStatNodesOn}
+            onClick={() => {
+              onToggleAllForteNodes?.(statNodeIds, true);
+              setNotice(`Enabled all ${statNodeIds.length} Forte stat nodes.`);
+            }}
+          >
+            All On
+          </button>
+          <button
+            type="button"
+            className={`forte-bulk-btn ${focusStyle}`}
+            disabled={allStatNodesOff}
+            onClick={() => {
+              onToggleAllForteNodes?.(statNodeIds, false);
+              setNotice('Disabled all Forte stat nodes.');
+            }}
+          >
+            All Off
+          </button>
+        </div>
+      )}
+      {iconToggleControl}
+    </div>
+  );
+
+  const modeSwitcher = availableModes.length >= 2 && currentModeId && (
+    <div className="forte-mode-bar" role="region" aria-label={isTuneShifting ? 'Tune Shifting mode selector' : 'Resonance Mode selector'}>
+      <div className="forte-mode-bar-row">
+        <span className="forte-mode-label">{isTuneShifting ? 'Tune Shifting' : 'Resonance Mode'}</span>
+        <div className="forte-mode-pills" role="group" aria-label={`${characterName} combat modes`}>
+          {availableModes.map(mode => {
+            const selected = mode.id === currentModeId;
+            return (
+              <button
+                key={mode.id}
+                type="button"
+                className={`forte-mode-btn ${selected ? 'is-active' : ''} ${focusStyle}`}
+                aria-pressed={selected}
+                onClick={() => handleSelectMode(mode.id)}
+              >
+                {formatModeLabel(mode)}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      {currentModeObj?.descriptions[0] && (
+        <p className="forte-mode-summary">{currentModeObj.descriptions[0]}</p>
+      )}
     </div>
   );
 
@@ -100,9 +211,10 @@ export default function SkillBar({
         </div>
         {statToggleControls}
       </div>
-    ) : statToggleControls ? (
+    ) : (
       <div className="forte-standalone-controls">{statToggleControls}</div>
-    ) : null}
+    )}
+    {modeSwitcher}
     <div className="forte-stage">
       <div className="forte-branches">
         {skillTracks.map((track, index) => {
@@ -121,7 +233,7 @@ export default function SkillBar({
                     <button type="button" className="tree-node diamond small-node" aria-label={`${knownSkill.name} inherent details (${position} Forte node)`}
                       aria-expanded={secondaryId === knownSkill.id} aria-controls={secondaryId === knownSkill.id ? panelId : undefined}
                       onClick={event => inspect(event.currentTarget, { skillId: knownSkill.id })}>
-                      <span className="node-face">{nodeIcon ? <img src={nodeIcon} alt="" /> : <span>?</span>}</span>
+                      <span className="node-face">{iconsVisible && nodeIcon ? <img src={nodeIcon} alt="" /> : <span className="forte-glyph-fallback" aria-hidden="true">{iconsVisible ? '?' : 'IH'}</span>}</span>
                     </button>
                   </div>;
                 }
@@ -143,9 +255,9 @@ export default function SkillBar({
                         setNotice(`${resolved.fullLabel} ${resolved.formattedValue} ${next ? 'enabled' : 'disabled'}.`);
                       }}
                     >
-                      <span className={`tree-node circle forte-stat-circle${statIcon ? ' has-png-icon' : ''}`}>
+                      <span className={`tree-node circle forte-stat-circle${iconsVisible && statIcon ? ' has-png-icon' : ''}`}>
                         <span className="node-face" aria-hidden="true">
-                          {statIcon ? <img src={statIcon} alt="" /> : <span>{resolved.glyph}</span>}
+                          {iconsVisible && statIcon ? <img src={statIcon} alt="" /> : <span>{resolved.glyph}</span>}
                         </span>
                       </span>
                       <span className="forte-stat-caption">
@@ -164,7 +276,7 @@ export default function SkillBar({
             </div>
             <button type="button" className="tree-node diamond main-node" aria-label={`${track.label} details`} aria-expanded={active === track.id} aria-controls={active === track.id ? panelId : undefined}
               onClick={event => inspect(event.currentTarget, track.id)}>
-              <span className="node-face">{icon ? <img key={icon} src={icon} alt="" /> : <span aria-hidden="true">?</span>}</span>
+              <span className="node-face">{iconsVisible && icon ? <img key={icon} src={icon} alt="" /> : <span className="forte-glyph-fallback" aria-hidden="true">{iconsVisible ? '?' : TRACK_GLYPHS[track.id]}</span>}</span>
             </button>
             <div className="branch-caption">
               <p className="skill-level">Lv. <output aria-live="off" aria-label={`${track.label} level`}>{currentLevel}</output><span>/10</span></p>
@@ -180,8 +292,9 @@ export default function SkillBar({
       </div>
       {utilities.length > 0 && <div className="forte-utilities">{utilities.map(skill => {
         const icon = getCharacterSkillIcon(characterId, skill.id);
+        const utilityGlyph = skill.category === 'Tune Break' ? 'TB' : 'OT';
         return <div key={skill.id}><button type="button" className="tree-node circle utility-node" aria-label={`${skill.category} details`} aria-expanded={secondaryId === skill.id}
-          onClick={event => inspect(event.currentTarget, { skillId: skill.id })}><span className="node-face">{icon ? <img src={icon} alt="" /> : <span>?</span>}</span></button><span>{skill.category}</span></div>;
+          onClick={event => inspect(event.currentTarget, { skillId: skill.id })}><span className="node-face">{iconsVisible && icon ? <img src={icon} alt="" /> : <span className="forte-glyph-fallback" aria-hidden="true">{iconsVisible ? '?' : utilityGlyph}</span>}</span></button><span>{skill.category}</span></div>;
       })}</div>}
       <button type="button" className={`forte-reference ${focusStyle}`} onClick={event => inspect(event.currentTarget, 'other')} aria-expanded={active === 'other'}>Additional skill details</button>
     </div>
@@ -192,22 +305,22 @@ export default function SkillBar({
       {characterId === 'galbrena' && <p className="mb-3 text-xs text-slate-400">Oathbound Hunt above Sin Feaster is a presentation choice; their order is unverified. No stat-node bonuses, unlock data or Galbrena-specific Tune Break were supplied.</p>}
       {characterId === 'augusta' && <p className="mb-3 text-xs text-slate-400">Blazing Valor above Glory's Favor is supplied, unconfirmed ordering. Outro remains accessible in this details picker without an asserted tree position. No stat-node bonuses, unlock data or Augusta-specific Tune Break were supplied.</p>}
       <p className="mb-3 text-xs text-slate-500">User-supplied reference. Form and mode previews do not change build settings. Skill levels do not affect scores.</p>
-      <SkillDetails key={`${characterId}-${activeTrack ?? secondaryId ?? 'other'}`} characterId={characterId} reference={reference} track={activeTrack ?? 'other'} initialSkillId={secondaryId} chainLevel={chainLevel} level={activeTrack ? levels[activeTrack] : undefined} />
+      <SkillDetails key={`${characterId}-${activeTrack ?? secondaryId ?? 'other'}-${currentModeId ?? 'none'}`} characterId={characterId} reference={reference} track={activeTrack ?? 'other'} initialSkillId={secondaryId} initialMode={currentModeId} showIcons={iconsVisible} chainLevel={chainLevel} level={activeTrack ? levels[activeTrack] : undefined} />
     </SkillDetailsPanel>}
   </section>;
 }
 
-function SkillDetails({ characterId, reference, track, level, initialSkillId, chainLevel }: { characterId: string; reference?: CharacterReference; track: SkillTrackId | 'other'; level?: number; initialSkillId?: string; chainLevel: number }) {
+function SkillDetails({ characterId, reference, track, level, initialSkillId, initialMode, showIcons, chainLevel }: { characterId: string; reference?: CharacterReference; track: SkillTrackId | 'other'; level?: number; initialSkillId?: string; initialMode?: string | null; showIcons: boolean; chainLevel: number }) {
   const [secondary, setSecondary] = useState(initialSkillId ?? '');
   const [form, setForm] = useState('All');
-  const [mode, setMode] = useState('All');
-  const [actionIndex, setActionIndex] = useState(0);
   const secondarySkills = reference?.skills.filter(skill => skill.category === 'Outro Skill' || skill.category === 'Inherent Skill' || skill.category === 'Tune Break') ?? [];
   const skill = track === 'other' ? secondarySkills.find(skill => skill.id === secondary) ?? secondarySkills[0] : getTrackReference(reference, track);
-  const presentation = skillPresentation(reference, skill?.id ?? '', chainLevel);
-  const detailIcon = skill ? getCharacterSkillIcon(characterId, skill.id) : undefined;
-  const forms = [...new Set(skill?.actions.flatMap(action => action.form ? [action.form] : []) ?? [])];
   const modes = [...new Set(skill?.actions.flatMap(action => action.mode ? [action.mode] : []) ?? [])];
+  const [mode, setMode] = useState(() => (initialMode && modes.includes(initialMode) ? initialMode : 'All'));
+  const [actionIndex, setActionIndex] = useState(0);
+  const presentation = skillPresentation(reference, skill?.id ?? '', chainLevel);
+  const detailIcon = showIcons && skill ? getCharacterSkillIcon(characterId, skill.id) : undefined;
+  const forms = [...new Set(skill?.actions.flatMap(action => action.form ? [action.form] : []) ?? [])];
   const actions = skill?.actions.filter(action => (form === 'All' || action.form === form) && (mode === 'All' || action.mode === mode)) ?? [];
   const action = actions[actionIndex] ?? actions[0];
   const scaling = action && level !== undefined ? scalingForLevel(action, level) : undefined;

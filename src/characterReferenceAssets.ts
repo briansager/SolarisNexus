@@ -221,6 +221,7 @@ export const deniaSkillIconPaths: Readonly<Record<string, string>> = {
   'unfinished-lies': './assets/characters/5star/Denia/Skill_Unfinished_Lies.png',
   'vestiges-of-falsehood': './assets/characters/5star/Denia/Skill_Vestiges_of_Falsehood.png',
   'etched-colors': './assets/characters/5star/Denia/Skill_Etched_Colors.png',
+  'shattered-hours': './assets/characters/5star/Denia/Skill_Tune_Break_Rectifier.png',
 };
 export const deniaChainIconPaths: Readonly<Record<string, string>> = {
   'silent-glows-in-a-dimlit-dream': './assets/characters/5star/Denia/Sequence_Node_Silent_Glows_in_a_Dimlit_Dream.png',
@@ -546,6 +547,7 @@ export const lynaeSkillIconPaths: Readonly<Record<string, string>> = {
   'lets-hit-the-road': './assets/characters/5star/Lynae/Skill_Let%27s_Hit_the_Road%21.png',
   'colors-never-fade': './assets/characters/5star/Lynae/Skill_Colors_Never_Fade%21.png',
   'adaptive-optics-everyday-applications': './assets/characters/5star/Lynae/Skill_%22Adaptive_Optics-_Everyday_Applications%22.png',
+  'spectral-analysis': './assets/characters/5star/Lynae/Skill_Tune_Break_Pistols.png',
   'tune-break': './assets/characters/5star/Lynae/Skill_Tune_Break_Pistols.png',
 };
 export const lynaeChainIconPaths: Readonly<Record<string, string>> = {
@@ -564,6 +566,7 @@ export const mornyeSkillIconPaths: Readonly<Record<string, string>> = {
   'recursion': './assets/characters/5star/Mornye/Skill_Recursion.png',
   'blueprint': './assets/characters/5star/Mornye/Skill_Blueprint.png',
   'boundedness': './assets/characters/5star/Mornye/Skill_Boundedness.png',
+  'decoupling': './assets/characters/5star/Mornye/Skill_Tune_Break_Broadblade.png',
   'tune-break': './assets/characters/5star/Mornye/Skill_Tune_Break_Broadblade.png',
 };
 export const mornyeChainIconPaths: Readonly<Record<string, string>> = {

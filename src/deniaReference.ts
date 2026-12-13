@@ -58,7 +58,21 @@ export const deniaReference = {
     'Entropy Shift: casting Final Act - Stagecraft Form grants Entropy Shift: Breakdown Form (12s, +30% ATK) and switches to Breakdown Form. Casting Final Act - Breakdown Form grants Entropy Shift: Stagecraft Form, continuously restoring Void Particle.',
     "Dark Cores (max 3): gained (+1 every 12s) while in Entropy Shift states, or (+1) when casting Intro Skill It's Been A While! or Knock Knock. Holding a Dark Core replaces Beckon - Breakdown Form with Banish - Breakdown Form, whose Stage 2 consumes all Dark Cores for +150% DMG Multiplier per core (Resonance Liberation DMG)."
   ],
-  modes: [],
+  modes: [
+    {
+      id: 'Tune Strain',
+      descriptions: [
+        'Resonance Mode - Tune Strain: Denia can inflict Tune Strain - Shifting and respond to Tune Strain - Interfered.',
+        "For each stack of Tune Strain - Interfered on the target, each point of Denia's Tune Break Boost increases her total DMG against the target by 0.12%. While Denia is in the team, the max stack limit of Tune Strain - Interfered on a target is increased by 1."
+      ]
+    },
+    {
+      id: 'Fusion Burst',
+      descriptions: [
+        "Resonance Mode - Fusion Burst: pairs with Denia's Stagecraft Form / Breakdown Form rotation and Fusion Burst team triggers (enhanced further at S2 and S6)."
+      ]
+    }
+  ],
   skills: [
     {
       id: 'dreamweavers-banquet',
@@ -164,6 +178,16 @@ export const deniaReference = {
       name: 'Etched Colors',
       actions: [],
       descriptions: ['Truncated on wiki fetch; see provenance.unresolved.']
+    },
+    {
+      id: 'shattered-hours',
+      category: 'Tune Break',
+      name: 'Shattered Hours',
+      actions: [],
+      descriptions: [
+        "When the target's Off-Tune Level is full, Denia can cast Tune Break on the target.",
+        "In Resonance Mode - Tune Strain: Denia can inflict Tune Strain - Shifting and respond to Tune Strain - Interfered. For each stack of Tune Strain - Interfered on the target, each point of Denia's Tune Break Boost increases her total DMG against the target by 0.12%. While Denia is in the team, the max stack limit of Tune Strain - Interfered on a target is increased by 1."
+      ]
     }
   ],
   nodes: [
