@@ -176,5 +176,55 @@ export const jinhsiReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "abyssal-ascension",
+      "name": "Abyssal Ascension",
+      "descriptions": [
+        "When casting Basic Attack \"Incarnation - Basic Attack\" or Resonance Skill Crescent Divinity, Jinhsi gains one stack of Herald of Revival, stacking up to 4 times and lasting for 6s. When casting Resonance Skill Illuminous Epiphany, Jinhsi consumes all stacks of Herald of Revival. Each stack increases the damage of Resonance Skill Illuminous Epiphany by 20%."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "chronofrost-repose",
+      "name": "Chronofrost Repose",
+      "descriptions": [
+        "Jinhsi restores 50 Incandescence while staying out of combat for more than 4s. This effect can only be triggered 1 time(s) every 4s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "celestial-incarnate",
+      "name": "Celestial Incarnate",
+      "descriptions": [
+        "Jinhsi gains one stack of Immortal's Descendancy after casting Intro Skill Loong's Halo. Each stack of Immortal's Descendancy increases Jinhsi's ATK by 25%, stacking up to 2 time(s) and lasting for 20s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "benevolent-grace",
+      "name": "Benevolent Grace",
+      "descriptions": [
+        "When Jinhsi casts Resonance Liberation Purge of Light or Resonance Skill Illuminous Epiphany, all nearby Resonators on the team gain 20% Attribute DMG Bonus for 20s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "frostfire-illumination",
+      "name": "Frostfire Illumination",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Liberation Purge of Light is increased by 120%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "thawing-triumph",
+      "name": "Thawing Triumph",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Skill Illuminous Epiphany is increased by 45% and the additional DMG Multiplier gained by consuming Incandescence is increased by 45%."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

@@ -159,5 +159,55 @@ export const qiuyuanReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "sword-sheathed-mind-unclouded",
+      "name": "Sword Sheathed, Mind Unclouded",
+      "descriptions": [
+        "Thus Spoke the Blade: To Teach, Thus Spoke the Blade: To Save, and Thus Spoke the Blade: To Sacrifice can no longer be interrupted. Qiuyuan gains 20% Crit. Rate increase."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "o-blade-i-who-teach-no-more",
+      "name": "O Blade, I, Who Teach No More",
+      "descriptions": [
+        "Bamboo ShadeBamboo ShadeWhen Qiuyuan holds 400 points of Swordster's Soliloquy, he obtains the Bamboo's Shade effect, allowing all nearby active Resonators in the team to gain 30% Echo Skill DMG Bonus for 30s. now grants an additional 30% Echo Skill DMG Amplification to all nearby Resonators in the team."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "o-blade-i-who-save-no-more",
+      "name": "O Blade, I, Who Save No More",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Liberation Sundering Strike is increased by 500%. If Concerto Energy is full when not in the Inksplash of Mind state, Qiuyuan's Resonance Skill is replaced with Resonance Skill Straw Cape in Drizzly Rain, available once every 20s. Upon casting Straw Cape in Drizzly Rain, the Quietude Within effect immediately ends and 60 Concerto Energy is consumed to deal Aero DMG equal to 500% of Qiuyuan's ATK, considered Echo Skill DMG, and restore 400 points of Swordster's SoliloquySwordster's SoliloquyQiuyuan can hold up to 600 points of Swordster's Soliloquy. - 100 points of Swordster's Soliloquy is obtained when performing Basic Attack Stage 3. - 100 points of Swordster's Soliloquy is obtained when performing each stage of Thus Spoke the Blade: Inkwash. - 100 points of Swordster's Soliloquy is obtained when performing Dodge Counter. - 400 points of Swordster's Soliloquy is obtained when performing Intro Skill. - Swordster's Soliloquy cannot be obtained during the Inksplash of Mind state. - Swordster's Soliloquy is cleared when the Inksplash of Mind state ends.. The next Basic Attack is replaced with Thus Spoke the Blade: Inkwash Stage 3. Upon casting Straw Cape in Drizzly Rain, Qiuyuan cannot gain the Quietude Within effect the next time he enters Inksplash of MindInksplash of MindWhen Swordster's Soliloquy is full, Qiuyuan enters the Inksplash of Mind state for 8s. During this state, Heavy Attack is replaced by Heavy Attack Thus Spoke the Blade: To Save. In this state, hold Normal Attack to consume Swordster's Soliloquy to perform Heavy Attack Thus Spoke the Blade: To Teach, Thus Spoke the Blade: To Save, and Thus Spoke the Blade: To Sacrifice in order, dealing Aero DMG, considered as Heavy Attack DMG. - Inksplash of Mind ends when Swordster's Soliloquy is used up.. Thus Spoke the Blade: To Teach, Thus Spoke the Blade: To Save, and Thus Spoke the Blade: To Sacrifice gain 600% DMG Multiplier increase and additionally restore 30 point of Concerto Energy on hit. When not in Co-op mode, upon casting Straw Cape in Drizzly Rain, the next Outro Skill is replaced with Outro Skill Sheath Fallen, New Shoots Revealed, which deals Aero DMG equal to 500% of Qiuyuan's ATK, considered Echo Skill DMG."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "o-blade-i-who-sacrifice-no-more",
+      "name": "O Blade, I, Who Sacrifice No More",
+      "descriptions": [
+        "ATK is increased by 20%."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "o-blade-i-who-await-to-be-wielded",
+      "name": "O Blade, I, Who Await to be Wielded",
+      "descriptions": [
+        "Qiuyuan now ignores 15% of the target's DEF when dealing damage."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "thus-i-heard-thus-i-saw-thus-i-spoke",
+      "name": "Thus I Heard, Thus I Saw, Thus I Spoke",
+      "descriptions": [
+        "Casting Heavy Attack Thus Spoke the Blade: To Sacrifice stagnates nearby targets for 5s or until the targets are damaged or until Qiuyuan is switched off the field. This effect is not available in the Co-op Mode. When Qiuyuan is the active Resonator in the team, upon exiting Inksplash of MindInksplash of MindWhen Swordster's Soliloquy is full, Qiuyuan enters the Inksplash of Mind state for 8s. During this state, Heavy Attack is replaced by Heavy Attack Thus Spoke the Blade: To Save. In this state, hold Normal Attack to consume Swordster's Soliloquy to perform Heavy Attack Thus Spoke the Blade: To Teach, Thus Spoke the Blade: To Save, and Thus Spoke the Blade: To Sacrifice in order, dealing Aero DMG, considered as Heavy Attack DMG. - Inksplash of Mind ends when Swordster's Soliloquy is used up., he deals Aero DMG equal to 600% of his ATK to all targets within range, considered Echo Skill DMG. Casting Resonance Skill Straw Cape in Drizzly Rain increases Qiuyuan's Crit. DMG by 100% for 6s. Switching to another Resonator ends this effect early."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

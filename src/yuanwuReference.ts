@@ -172,5 +172,55 @@ export const yuanwuReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "steaming-cup-of-justice",
+      "name": "Steaming Cup of Justice",
+      "descriptions": [
+        "When Yuanwu is in Forte Circuit's Lightning Infused state, his Basic Attack Speed is increased by 20%, and his Heavy Attack Speed is increased by 20%."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "fierce-heart-serene-mind",
+      "name": "Fierce Heart, Serene Mind",
+      "descriptions": [
+        "Intro Skill Thunder Bombardment additionally recovers 15 Resonance Energy for Yuanwu."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "upholder-of-integrity",
+      "name": "Upholder of Integrity",
+      "descriptions": [
+        "When the Coordinated Attacks of Resonance Skill's Thunder Wedge hits a target, the damage is additionally increased by 20% of Yuanwu's DEF."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "retributive-knuckles",
+      "name": "Retributive Knuckles",
+      "descriptions": [
+        "When casting Resonance Liberation Blazing Might, the on-field character will gain a Shield equal to 200% of Yuanwu's DEF for 10s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "neighborhood-protector",
+      "name": "Neighborhood Protector",
+      "descriptions": [
+        "When Resonance Skill Thunder Wedge is on the field, Yuanwu's Resonance Liberation DMG Bonus is increased by 50%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "defender-of-all-realms",
+      "name": "Defender of All Realms",
+      "descriptions": [
+        "All team members nearby within the range of Resonance Skill Thunder Wedge will gain a 32% DEF increase, lasting 3s."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

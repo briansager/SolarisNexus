@@ -166,5 +166,55 @@ export const ciacconaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "where-wind-sings",
+      "name": "Where Wind Sings",
+      "descriptions": [
+        "Casting Resonance Skill Harmonic Allegro grants Ciaccona immunity to interruption for 3s. Casting Basic Attack increases Ciaccona's ATK by 35% for 10s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "song-of-the-four-seasons",
+      "name": "Song of the Four Seasons",
+      "descriptions": [
+        "During Resonance Liberation Singer's Triple Cadenza, Resonators in the team gain 40% Aero DMG Bonus."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "starlit-improv",
+      "name": "Starlit Improv",
+      "descriptions": [
+        "Casting Basic Attack Stage 4 additionally grants 1 segment of Musical Essence. Resonance Skill Harmonic Allegro gains 1 more charge."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "toccata-and-fugue",
+      "name": "Toccata and Fugue",
+      "descriptions": [
+        "Ciaccona ignores 45% of the targets' DEF when dealing damage with Heavy Attack Quadruple Downbeat; Ciaccona ignores 45% of the targets' DEF when dealing Resonance Liberation DMG."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "eternal-idyll-to-lasting-summer",
+      "name": "Eternal Idyll to Lasting Summer",
+      "descriptions": [
+        "Gain 40% Resonance Liberation DMG Bonus; DMG taken by Resonators within and around the range of Resonance Liberation Singer's Triple Cadenza is reduced by 30%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "unending-cadence",
+      "name": "Unending Cadence",
+      "descriptions": [
+        "When in Solo Concert, Ciaccona or Ensemble Sylph deals Aero DMG equal to 220% of Ciaccona's ATK to nearby targets, considered Resonance Liberation DMG."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

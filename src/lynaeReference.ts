@@ -168,5 +168,55 @@ export const lynaeReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "days-to-be-painted-like-a-canvas",
+      "name": "Days to be Painted Like a Canvas",
+      "descriptions": [
+        "The DMG Multiplier of Basic Attack - Polychrome Leap is increased by 120%. The duration of Spray PaintSpray PaintWhen Inherent Skill Colors Never Fade! is activated, Lynae leaves Spray Paint on the ground after casting Basic Attack - Visual Impact, which continuously inflicts Photochromic Flux on targets within the Spray Paint area. is increased by 100%. Targets within the range of Spray Paint are pulled in towards the center every 6s. Lynae is now immune to interruptions during Basic Attack - Polychrome Leap and Basic Attack - Visual Impact. During Optical Sampling StageOptical Sampling StageLynae is in Optical Sampling Stage by default. In this state, Overflow recovers during Basic Attack, Lynae-Style Palettes, Mid-air Attack, and Dodge Counter, or when Intro Skill is cast., after staying in a non-combat state for 2s, restore 120 points of OverflowOverflowMax 120 points. While in Optical Sampling Stage, Overflow recovers during Basic Attack, Lynae-Style Palettes, Mid-air Attack, and Dodge Counter, or when Intro Skill is cast. When Overflow is full, Basic Attack - Spark Collision becomes available. Casting Basic Attack - Spark Collision removes all Overflow. every 2s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "into-lights-vanishing-point",
+      "name": "Into Lights' Vanishing Point",
+      "descriptions": [
+        "Gain 25% All DMG Amplification. Outro Skill gains the following effect: Casting Outro Skill now additionally grants the incoming Resonator 25% All DMG Amplification for 14s or until the Resonator is switched out."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "for-one-brilliant-moment",
+      "name": "For One Brilliant Moment",
+      "descriptions": [
+        "The DMG Multiplier of Basic Attack - Visual Impact and Basic Attack - Iridescent Splash is increased by 90%. While Lynae is in combat, when LumiflowLumiflowMax 120 points. During Kaleidoscopic Parade: - Restore 20% of Lumiflow per second when Lynae is moving on the ground/climbing, or performs a successful Dodge on the ground, or within a certain time during Kaleidoscopic Parade - Basic Attack, Kaleidoscopic Parade - Ground Heavy Attack, Kaleidoscopic Parade - Mid-air Heavy Attack, Kaleidoscopic Parade - Dodge Counter, Additive Color, ground Dodge, Intro Skill, or Basic Attack - To a Vivid Tomorrow!. - Lumiflow starts to deplete by 20% per second while Lynae is staying still on the ground/climbing/swimming or off the field, or after a certain time following the use of the skills listed above. - Lumiflow does not change while Lynae is not in any of the states described above. Exiting Kaleidoscopic Parade removes all Lumiflow. With 120 points of Lumiflow, Lynae's roller skating speed further increases. Speed Skating consumes STA over time. is at least 120 points, gain 1 stack of Premixed Hue every 1s, up to 25 stacks. Each stack of Premixed Hue increases the Spectro DMG Bonus of Additive Color by 55%. No Premixed Hue is gained while casting Additive Color. When Additive Color ends, remove all stacks of Premixed Hue. Lynae loses a stack of Premixed Hue every 0.5s when Lumiflow is below 120 points. While Lynae is out of combat, with at least 120 points of Lumiflow, gain 1 stack of Premixed Hue every 0.5s; when Lumiflow is below 120 points, lose 1 stack of Premixed Hue every 1s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "shadows-of-a-wind-racer",
+      "name": "Shadows of a Wind Racer",
+      "descriptions": [
+        "ATK is increased by 20%."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "visions-of-a-future-unbound",
+      "name": "Visions of a Future Unbound",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Liberation - Prismatic Overblast is increased by 70%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "painted-in-my-true-color",
+      "name": "Painted in My True Color",
+      "descriptions": [
+        "Each time Kaleidoscopic Parade - Graffiti Blast or Kaleidoscopic Parade - Mid-air Heavy Attack is cast, Lynae gains 1 stack of Color of Soul, up to 3 stacks. Each stack of Color of Soul increases the DMG the target takes from Basic Attack - Iridescent Splash and Basic Attack - Visual Impact by 30%. After casting Basic Attack - Iridescent Splash or Basic Attack - Visual Impact, all stacks of Color of Soul are removed. Casting Basic Attack - Polychrome Leap resets the charges of Kaleidoscopic Parade - Mid-air Heavy Attack. Lynae is immune to interruptions, and DMG taken is reduced by 30% during Kaleidoscopic Parade - Mid-air Heavy Attack. Lynae now stays in Kaleidoscopic ParadeKaleidoscopic ParadeCasting Basic Attack - Spark Collision sends Lynae into Kaleidoscopic Parade. In this state, Lynae moves faster and continuously recovers Lumiflow when she moves on the ground or casts Kaleidoscopic Parade - Basic Attack, Kaleidoscopic Parade - Ground Heavy Attack, Kaleidoscopic Parade - Mid-air Heavy Attack, Kaleidoscopic Parade - Mid-air Attack, Additive Color, Dodge, Intro Skill, or Basic Attack - To a Vivid Tomorrow!. after casting Outro Skill - Let's Hit the Road!. The LumiflowLumiflowMax 120 points. During Kaleidoscopic Parade: - Restore 20% of Lumiflow per second when Lynae is moving on the ground/climbing, or performs a successful Dodge on the ground, or within a certain time during Kaleidoscopic Parade - Basic Attack, Kaleidoscopic Parade - Ground Heavy Attack, Kaleidoscopic Parade - Mid-air Heavy Attack, Kaleidoscopic Parade - Dodge Counter, Additive Color, ground Dodge, Intro Skill, or Basic Attack - To a Vivid Tomorrow!. - Lumiflow starts to deplete by 20% per second while Lynae is staying still on the ground/climbing/swimming or off the field, or after a certain time following the use of the skills listed above. - Lumiflow does not change while Lynae is not in any of the states described above. Exiting Kaleidoscopic Parade removes all Lumiflow. With 120 points of Lumiflow, Lynae's roller skating speed further increases. Speed Skating consumes STA over time. upper limit is increased from 120 to 360. At the max limit, Lynae's roller skating speed further increases. If Intro Skill is cast during Kaleidoscopic Parade, restore 120 points of Lumiflow."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

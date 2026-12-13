@@ -167,5 +167,55 @@ export const chixiaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "no1-hero-play-fan",
+      "name": "No.1 Hero Play Fan",
+      "descriptions": [
+        "Resonance Skill Boom Boom hits will always be Critical Hits."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "leaping-sparkles",
+      "name": "Leaping Sparkles",
+      "descriptions": [
+        "During Resonance Liberation Blazing Flames, for every 1 target defeated, Chixia recovers 5 Resonance Energy, up to 20 each time."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "eternal-flames",
+      "name": "Eternal Flames",
+      "descriptions": [
+        "Resonance Liberation Blazing Flames deals 40% more DMG to targets whose HP is below 50%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "heros-ultimate-move",
+      "name": "Hero’s Ultimate Move",
+      "descriptions": [
+        "Resonance Liberation Blazing Flames grants 60 \"Thermobaric BulletsThermobaric BulletsChixia can hold up to 60 Thermobaric Bullets. Inherent Skill Scorching Magazine increases Max Thermobaric Bullets by 10. Chixia obtains Thermobaric Bullets for every Normal Attack POW POW on hit. Chixia obtains Thermobaric Bullets upon casting Intro Skill Grand Entrance and Resonance Skill Whizzing Fight Spirit.\" and immediately resets the Cooldown of Resonance Skill Whizzing Fight Spirit."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "triumphant-explosions",
+      "name": "Triumphant Explosions",
+      "descriptions": [
+        "When the Inherent Skill Numbingly Spicy! reaches max stacks, ATK is additionally increased by 30%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "easter-egg-performance",
+      "name": "Easter Egg Performance",
+      "descriptions": [
+        "Resonance Skill Boom Boom increases the Basic Attack DMG Bonus of all team members by 25% for 15s."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

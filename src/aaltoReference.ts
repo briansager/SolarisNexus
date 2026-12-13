@@ -159,5 +159,55 @@ export const aaltoReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "tricksters-opening-show",
+      "name": "Trickster's Opening Show",
+      "descriptions": [
+        "The cooldown of Resonance Skill Shift Trick is reduced by 4s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "mistweavers-debut",
+      "name": "Mistweaver's Debut",
+      "descriptions": [
+        "\"Mist Avatar\" inherits 100% more HP from Aalto. When Aalto attacks targets taunted by the \"Mist Avatar(s)\", his ATK is increased by 15%."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "hazey-transition",
+      "name": "Hazey Transition",
+      "descriptions": [
+        "When Aalto's Basic Attack or Mid-air Attack passes through the MistMist- When Aalto passes through Mist or Gate of Quandary, he enters the Mistcloak Dash. - When Basic Attack or Mid-air Attack passes through Mist and hits the target, 1 Mist Drop is recovered., 2 more bullets will be generated, dealing 50% of the DMG of Basic Attack or Mid-air Attack."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "blake-bloom-for-finale",
+      "name": "Blake Bloom for Finale",
+      "descriptions": [
+        "The damage of Resonance Skill Mist Bullets is increased by 30%; Aalto receives 30% less DMG in his Forte Circuit Mistcloak Dash state."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "applause-of-the-lost",
+      "name": "Applause of the Lost",
+      "descriptions": [
+        "In the Forte Circuit Mistcloak Dash state, Aalto's Aero DMG Bonus is increased by 25% for 6s."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "brokers-secrets",
+      "name": "Broker's Secrets",
+      "descriptions": [
+        "Resonance Liberation Flower in the Mist now additionally increases Crit. Rate by 8%. When Aalto's Heavy Attack passes through the Gate of QuandaryGate of QuandaryWhen Aalto passes through Mist or Gate of Quandary, he enters the Mistcloak Dash., the damage dealt is additionally increased by 50%."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

@@ -169,5 +169,55 @@ export const lingyangReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "lion-of-light-blessings-abound",
+      "name": "Lion of Light, Blessings Abound",
+      "descriptions": [
+        "During Resonance Liberation Lion's Vigor, Lingyang's Anti-Interruption is enhanced."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "dominant-and-fierce-power-unbound",
+      "name": "Dominant and Fierce, Power Unbound",
+      "descriptions": [
+        "Intro Skill Lion Awakens additionally recovers 10 Resonance Energy for Lingyang, triggered once every 20s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "jaw-dropping-feats-loud-and-wide",
+      "name": "Jaw-Dropping Feats, Loud and Wide",
+      "descriptions": [
+        "During Resonance Liberation Lion's Vigor, Lingyang's Basic Attack DMG Bonus is increased by 20%, and Resonance Skill DMG Bonus increased by 10%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "immortals-bow-in-reverence-flawed",
+      "name": "Immortals Bow, in Reverence Flawed",
+      "descriptions": [
+        "Outro Skill Frosty Marks increases the Glacio DMG Bonus of all team members by 20% for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "seven-stars-shine-stepped-upon-high",
+      "name": "Seven Stars Shine, Stepped upon High",
+      "descriptions": [
+        "Resonance Liberation Strive: Lion's Vigor additionally deals Glacio DMG equal to 200% of Lingyang's ATK."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "demons-tremble-divine-power-nigh",
+      "name": "Demons Tremble, Divine Power Nigh",
+      "descriptions": [
+        "In the Forte Circuit Striding LionStriding LionIn the Striding Lion state: - Attacks can be launched in mid-air. If Lingyang is on the ground, use Heavy Attack Glorious Plunge to get back in the air. - Lion's Spirit is continuously consumed before running out in 5s, and when it runs out, Striding Lion ends; - If Lingyang is in the Resonance Liberation Lion's Vigor state, the consumption speed of Lion's Spirit is reduced by 50%, extending Striding Lion state by up to 10s. - Lingyang's Basic Attack is replaced with Basic Attack Feral Gyrate, which performs up to 2 consecutive attacks, dealing Glacio DMG; - Lingyang's Resonance Skill is replaced with Mountain Roamer, dealing Glacio DMG; - When Lion's Spirit is less than 10, use Basic Attack to perform Stormy Kicks, dealing Glacio DMG; after performing Basic Attack Stormy Kicks, the Mid-air Attack Tail Strike becomes available. - Concerto Energy is restored when Lion's Spirit is consumed. state, during the first 3s after every Resonance Skill Mountain Roamer, the Basic Attack DMG Bonus for Lingyang's next Basic Attack is increased by 100%."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

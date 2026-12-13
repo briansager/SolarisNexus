@@ -177,5 +177,55 @@ export const deniaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "silent-glows-in-a-dimlit-dream",
+      "name": "Silent Glows in a Dimlit Dream",
+      "descriptions": [
+        "Crit. DMG is increased by 30%. When performing Resonance Skill Phantom Bubble - Stagecraft Form, or Resonance Skill Banish - Breakdown Form, Basic Attack - Breakdown Form Stage 3, Basic Attack - Breakdown Form Stage 4, Mid-air Attack - Breakdown Form Stage 3, and Mid-air Attack - Breakdown Form Stage 4, Denia becomes immune to interruption. When Denia enters combat in Stagecraft Form, she obtains the Entropy Shift: Stagecraft FormEntropy Shift: Breakdown FormGrants 1 point of Void Particle per second. Obtaining this effect removes the Entropy Shift: Breakdown Form effect. effect for 30s. When Denia enters combat in Breakdown Form, she obtains the Entropy Shift: Breakdown FormEntropy Shift: Breakdown FormIncreases ATK by 30%. Obtaining this effect removes the Entropy Shift: Stagecraft Form effect. effect for 12s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "tossed-in-the-tides-of-reality",
+      "name": "Tossed in the Tides of Reality",
+      "descriptions": [
+        "When Denia is in Resonance Mode - Fusion Burst, after a Resonator in the team inflicts Fusion BurstFusion Burst- When Fusion Burst is stacked to its max, all stacks will be removed to trigger an explosion, dealing Fusion DMG to the target and nearby enemies. - Fusion Burst stacks up to 10 times by default. The higher the stacks, the more DMG dealt. on the target, they gain 50% Fusion DMG Bonus for 15s. After Fusion BurstFusion Burst- When Fusion Burst is stacked to its max, all stacks will be removed to trigger an explosion, dealing Fusion DMG to the target and nearby enemies. - Fusion Burst stacks up to 10 times by default. The higher the stacks, the more DMG dealt. is triggered on enemies near the active Resonator in the team, Denia gains 1 stacks of Degenerate Voidmatter for 15s, up to 10 stacks. Each stack of Degenerate Voidmatter causes Denia to ignore 1% of the target's Fusion RES. This effect ends when Denia switches modes. When Denia is in Resonance Mode - Tune Strain, her Forte Circuit effect is enhanced: After a Resonator in the team inflicts Tune Strain - ShiftingTune Strain - ShiftingCertain Resonators can inflict Tune Strain - Shifting on the target. During this state, if the affected target is hit by Tune Break, their Tune Strain - Shifting state is replaced with Tune Strain - Interfered. on the target, their Tune Break Boost is increased by 20 for 15s, and the target's Off-Tune Level is increased by 100% of the max. This effect can only be triggered once per 300s on the same target. This effect ends when Denia switches forms. The DMG Multiplier of Resonance Skill Banish - Breakdown Form is increased by 40%."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "through-dark-and-wind-the-erlking-follows",
+      "name": "Through Dark and Wind, the Erlking Follows",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Liberation Final Act - Breakdown Form is increased by 80%. Denia now holds up to 5 Dark CoreDark Cores- When holding a Dark Core, replace Resonance Skill Beckon - Breakdown Form with Banish - Breakdown Form. - Denia can hold up to 3 Dark Cores. - While in the Entropy Shift states, Denia obtains 1 Dark Core every 12s. - Casting Intro Skill It's Been A While! and Intro Skill Knock Knock grants 1 Dark Core.. While in Entropy ShiftEntropy ShiftEntropy Shift: Stagecraft Form Grants 1 point of Void Particle per second. Obtaining this effect removes the Entropy Shift: Breakdown Form effect. Entropy Shift: Breakdown Form Increases ATK by 30%. Obtaining this effect removes the Entropy Shift: Stagecraft Form effect., the shortest interval at which she can obtain Dark CoreDark Core- When holding a Dark Core, replace Resonance Skill Beckon - Breakdown Form with Banish - Breakdown Form. - Denia can hold up to 3 Dark Cores. - While in the Entropy Shift states, Denia obtains 1 Dark Core every 12s. - Casting Intro Skill It's Been A While! and Intro Skill Knock Knock grants 1 Dark Core. is reduced to 6s. The Entropy Shift: Stagecraft FormEntropy Shift: Breakdown FormGrants 1 point of Void Particle per second. Obtaining this effect removes the Entropy Shift: Breakdown Form effect. effect is enhanced and now grants 4 points of Void ParticleVoid ParticleWhen in Breakdown Form while holding Void Particle, Normal Attack consumes Void Particle on hit and grants the following effects: - The skill DMG is considered Resonance Liberation DMG and the DMG Multiplier is increased by 50%. - Conformal Charge regenerates 100% faster. Denia can hold up to 100 points of Void Particle. - While in Stagecraft Form, dealing damage through Normal Attack grants Void Particle. - Casting Intro Skill It’s Been A While!, Intro Skill Knock Knock, or Resonance Skill Phantom Bubble - Stagecraft Form grants 25 points of Void Particle. per second. The Entropy Shift: Breakdown FormEntropy Shift: Breakdown FormIncreases ATK by 30%. Obtaining this effect removes the Entropy Shift: Stagecraft Form effect. effect is enhanced: Casting Resonance Liberation Final Act - Breakdown Form additionally restores 30 points of Concerto Energy. Denia's Inherent Skill Vestiges of Falsehood is enhanced: Upon entering combat, Dark CoreDark Core- When holding a Dark Core, replace Resonance Skill Beckon - Breakdown Form with Banish - Breakdown Form. - Denia can hold up to 3 Dark Cores. - While in the Entropy Shift states, Denia obtains 1 Dark Core every 12s. - Casting Intro Skill It's Been A While! and Intro Skill Knock Knock grants 1 Dark Core. and Void ParticleVoid ParticleWhen in Breakdown Form while holding Void Particle, Normal Attack consumes Void Particle on hit and grants the following effects: - The skill DMG is considered Resonance Liberation DMG and the DMG Multiplier is increased by 50%. - Conformal Charge regenerates 100% faster. Denia can hold up to 100 points of Void Particle. - While in Stagecraft Form, dealing damage through Normal Attack grants Void Particle. - Casting Intro Skill It’s Been A While!, Intro Skill Knock Knock, or Resonance Skill Phantom Bubble - Stagecraft Form grants 25 points of Void Particle. are restored to the max. This effect can be triggered once every 12s. When the number of Dark CoresDark Core- When holding a Dark Core, replace Resonance Skill Beckon - Breakdown Form with Banish - Breakdown Form. - Denia can hold up to 3 Dark Cores. - While in the Entropy Shift states, Denia obtains 1 Dark Core every 12s. - Casting Intro Skill It's Been A While! and Intro Skill Knock Knock grants 1 Dark Core. reaches the limit, casting Basic Attack - Stagecraft Form Stage 4 or Resonance Skill Phantom Bubble - Stagecraft Form consumes all Dark CoreDark Cores- When holding a Dark Core, replace Resonance Skill Beckon - Breakdown Form with Banish - Breakdown Form. - Denia can hold up to 3 Dark Cores. - While in the Entropy Shift states, Denia obtains 1 Dark Core every 12s. - Casting Intro Skill It's Been A While! and Intro Skill Knock Knock grants 1 Dark Core. and increases the DMG Multiplier of this skill by 1200%. The DMG dealt is considered Resonance Liberation DMG."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "from-the-far-beyond-to-the-far-beyond",
+      "name": "From the Far Beyond, to the Far Beyond",
+      "descriptions": [
+        "The attack interval of Erosion Field is reduced to 3s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "if-lies-patch-up-a-heart",
+      "name": "If Lies Patch Up a Heart",
+      "descriptions": [
+        "The DMG of Resonance Liberation Final Act - Stagecraft Form is increased by 100%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "may-you-find-your-sun-in-the-silence",
+      "name": "May You Find Your Sun in the Silence",
+      "descriptions": [
+        "While in Entropy ShiftEntropy ShiftEntropy Shift: Stagecraft Form Grants 1 point of Void Particle per second. Obtaining this effect removes the Entropy Shift: Breakdown Form effect. Entropy Shift: Breakdown Form Increases ATK by 30%. Obtaining this effect removes the Entropy Shift: Stagecraft Form effect. states, gain 60% ATK increase and 60% Fusion DMG Bonus. While Denia is in Resonance Mode - Fusion Burst, after Erosion Field deals damage, trigger Fusion BurstFusion Burst- When Fusion Burst is stacked to its max, all stacks will be removed to trigger an explosion, dealing Fusion DMG to the target and nearby enemies. - Fusion Burst stacks up to 10 times by default. The higher the stacks, the more DMG dealt. on the target based on its max limit. The Fusion BurstFusion Burst- When Fusion Burst is stacked to its max, all stacks will be removed to trigger an explosion, dealing Fusion DMG to the target and nearby enemies. - Fusion Burst stacks up to 10 times by default. The higher the stacks, the more DMG dealt. DMG triggered gains a 200% DMG Multiplier increase against the main target and does not remove the Fusion BurstFusion Burst- When Fusion Burst is stacked to its max, all stacks will be removed to trigger an explosion, dealing Fusion DMG to the target and nearby enemies. - Fusion Burst stacks up to 10 times by default. The higher the stacks, the more DMG dealt. stacks on the targets hit. The effect can be triggered on the same target up to 1 time. When the target is damaged by Resonance Liberation Final Act: Breakdown Form, the effect's trigger count is reset. The trigger count can be reset for the same target once every 2s. While Denia is in Resonance Mode - Tune Strain, when Resonators in the team deal Tune Break DMG to Mistuned enemies in Tune Strain - ShiftingTune Strain - ShiftingCertain Resonators can inflict Tune Strain - Shifting on the target. During this state, if the affected target is hit by Tune Break, their Tune Strain - Shifting state is replaced with Tune Strain - Interfered., they additionally inflict 1 stack of Tune Strain - InterferedTune Strain - InterferedA target enters this state when they are hit by Tune Break under the Tune Strain - Shifting state. Resonators who can respond to Tune Strain - Interfered cause additional effects when attacking targets in this state. Tune Strain - Interfered lasts for 30s. on the target. This effect can only be triggered on the same target once every 3s."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

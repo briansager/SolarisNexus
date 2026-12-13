@@ -141,5 +141,55 @@ export const phrolovaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "a-key-to-netherworlds-secrets",
+      "name": "A Key to Netherworld's Secrets",
+      "descriptions": [
+        "The DMG Multiplier of Movement of Fate and Finality is increased by 80%. The DMG Multiplier of Murmurs in a Haunting Dream is increased by 80%. If Phrolova has less than 2 Volatile Notes when she is not in the Maestro state and stays out of combat for 4s, she gains Volatile Note - Cadenza until she has at least 2 Volatile Notes."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "a-rope-tied-to-a-life-beyond",
+      "name": "A Rope Tied to a Life Beyond",
+      "descriptions": [
+        "The DMG Multiplier of Scarlet Coda is increased by 75%. Aftersound now additionally increases the DMG Multiplier of Scarlet Coda by 75%. Casting Scarlet Coda grants 14 stacks of Aftersound."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "a-dagger-to-cut-clean-obsessions",
+      "name": "A Dagger to Cut Clean Obsessions",
+      "descriptions": [
+        "Echo Skill DMG is Amplified by 80%. Casting Scarlet Coda will convert all Volatile Notes to Volatile Notes - Cadenza in turn. Targets hit by Enhanced Attack - Hecate: Cadenza will have their ATK reduced by 20% for 15s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "a-torch-illuminating-the-path",
+      "name": "A Torch Illuminating the Path",
+      "descriptions": [
+        "Casting Echo Skill grants 20% Attribute DMG Bonus for all Resonators in the team for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "a-forked-road-in-fates-heartland",
+      "name": "A Forked Road in Fate's Heartland",
+      "descriptions": [
+        "Upon entering the Maestro state, generate a field to Stagnate the nearby targets, which lasts for 4s. Leaving the Maestro state or switching to other Resonators removes the Stagnation effect early. Damage taken during the Maestro state is reduced by 30%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "a-night-to-depart-from-eternal-rest",
+      "name": "A Night to Depart From Eternal Rest",
+      "descriptions": [
+        "The DMG Multiplier of Enhanced Attack - Hecate is increased by 24%. During Movement of Fate and Finality and Murmurs in a Haunting Dream, command Hecate to cast 1 Apparition of Beyond - Hecate, dealing Havoc DMG equal to 216.42% of Phrolova's ATK (considered Echo Skill DMG) and granting 8 stacks of Aftersound on hit. If Phrolova is not the active Resonator during the Maestro state, targets take 40% more DMG from Hecate and Phrolova. If Phrolova is the active Resonator during the Maestro state, gain 60% Havoc DMG Bonus."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

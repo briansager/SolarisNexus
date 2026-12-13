@@ -154,5 +154,55 @@ export const mornyeReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "the-silent-observer",
+      "name": "The Silent Observer",
+      "descriptions": [
+        "Basic Attack &#8211; Wide Field Observation Mode becomes immune to interruption. The duration of Interfered MarkerInterfered MarkerTargets affected by Tune Rupture - Interfered or Tune Strain - Interfered take increased DMG from all nearby Resonators in the team. For every 1% of Mornye's Energy Regen exceeding 100%, their DMG is increased by 0.25%, up to 40%. is extended by 150%. Interfered Marker now grants DMG increase even when the target is not affected by Tune Rupture - InterferedTune Rupture - InterferedA target enters this state when they are hit by Tune Break under the Tune Rupture - Shifting state. Resonators who can respond to Tune Rupture- Interfered cause additional effects when attacking targets in this state. Tune Rupture- Interfered lasts for 8s. or Tune Strain - InterferedTune Strain - InterferedA target enters this state when they are hit by Tune Break under the Tune Strain - Shifting state. Resonators who can respond to Tune Strain - Interfered cause additional effects when attacking targets in this state. Tune Strain - Interfered lasts for 30s.. When Mornye applies Observation MarkerObservation MarkerWhen a Resonator in the team deals Tune Break DMG to a target inflicted with Observation Marker, Mornye inflicts an Interfered Marker on the target for 8s. on a target, she also inflicts Interfered Marker."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "morning-star-of-entropy",
+      "name": "Morning Star of Entropy",
+      "descriptions": [
+        "All nearby Resonators in the team gain Crit. DMG increase against targets with Interfered MarkerInterfered MarkerTargets affected by Tune Rupture - Interfered or Tune Strain - Interfered take increased DMG from all nearby Resonators in the team. For every 1% of Mornye's Energy Regen exceeding 100%, their DMG is increased by 0.25%, up to 40%.: Every 1% of Mornye's Energy Regen over 100% grants 0.2% Crit. DMG increase, up to 32%. Syntony FieldSyntony Field- Syntony Field lasts for 25s. - When the Syntony Field is generated, deal Fusion DMG, considered Resonance Liberation DMG. - Continuously restores HP for all nearby Resonators in the team within the Syntony Field, triggered once every 3s. - Increases the Off-Tune Buildup Rate of all nearby Resonators in the team within the Syntony Field by 50%. - Enhances the resistance to interruption of all nearby Resonators in the team within the Syntony Field. and High Syntony FieldHigh Syntony Field- High Syntony Field lasts for 25s. - Increases the DEF of all nearby Resonators in the team within the High Syntony Field by 20%. - Inherits the Syntony Field's boost to resistance to interruption and Off-Tune Buildup Rate. - Inherits the Syntony Field's healing effect and increases the Healing Multiplier by 40%. further increase the Off-Tune Buildup Rate of all nearby Resonators in the team by 20%."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "blueprint-of-recursion",
+      "name": "Blueprint of Recursion",
+      "descriptions": [
+        "Casting Resonance Skill - Distributed Array additionally restores 25 points of Concerto Energy and 100 Relative MomentumRelative MomentumMornye can hold up to 100 points of Relative Momentum. While in Wide Field Observation Mode, she gains Relative Momentum when Basic Attack - Wide Field Observation Mode, Dodge Counter - Wide Field Observation Mode, or Resonance Skill - Distributed Array hits the target. Mornye cannot gain Relative Momentum during Heavy Attack - Inversion., triggered once every 25s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "latent-variables-of-the-cosmos",
+      "name": "Latent Variables of the Cosmos",
+      "descriptions": [
+        "The healing of High Syntony FieldHigh Syntony Field- High Syntony Field lasts for 25s. - Increases the DEF of all nearby Resonators in the team within the High Syntony Field by 20%. - Inherits the Syntony Field's boost to resistance to interruption and Off-Tune Buildup Rate. - Inherits the Syntony Field's healing effect and increases the Healing Multiplier by 40%. is increased by 30%."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "time-dilation-effect",
+      "name": "Time Dilation Effect",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Liberation - Critical Protocol is increased by 40%. The DMG Multiplier of Tune Rupture Response - Particle Jet is increased by 160%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "to-the-far-shores-of-the-stars",
+      "name": "To the Far Shores of the Stars",
+      "descriptions": [
+        "Resonance Liberation - Critical Protocol deals 400% more DMG. If Mornye has not engaged in combat for over 4s, she restores Resonance Energy equal to 10% of her Max Resonance Energy every 0.2s."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

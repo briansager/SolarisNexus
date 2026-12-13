@@ -174,5 +174,55 @@ export const danjinReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "crimson-heart-of-justice",
+      "name": "Crimson Heart of Justice",
+      "descriptions": [
+        "When Danjin attacks a target with Resonance Skill's Incinerating WillIncinerating WillWhen Danjin attacks a target with Resonance Skill's Incinerating Will, her damage dealt is increased by 20%., her ATK is increased by 5% for 6s, stacking up to 6 times. Danjin loses 1 stacks of this effect each time she takes damage."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "dusted-mirror",
+      "name": "Dusted Mirror",
+      "descriptions": [
+        "When Danjin attacks a target with Resonance Skill's Incinerating WillIncinerating WillWhen Danjin attacks a target with Resonance Skill's Incinerating Will, her damage dealt is increased by 20%. her damage dealt is increased by 20%."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "fleeting-blossom",
+      "name": "Fleeting Blossom",
+      "descriptions": [
+        "Resonance Liberation DMG Bonus is increased by 30%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "solitary-carnation",
+      "name": "Solitary Carnation",
+      "descriptions": [
+        "When Danjin has more than 60 \"Ruby Blossom\", her Crit. Rate is increased by 15%. This effect lasts until the end of Heavy Attack: Scatterbloom even after all \"Ruby Blossom\" is consumed when casting Heavy Attack: Chaoscleave."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "reigning-blade",
+      "name": "Reigning Blade",
+      "descriptions": [
+        "Danjin's Havoc DMG Bonus is increased by 15%, and further increased by another 15% when her HP is lower than 60%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "bloodied-jade",
+      "name": "Bloodied Jade",
+      "descriptions": [
+        "Heavy Attack Chaoscleave increases the ATK of all team members by 20% for 20s."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

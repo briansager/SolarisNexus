@@ -171,5 +171,55 @@ export const roverSpectroReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "odyssey-of-beginnings",
+      "name": "Odyssey of Beginnings",
+      "descriptions": [
+        "Rover's Crit. Rate is increased by 15% for 7s when casting Resonance Skill Resonating Slashes or Resonance Skill Resonating Spin."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "microcosmic-murmurs",
+      "name": "Microcosmic Murmurs",
+      "descriptions": [
+        "Rover's Spectro DMG Bonus is increased by 20%."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "visages-of-dust",
+      "name": "Visages of Dust",
+      "descriptions": [
+        "Rover's Energy Regen is increased by 20%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "resonating-lamella",
+      "name": "Resonating Lamella",
+      "descriptions": [
+        "When casting Resonance Liberation Echoing Resonance[1], Rover continuously restores HP for all team members: HP equal to 20% of Rover's ATK will be restored every second for 5s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "temporal-virtuoso",
+      "name": "Temporal Virtuoso",
+      "descriptions": [
+        "Rover's Resonance Liberation DMG Bonus is increased by 40%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "echoes-of-wanderlust",
+      "name": "Echoes of Wanderlust",
+      "descriptions": [
+        "Resonance Skill Resonating Slashes and Resonance Skill Resonating Spin reduces the target's Spectro DMG RES by 10% on hit for 20s."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

@@ -182,5 +182,55 @@ export const phoebeReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "warm-light-and-bedside-wishes",
+      "name": "Warm Light and Bedside Wishes",
+      "descriptions": [
+        "When in Absolution, Resonance Liberation Dawn of Enlightenment now increases DMG Multiplier by 480% instead of 255%. When in Confession, Resonance Liberation Dawn of Enlightenment increases DMG Multiplier by 90% and applies Spectro Frazzle to the targets with the maximum stack the targets can receive."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "a-boat-adrift-in-tears",
+      "name": "A Boat Adrift in Tears",
+      "descriptions": [
+        "When in Absolution, DMG dealt by Outro Skills to targets with Spectro FrazzleSpectro Frazzle- While Spectro Frazzle lasts, it deals periodic Spectro DMG to the target. The target loses 1 stack of the effect with each instance of damage. - The DMG of Spectro Frazzle scales with its stacks. is Amplified by 120%. When in Confession, Silent Prayer grants 120% more DMG Amplification for Spectro Frazzle."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "daisy-wreaths-and-dreams",
+      "name": "Daisy Wreaths and Dreams",
+      "descriptions": [
+        "When in Absolution, the DMG Multiplier of Heavy Attack Starflash is increased by 91%. When in Confession, the DMG Multiplier of Heavy Attack Starflash is increased by 249%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "ringing-bells-on-wings-aloft",
+      "name": "Ringing Bells on Wings Aloft",
+      "descriptions": [
+        "When Basic Attack, Basic Attack Chamuel's Star, Dodge Counter, or Chamuel‘s Star: Dodge Counter hits, the target's Spectro RES is reduced by 10% for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "prayer-to-the-distant-light",
+      "name": "Prayer to the Distant Light",
+      "descriptions": [
+        "Casting Intro Skill Golden Grace increases Phoebe's Spectro DMG Bonus by 12% for 15s."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "whispering-chirps-in-silence",
+      "name": "Whispering Chirps in Silence",
+      "descriptions": [
+        "Targets entering the Ring of Mirrors are stagnated for an additional 2s. The stagnation effect affects all targets entering the Ring of Mirrors and can be applied to 12 targets max for each Ring of Mirrors. Each target will only be affected by this effect once. When in Absolution or Confession, summoning a Ring of Mirrors with Resonance Skill increases Phoebe's ATK by 10% for 20s, and triggers an extra Heavy Attack Starflash at the Ring of Mirrors' location. This Heavy Attack Starflash does not consume Divine Voice and is not considered as casting a Heavy Attack."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

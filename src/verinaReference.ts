@@ -171,5 +171,55 @@ export const verinaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "moment-of-emergence",
+      "name": "Moment of Emergence",
+      "descriptions": [
+        "Outro Skill Blossom grants the next character a continuous Healing effect, recovering HP by 20% of Verina's ATK every 5s for 30s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "sprouting-reflections",
+      "name": "Sprouting Reflections",
+      "descriptions": [
+        "Resonance Skill Botany Experiment additionally grants 1 Photosynthesis Energy and 10 Concerto Energy."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "the-choice-to-flourish",
+      "name": "The Choice to Flourish",
+      "descriptions": [
+        "Healing of Resonance Liberation's Photosynthesis Mark is increased by 12%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "blossoming-embrace",
+      "name": "Blossoming Embrace",
+      "descriptions": [
+        "Heavy Attack Starflower Blooms, Mid-Air Attack Starflower Blooms, Resonance Liberation Arboreal Flourish and Outro Skill Blossom increases the Spectro DMG Bonus of all team members by 15% for 24s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "miraculous-blooms",
+      "name": "Miraculous Blooms",
+      "descriptions": [
+        "When Verina heals a team member with HP less than 50%, her Healing is increased by 20%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "joyous-harvest",
+      "name": "Joyous Harvest",
+      "descriptions": [
+        "Heavy Attack Starflower Blooms and Mid-air Attack Starflower Blooms deal 20% more DMG. They will trigger Coordinated Attack 1 time and heal all characters nearby. The damage of this Coordinated Attack and the Healing are equal to those of the Resonance Liberation's Photosynthesis Mark."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

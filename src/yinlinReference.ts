@@ -164,5 +164,55 @@ export const yinlinReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "moralitys-crossroad",
+      "name": "Morality's Crossroad",
+      "descriptions": [
+        "Resonance Skill Magnetic Roar and Lightning Execution deal 70% more damage."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "ensnarled-by-rapport",
+      "name": "Ensnarled By Rapport",
+      "descriptions": [
+        "Resonance Skill Electromagnetic Blast recovers an additional 5 \"Judgement Point(s)\" and 5 Resonance Energy on hit."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "unyielding-verdict",
+      "name": "Unyielding Verdict",
+      "descriptions": [
+        "Forte Circuit Judgment Strike's DMG multiplier is increased by 55%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "steadfast-conviction",
+      "name": "Steadfast Conviction",
+      "descriptions": [
+        "When Forte Circuit Judgment Strike hits a target, the ATK of all team members is increased by 20% for 12s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "resounding-will",
+      "name": "Resounding Will",
+      "descriptions": [
+        "Resonance Liberation Thundering Wrath deals 100% extra damage to targets with Forte Circuit's Sinner's Mark or Punishment Mark."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "pursuit-of-justice",
+      "name": "Pursuit of Justice",
+      "descriptions": [
+        "In the first 30s after casting Resonance Liberation Thundering Wrath, when Yinlin's Basic Attack hits a target, Furious Thunder will be triggered, dealing Electro DMG equal to 419.59% of Yinlin's ATK. Every Basic Attack hit can trigger Furious Thunder 1 time, up to 4 times. This is considered Resonance Skill DMG."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

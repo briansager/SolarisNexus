@@ -162,5 +162,55 @@ export const youhuReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "waterside-respite",
+      "name": "Waterside Respite",
+      "descriptions": [
+        "Youhu has a 10% chance to gain immunity to damage and interruption after casting Lucky DrawLucky DrawYouhu obtains a random Antique after the Lucky Draw. With an Antique, her next Basic Attack will activate the corresponding Antique Appraisal. Only one Antique can exist at a time, and the newly drawn Antique will replace the existing one.. This effect lasts for 5s or until she is switched out."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "sunroom-siesta",
+      "name": "Sunroom Siesta",
+      "descriptions": [
+        "The DMG bonus of Antithesis, Triplet, and Perfect Rhyme on Poetic Essence is doubled."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "restless-sleep",
+      "name": "Restless Sleep",
+      "descriptions": [
+        "Youhu's ATK is increased by 20%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "frosted-lullaby",
+      "name": "Frosted Lullaby",
+      "descriptions": [
+        "Every time Resonance Skill Scroll Divination is cast, there is a 20% chance that the skill will not enter Cooldown."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "dreamland-meander",
+      "name": "Dreamland Meander",
+      "descriptions": [
+        "When Intro Skill Scroll of Wonders is cast, Youhu's Crit. Rate is increased by 15% for 14s."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "slumber-evermore",
+      "name": "Slumber Evermore",
+      "descriptions": [
+        "When casting Resonance Skill Antique Appraisal, gain 1 stack of Sky Blue, stackable up to 4 times, lasting for 7s. Each stack increases Youhu's Crit. DMG by 15%."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

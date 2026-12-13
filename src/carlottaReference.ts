@@ -160,5 +160,55 @@ export const carlottaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "beauty-blazes-brightest-before-it-fades",
+      "name": "Beauty Blazes Brightest Before It Fades",
+      "descriptions": [
+        "When Carlotta deals DMG to a target inflicted with Deconstruction, the Crit. Rate of this instance of DMG is increased by 12.5%. When Resonance Skill Chromatic Splendor hits a target inflicted with Dispersion, Carlotta additionally restores 30 points of Substance."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "fallen-petals-give-life-to-new-blooms",
+      "name": "Fallen Petals Give Life to New Blooms",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Liberation Fatal Finale is increased by 126%."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "adelante-cortado-spinning-in-grace",
+      "name": "Adelante, Cortado, Spinning in Grace",
+      "descriptions": [
+        "Enable Outro Skill Kaleidoscope Sparks: Deal 1 additional strike at the end of Outro Skill Closing Remark, dealing Glacio DMG equal to 1032.18% of Carlotta's ATK. The DMG Multiplier of Resonance Skill Art of Violence and Resonance Skill Chromatic Splendor is increased by 93%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "yesterdays-raindrops-make-finest-wine",
+      "name": "Yesterday's Raindrops Make Finest Wine",
+      "descriptions": [
+        "Casting Heavy Attack, Heavy Attack Containment Tactics, and Heavy Attack Imminent Oblivion grants all Resonators in the team 25% Resonance Skill DMG Bonus for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "toast-to-past-today-and-every-day-to-come",
+      "name": "Toast to Past, Today, and Every Day to Come",
+      "descriptions": [
+        "The DMG Multiplier of Heavy Attack Imminent Oblivion is increased by 47%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "as-the-curtain-falls-i-remain-what-i-am",
+      "name": "As the Curtain Falls, I Remain What I Am",
+      "descriptions": [
+        "Shots of Resonance Liberation Death Knell deal higher DMG and shoot out double the number of crystal shards, representing a total increase of 186.6% in the DMG Multiplier of Resonance Liberation Death Knell. Shots of Resonance Liberation Death Knell inflict Scattering on targets when hit, during which the target is immobilized. This effect is removed after 1.5s or when the target receives DMG."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

@@ -160,5 +160,55 @@ export const luukHerssenReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "gold-kindled-in-ash",
+      "name": "Gold Kindled in Ash",
+      "descriptions": [
+        "Luuk Herssen gains 150% Mid-air Attack DMG Bonus. The max stack limit of Dawnlit KeepDawnlit KeepMax 1 stack. When taking damage from the enemies, consume 1 stack to reduce the DMG taken by 60% and gain immunity to interruptions for 1s. This effect can be triggered 1 time per second. is increased by 1. When in the Aureate Judge state, casting Resonance Skill Aureole of Execution grants 1 stacks of Dawnlit Keep."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "avalanche-roaring-in-eyes",
+      "name": "Avalanche Roaring in Eyes",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Liberation Rewritten in Winter's Margins is increased by 60%. This DMG Multiplier increase effect is stackable with that of Endnotes on the EndgameEndnotes on the EndgameCasting any form of Resonance Skill Aureole of Execution grants 1 stacks of Endnotes on the Endgame, which increases the DMG Multiplier of Resonance Liberation Rewritten in Winter's Margins by 25%, stacking up to 3 times. Casting Resonance Liberation Rewritten in Winter's Margins or switching to another Resonator removes all stacks.. Inherent Skill Uncaused Diagnosis is enhanced: When Luuk Herssen deals damage to targets inflicted with Tune Strain - InterferedTune Strain - InterferedA target enters this state when they are hit by Tune Break under the Tune Strain - Shifting state. Resonators who can respond to Tune Strain - Interfered cause additional effects when attacking targets in this state. Tune Strain - Interfered lasts for 30s., every 10 points of Tune Break Boost he has now Amplify this instance of damage by 10%. This effect now increases the DMG Amplification up to 60% instead of 30%."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "spine-tempered-by-golden-rain",
+      "name": "Spine Tempered by Golden Rain",
+      "descriptions": [
+        "The DMG Multipliers of all forms of Resonance Skill Aureole of Execution are increased by 136% in the Aureate Judge state. Casting Aureole of Execution: Glare increases the DMG Multipliers of the next Mid-Attack - Gavel of Earthshaker and Ichor DepositIchor DepositIchor Deposit detonates automatically after 5s, dealing Spectro DMG, considered Basic Attack DMG. by 136%. Inherent Skill Pulses Under the Snow is enhanced: Perpetuating Daytime now stacks up to 4 times."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "pulse-thrumming-under-rime",
+      "name": "Pulse Thrumming Under Rime",
+      "descriptions": [
+        "After a Resonator in the team deals Tune BreakTune BreakWhen the target's Off-Tune Level is maxed, they enter the Mistune state: The active Resonator in the team may perform Tune Break Skill on the target, dealing DMG and causing the target to leave the Mistune state. If the target is of the Common Class, Resonators in the team may directly deal Tune Break DMG with some of their regular skills on hit. The target leaves the Mistune state afterward. DMG, all Resonators in the team deal 20% more DMG for 20s. This effect is unstackable."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "through-the-stillness-of-snowstorm",
+      "name": "Through the Stillness of Snowstorm",
+      "descriptions": [
+        "Intro Skill Before Injection of Dawn and Outro Skill Bow to the Last Light gain 80% DMG Bonus. Resonance Skill Golden Reflux has its DMG Multiplier increased by 50% and Cooldown reduced by 2s, and gains 1 more charge."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "dawn-unfurling-over-frostlands",
+      "name": "Dawn Unfurling over Frostlands",
+      "descriptions": [
+        "When nearby Resonators in the team deal Tune BreakTune BreakWhen the target's Off-Tune Level is maxed, they enter the Mistune state: The active Resonator in the team may perform Tune Break Skill on the target, dealing DMG and causing the target to leave the Mistune state. If the target is of the Common Class, Resonators in the team may directly deal Tune Break DMG with some of their regular skills on hit. The target leaves the Mistune state afterward. DMG, all forms of Resonance Skill Aureole of Execution, Ichor DepositIchor DepositIchor Deposit detonates automatically after 5s, dealing Spectro DMG, considered Basic Attack DMG., and Mid-air Attack - Gavel of Earthshaker deal 30% more DMG to the target for 25s. Each stack of Endnotes on the EndgameEndnotes on the EndgameCasting any form of Resonance Skill Aureole of Execution grants 1 stacks of Endnotes on the Endgame, which increases the DMG Multiplier of Resonance Liberation Rewritten in Winter's Margins by 25%, stacking up to 3 times. Casting Resonance Liberation Rewritten in Winter's Margins or switching to another Resonator removes all stacks. additionally grants Resonance Liberation Rewritten in Winter's Margins 40% DMG Bonus, up to 120%. When Luuk Herssen deals damage to targets inflicted with Tune Strain - InterferedTune Strain - InterferedA target enters this state when they are hit by Tune Break under the Tune Strain - Shifting state. Resonators who can respond to Tune Strain - Interfered cause additional effects when attacking targets in this state. Tune Strain - Interfered lasts for 30s., the stack count of Tune Strain - Interfered on the target is increased by 2. This effect ignores the max stack limit."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

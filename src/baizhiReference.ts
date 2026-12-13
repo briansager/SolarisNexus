@@ -163,5 +163,55 @@ export const baizhiReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "complex-simplicity",
+      "name": "Complex Simplicity",
+      "descriptions": [
+        "Resonance Skill Emergency Plan additionally restores 2.5 Resonance Energy for every 1 ConcentrationConcentrationBaizhi can hold up to 4 Concentration. Baizhi obtains 1 Concentration for every Basic Attack on hit. consumed."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "silent-tundra",
+      "name": "Silent Tundra",
+      "descriptions": [
+        "Resonance Skill Emergency Plan increases Baizhi's Glacio DMG Bonus by 15% and her Healing by 15% if she has 4 ConcentrationConcentrationBaizhi can hold up to 4 Concentration. Baizhi obtains 1 Concentration for every Basic Attack on hit.. These effects last for 12s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "veritas-lux-mea",
+      "name": "Veritas Lux Mea",
+      "descriptions": [
+        "Intro Skill Overflowing Frost increases Baizhi's Max HP by 12% for 10s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "eternal-verity",
+      "name": "Eternal Verity",
+      "descriptions": [
+        "Upon casting Resonance Liberation Momentary Union, Resonance Liberation Remnant Entities gains the following enhancements: - Remnant Entities can be performed 2 more time(s); - Healing multiplier of Remnant Entities is increased by 20%; - Remnant Entities deals additional Glacio DMG equal to 1.20% of Baizhi's Max HP."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "a-wish-answered",
+      "name": "A Wish Answered",
+      "descriptions": [
+        "If a team member is knocked out when Baizhi is alive on the team, immediately revive them and restore 100% of their Max HP. This effect can be triggered once every 10 minute(s)."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "seekers-devotion",
+      "name": "Seeker's Devotion",
+      "descriptions": [
+        "When Euphonia is picked up, increase the Glacio DMG Bonus of all characters nearby by 12% for 20s."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

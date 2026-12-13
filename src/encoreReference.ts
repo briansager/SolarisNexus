@@ -171,5 +171,55 @@ export const encoreReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "woolys-fairy-tale",
+      "name": "Wooly's Fairy Tale",
+      "descriptions": [
+        "When Basic Attack hits a target, Encore's Fusion DMG Bonus is increased by 3%, stacking up to 4 times for 6s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "sheep-counting-lullaby",
+      "name": "Sheep-counting Lullaby",
+      "descriptions": [
+        "Encore additionally restores 10 Resonance Energy when casting Basic Attack Woolies Attack or Resonance Skill Energetic Welcome. This can be triggered once every 10s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "fog-the-black-shores",
+      "name": "Fog? The Black Shores!",
+      "descriptions": [
+        "The DMG multiplier[Notes 1] of Heavy Attack Cloudy Frenzy and Heavy Attack Cosmos Rupture is increased by 40%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "adventure-lets-go",
+      "name": "Adventure? Let's go!",
+      "descriptions": [
+        "Heavy Attack Cosmos Rupture increases the Fusion DMG Bonus of all team members by 20% for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "hero-takes-the-stage",
+      "name": "Hero Takes the Stage!",
+      "descriptions": [
+        "Resonance Skill DMG Bonus is increased by 35%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "woolies-save-the-world",
+      "name": "Woolies Save the World!",
+      "descriptions": [
+        "During Resonance Liberation Cosmos Rave, Encore gains 1 stack(s) of \"Lost Lamb\" every time she deals damage, each stack increasing her ATK by 5% for 10s, stacking up to 5 time(s)."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

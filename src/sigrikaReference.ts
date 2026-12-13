@@ -160,5 +160,55 @@ export const sigrikaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "the-gleam-meant-for-radiance",
+      "name": "The Gleam Meant for Radiance",
+      "descriptions": [
+        "The DMG Multipliers of Basic Attack - Elucidated, Dodge Counter - Decipher, Resonance Skill - BIG BOOMY BOOM!, and Resonance Skill - Soliskin to the Aid are increased by 70%. Sigrika becomes immune to interruptions while casting Basic Attack - Elucidated, Resonance Skill - BIG BOOMY BOOM!, and Resonance Skill - Soliskin to the Aid. EncapsulatedEncapsulatedWhen any nearby Resonators in the team cast Echo Skills, Stagnate the target and consume 1 stacks of Encapsulated. Encapsulated stacks up to 2 times. All stacks of Encapsulated are removed when Sigrika is removed from the lineup. now stacks up to 3 times. After casting Outro Skill In This Very Moment, Sigrika obtains 1 additional stacks."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "the-bitterness-steeped-in-hope",
+      "name": "The Bitterness Steeped in Hope",
+      "descriptions": [
+        "The DMG Multiplier of Forte Circuit - Learn My True Name is increased by 120%. When not in combat for over 4s, Sigrika gains DivergentDivergentThe next time Sigrika obtains a Rune, she additionally obtains a Rune of the opposite type and removes Divergent. When Sigrika holds Divergent and Convergent at the same time, Convergent takes priority. When Sigrika holds 100 points of Full Stop, Divergent doesn't take effect.. This effect is active for up to 1 time every 4s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "i-flee-yet-i-seek",
+      "name": "I Flee, Yet I Seek",
+      "descriptions": [
+        "Innate Gift?Innate Gift?Sigrika can hold up to 2 stacks of Innate Gift?. Each stack grants Runic Outburst, Runic Chain Whip, Runic Soliskin and Forte Circuit - Learn My True Name 30% DMG Amplification. This effect ends after Sigrika casts Forte Circuit - Learn My True Name or is switched off the field. now stacks up to 4 times and is no longer removed after Sigrika casts Forte Circuit - Learn My True Name or is switched off the field. When not in combat, all Innate Gift?Innate Gift?Sigrika can hold up to 2 stacks of Innate Gift?. Each stack grants Runic Outburst, Runic Chain Whip, Runic Soliskin and Forte Circuit - Learn My True Name 30% DMG Amplification. This effect ends after Sigrika casts Forte Circuit - Learn My True Name or is switched off the field. stacks are removed every 30s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "i-lose-yet-i-gain",
+      "name": "I Lose, Yet I Gain",
+      "descriptions": [
+        "When a Resonator in the team casts Echo Skill, all Resonators in the team gain an 20% ATK increase for 20s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "until-submerged-by-the-dark",
+      "name": "Until Submerged by the Dark",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Liberation Where Trust Leads Me! is increased by 30%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "true-names-resurfaced-rising-in-light",
+      "name": "True Names Resurfaced, Rising in Light",
+      "descriptions": [
+        "Targets take 30% more DMG from Sigrika. Innate Gift?Innate Gift?Sigrika can hold up to 2 stacks of Innate Gift?. Each stack grants Runic Outburst, Runic Chain Whip, Runic Soliskin and Forte Circuit - Learn My True Name 30% DMG Amplification. This effect ends after Sigrika casts Forte Circuit - Learn My True Name or is switched off the field. gains following effects: - Each stack additionally grants Runic Outburst, Runic Chain Whip, Runic Soliskin, and Forte Circuit - Learn My True Name 15% DMG Amplification, up to 60%. - Each stack causes Runic Outburst, Runic Chain Whip, Runic Soliskin, and Forte Circuit - Learn My True Name to ignore 7.5% of the target's DEF when dealing damage, up to 30%."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

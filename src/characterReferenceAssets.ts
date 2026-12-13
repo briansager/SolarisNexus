@@ -912,6 +912,132 @@ export const roverElectroChainIconPaths: Readonly<Record<string, string>> = {
   'earthquaking-rumble': './assets/characters/5star/Rover-Electro/Sequence_Node_Earthquaking_Rumble.png',
   'minds-depths-in-a-casket': './assets/characters/5star/Rover-Electro/Sequence_Node_Mind%27s_Depths_in_a_Casket.png',
 };
+export const lilySkillIconPaths: Readonly<Record<string, string>> = {
+  'blooming-dream': './assets/characters/5star/Lily/Skill_Blooming_Dream.png',
+  'blooming-fragrance': './assets/characters/5star/Lily/Skill_Blooming_Fragrance.png',
+  'dream-blend': './assets/characters/5star/Lily/Skill_Dream_Blend.png',
+  'dreamland-of-flowers': './assets/characters/5star/Lily/Skill_Dreamland_of_Flowers.png',
+  'flowers-for-you': './assets/characters/5star/Lily/Skill_Flowers_for_You.png',
+  'into-the-dream-cradle': './assets/characters/5star/Lily/Skill_Into_the_Dream_Cradle.png',
+  'mend-and-cleanse': './assets/characters/5star/Lily/Skill_Mend_and_Cleanse.png',
+  'woven-scent': './assets/characters/5star/Lily/Skill_Woven_Scent.png',
+};
+export const lilyChainIconPaths: Readonly<Record<string, string>> = {
+  'listen-a-requiem-from-the-dream-cradle': './assets/characters/5star/Lily/Sequence_Node_Listen%2C_a_Requiem_from_the_Dream_Cradle.png',
+  'look-white-flowers-from-the-ruins-of-dreams': './assets/characters/5star/Lily/Sequence_Node_Look%2C_White_Flowers_from_the_Ruins_of_Dreams.png',
+  'may-my-reverie-never-end': './assets/characters/5star/Lily/Sequence_Node_May_My_Reverie_Never_End.png',
+  'may-you-find-peace-in-endless-light': './assets/characters/5star/Lily/Sequence_Node_May_You_Find_Peace_in_Endless_Light.png',
+  'may-your-past-sink-into-silence': './assets/characters/5star/Lily/Sequence_Node_May_Your_Past_Sink_into_Silence.png',
+  'may-your-soul-wander-no-more': './assets/characters/5star/Lily/Sequence_Node_May_Your_Soul_Wander_No_More.png',
+};
+export const lucySkillIconPaths: Readonly<Record<string, string>> = {
+  'countermeasure-program': './assets/characters/5star/Lucy/Skill_Countermeasure_Program.png',
+  'depths-of-blackwall': './assets/characters/5star/Lucy/Skill_Depths_of_Blackwall.png',
+  'function-cracking': './assets/characters/5star/Lucy/Skill_Function_Cracking.png',
+  'ghost-cyberware': './assets/characters/5star/Lucy/Skill_Ghost_Cyberware.png',
+  'netrunner': './assets/characters/5star/Lucy/Skill_Netrunner.png',
+  'outdated-hallucination': './assets/characters/5star/Lucy/Skill_Outdated_Hallucination.png',
+  'protocol-breach': './assets/characters/5star/Lucy/Skill_Protocol_Breach.png',
+  'tune-break-pistols': './assets/characters/5star/Lucy/Skill_Tune_Break_Pistols.png',
+  'data-crash': './assets/characters/5star/Lucy/Skill_Tune_Break_Pistols.png',
+};
+export const lucyChainIconPaths: Readonly<Record<string, string>> = {
+  'a-broken-path-to-hell': './assets/characters/5star/Lucy/Sequence_Node_A_Broken_Path_to_Hell.png',
+  'cyberpunk': './assets/characters/5star/Lucy/Sequence_Node_Cyberpunk.png',
+  'i-really-want-to-stay-at-your-house': './assets/characters/5star/Lucy/Sequence_Node_I_Really_Want_to_Stay_At_Your_House.png',
+  'no-living-legends-in-night-city': './assets/characters/5star/Lucy/Sequence_Node_No_Living_Legends_in_Night_City.png',
+  'the-blackwall-the-past-the-escape': './assets/characters/5star/Lucy/Sequence_Node_The_Blackwall%2C_the_Past%2C_the_Escape.png',
+  'the-moon-a-ticket-and-a-dream': './assets/characters/5star/Lucy/Sequence_Node_The_Moon%2C_a_Ticket%2C_and_a_Dream.png',
+};
+export const qingxiaoSkillIconPaths: Readonly<Record<string, string>> = {
+  'billows-beneath-heaven': './assets/characters/5star/Qingxiao/Skill_Billows_Beneath_Heaven.png',
+  'formless-heart-sword': './assets/characters/5star/Qingxiao/Skill_Formless_Heart_Sword.png',
+  'lingering-song': './assets/characters/5star/Qingxiao/Skill_Lingering_Song.png',
+  'sea-of-thought-world-of-dust': './assets/characters/5star/Qingxiao/Skill_Sea_of_Thought%2C_World_of_Dust.png',
+  'severing-note': './assets/characters/5star/Qingxiao/Skill_Severing_Note.png',
+  'to-know-to-banish': './assets/characters/5star/Qingxiao/Skill_To_Know%2C_To_Banish.png',
+  'tonality-shift': './assets/characters/5star/Qingxiao/Skill_Tonality_Shift.png',
+  'tune-break-sword': './assets/characters/5star/Qingxiao/Skill_Tune_Break_Sword.png',
+  'draw-and-sunder': './assets/characters/5star/Qingxiao/Skill_Tune_Break_Sword.png',
+};
+export const qingxiaoChainIconPaths: Readonly<Record<string, string>> = {
+  'cleanse-this-tarnished-age-till-all-runs-clear': './assets/characters/5star/Qingxiao/Sequence_Node_Cleanse_This_Tarnished_Age%2C_Till_All_Runs_Clear.png',
+  'cold-steel-that-longs-to-warm-the-snow': './assets/characters/5star/Qingxiao/Sequence_Node_Cold_Steel_That_Longs_to_Warm_the_Snow.png',
+  'dreams-fade-sword-abides': './assets/characters/5star/Qingxiao/Sequence_Node_Dreams_Fade%2C_Sword_Abides.png',
+  'like-clouds-that-meet-and-drift-apart': './assets/characters/5star/Qingxiao/Sequence_Node_Like_Clouds_That_Meet_and_Drift_Apart.png',
+  'like-petals-that-fall-without-a-sound': './assets/characters/5star/Qingxiao/Sequence_Node_Like_Petals_That_Fall_Without_a_Sound.png',
+  'wherever-the-road-leads-side-by-side': './assets/characters/5star/Qingxiao/Sequence_Node_Wherever_the_Road_Leads%2C_Side_by_Side.png',
+};
+export const rebeccaSkillIconPaths: Readonly<Record<string, string>> = {
+  'gloves-are-comin-off': './assets/characters/5star/Rebecca/Skill_Gloves_Are_Comin%27_Off%21.png',
+  'left-an-opening': './assets/characters/5star/Rebecca/Skill_Left_an_Opening%21.png',
+  'my-turn': './assets/characters/5star/Rebecca/Skill_My_Turn%21.png',
+  'party-til-dawn': './assets/characters/5star/Rebecca/Skill_Party_%27til_Dawn%21.png',
+  'preem-choom': './assets/characters/5star/Rebecca/Skill_Preem_Choom.png',
+  'tactical-tweaks': './assets/characters/5star/Rebecca/Skill_Tactical_Tweaks.png',
+  'tag-youre-it': './assets/characters/5star/Rebecca/Skill_Tag%2C_You%27re_It%21.png',
+  'tune-break-pistols': './assets/characters/5star/Rebecca/Skill_Tune_Break_Pistols.png',
+  'hack-meltdown': './assets/characters/5star/Rebecca/Skill_Tune_Break_Pistols.png',
+};
+export const rebeccaChainIconPaths: Readonly<Record<string, string>> = {
+  'dont-sweat-your-six': './assets/characters/5star/Rebecca/Sequence_Node_Don%27t_Sweat_Your_Six%21.png',
+  'dreamin-on-the-edge': './assets/characters/5star/Rebecca/Sequence_Node_Dreamin%27_on_the_Edge.png',
+  'got-ya-covered': './assets/characters/5star/Rebecca/Sequence_Node_Got_Ya_Covered%21.png',
+  'maybe-just-maybe': './assets/characters/5star/Rebecca/Sequence_Node_Maybe%2C_Just_Maybe....png',
+  'oh-hey-choom': './assets/characters/5star/Rebecca/Sequence_Node_Oh%2C_Hey_Choom%21.png',
+  'try-not-to-get-in-the-way': './assets/characters/5star/Rebecca/Sequence_Node_Try_Not_to_Get_in_the_Way%21.png',
+};
+export const suisuiSkillIconPaths: Readonly<Record<string, string>> = {
+  'glimmering-gold': './assets/characters/5star/Suisui/Skill_Glimmering_Gold.png',
+  'lambent-gold': './assets/characters/5star/Suisui/Skill_Lambent_Gold.png',
+  'rippling-water': './assets/characters/5star/Suisui/Skill_Rippling_Water.png',
+  'sky-over-water': './assets/characters/5star/Suisui/Skill_Sky_Over_Water.png',
+  'song-of-thoroughfare': './assets/characters/5star/Suisui/Skill_Song_of_Thoroughfare.png',
+  'tinkling-jade': './assets/characters/5star/Suisui/Skill_Tinkling_Jade.png',
+  'vernal-screen': './assets/characters/5star/Suisui/Skill_Vernal_Screen.png',
+};
+export const suisuiChainIconPaths: Readonly<Record<string, string>> = {
+  'autumn-mountains-in-choir-sing': './assets/characters/5star/Suisui/Sequence_Node_Autumn_Mountains_in_Choir_Sing.png',
+  'clouds-pour-like-molten-gold': './assets/characters/5star/Suisui/Sequence_Node_Clouds_Pour_Like_Molten_Gold.png',
+  'i-long-to-ride-the-eastern-wind': './assets/characters/5star/Suisui/Sequence_Node_I_Long_To_Ride_The_Eastern_Wind.png',
+  'mountains-washed-into-paintings': './assets/characters/5star/Suisui/Sequence_Node_Mountains_Washed_Into_Paintings.png',
+  'sparse-curtains-invite-evening-glow': './assets/characters/5star/Suisui/Sequence_Node_Sparse_Curtains_Invite_Evening_Glow.png',
+  'staying-true-to-this-splendid-realm': './assets/characters/5star/Suisui/Sequence_Node_Staying_True_To_This_Splendid_Realm.png',
+};
+export const suomingSkillIconPaths: Readonly<Record<string, string>> = {
+  'bound-obsession-forged-mind': './assets/characters/5star/Suoming/Skill_Bound_Obsession%2C_Forged_Mind.png',
+  'canopy-rumble': './assets/characters/5star/Suoming/Skill_Canopy_Rumble.png',
+  'furled-canopy-flash-rift': './assets/characters/5star/Suoming/Skill_Furled_Canopy_Flash_Rift.png',
+  'furled-canopy-rift-cleaver': './assets/characters/5star/Suoming/Skill_Furled_Canopy_Rift_Cleaver.png',
+  'rain-soaked-covenant': './assets/characters/5star/Suoming/Skill_Rain-Soaked_Covenant.png',
+  'sunken-seal-forged-lock': './assets/characters/5star/Suoming/Skill_Sunken_Seal%2C_Forged_Lock.png',
+  'umbral-canopy-miasma-lock': './assets/characters/5star/Suoming/Skill_Umbral_Canopy_Miasma_Lock.png',
+};
+export const suomingChainIconPaths: Readonly<Record<string, string>> = {
+  'breaking-thunder-slaying-evil': './assets/characters/5star/Suoming/Sequence_Node_Breaking_Thunder%2C_Slaying_Evil.png',
+  'covenant-borne-upon-the-heart': './assets/characters/5star/Suoming/Sequence_Node_Covenant_Borne_Upon_the_Heart.png',
+  'into-the-blight-rain': './assets/characters/5star/Suoming/Sequence_Node_Into_the_Blight_Rain.png',
+  'lone-canopy-solitary-road': './assets/characters/5star/Suoming/Sequence_Node_Lone_Canopy%2C_Solitary_Road.png',
+  'nine-shadows-at-her-side': './assets/characters/5star/Suoming/Sequence_Node_Nine_Shadows_at_Her_Side.png',
+  'seal-deep-never-forgotten': './assets/characters/5star/Suoming/Sequence_Node_Seal_Deep%2C_Never_Forgotten.png',
+};
+export const yangyangXuanlingSkillIconPaths: Readonly<Record<string, string>> = {
+  'as-the-wind-wills': './assets/characters/5star/Yangyang Xuanling/Skill_As_the_Wind_Wills.png',
+  'feathers-edge': './assets/characters/5star/Yangyang Xuanling/Skill_Feather%27s_Edge.png',
+  'hush-of-a-thousand-voices': './assets/characters/5star/Yangyang Xuanling/Skill_Hush_of_a_Thousand_Voices.png',
+  'one-life-one-blade': './assets/characters/5star/Yangyang Xuanling/Skill_One_Life%2C_One_Blade.png',
+  'skybound-feather': './assets/characters/5star/Yangyang Xuanling/Skill_Skybound_Feather.png',
+  'the-way-of-ten-thousand-voices': './assets/characters/5star/Yangyang Xuanling/Skill_The_Way_of_Ten_Thousand_Voices.png',
+  'unbroken-vow': './assets/characters/5star/Yangyang Xuanling/Skill_Unbroken_Vow.png',
+};
+export const yangyangXuanlingChainIconPaths: Readonly<Record<string, string>> = {
+  'across-the-miles-a-letter-and-my-longing': './assets/characters/5star/Yangyang Xuanling/Sequence_Node_Across_the_Miles%2C_a_Letter_and_My_Longing.png',
+  'at-the-winds-breath-the-blossoms-wake': './assets/characters/5star/Yangyang Xuanling/Sequence_Node_At_the_Wind%27s_Breath%2C_the_Blossoms_Wake.png',
+  'let-the-azure-keep-its-light': './assets/characters/5star/Yangyang Xuanling/Sequence_Node_Let_the_Azure_Keep_Its_Light.png',
+  'my-grief-follows-you-into-the-clouds': './assets/characters/5star/Yangyang Xuanling/Sequence_Node_My_Grief_Follows_You_into_the_Clouds.png',
+  'river-carries-her-song-away': './assets/characters/5star/Yangyang Xuanling/Sequence_Node_River_Carries_Her_Song_Away.png',
+  'take-wing-take-wing': './assets/characters/5star/Yangyang Xuanling/Sequence_Node_Take_Wing._Take_Wing..png',
+};
 const modules = import.meta.glob<string>([
   './assets/characters/{5star,4star}/**/*.{png,webp,jpg,jpeg}',
   './assets/characters/normal attacks/*.{png,webp,jpg,jpeg}',
@@ -975,6 +1101,13 @@ const characterSkillIconMaps: Readonly<Record<string, Readonly<Record<string, st
   yuanwu: yuanwuSkillIconPaths,
   zani: zaniSkillIconPaths,
   zhezhi: zhezhiSkillIconPaths,
+  lily: lilySkillIconPaths,
+  lucy: lucySkillIconPaths,
+  qingxiao: qingxiaoSkillIconPaths,
+  rebecca: rebeccaSkillIconPaths,
+  suisui: suisuiSkillIconPaths,
+  suoming: suomingSkillIconPaths,
+  'yangyang-xuanling': yangyangXuanlingSkillIconPaths,
 };
 const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   aalto: aaltoChainIconPaths,
@@ -1033,6 +1166,13 @@ const characterChainIconPaths: Readonly<Record<string, Readonly<Record<string, s
   yuanwu: yuanwuChainIconPaths,
   zani: zaniChainIconPaths,
   zhezhi: zhezhiChainIconPaths,
+  lily: lilyChainIconPaths,
+  lucy: lucyChainIconPaths,
+  qingxiao: qingxiaoChainIconPaths,
+  rebecca: rebeccaChainIconPaths,
+  suisui: suisuiChainIconPaths,
+  suoming: suomingChainIconPaths,
+  'yangyang-xuanling': yangyangXuanlingChainIconPaths,
 };
 export const getHsinSkillIcon = (id: string): string | undefined => modules[hsinSkillIconPaths[id]];
 export const getCharacterSkillIcon = (characterId: string, skillId: string): string | undefined => {

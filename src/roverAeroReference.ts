@@ -16,7 +16,120 @@ export const roverAeroReference = {
     'Aero Erosion'
   ],
   recommendedWeaponId: 'bloodpacts-pledge',
-  checkpoints: [],
+  checkpoints: [
+    {
+      "ascension": 0,
+      "level": 1,
+      "levelCap": 20,
+      "baseHp": 912,
+      "baseAtk": 30,
+      "baseDef": 112
+    },
+    {
+      "ascension": 0,
+      "level": 20,
+      "levelCap": 20,
+      "baseHp": 2371.2,
+      "baseAtk": 78,
+      "baseDef": 286.72
+    },
+    {
+      "ascension": 1,
+      "level": 20,
+      "levelCap": 40,
+      "baseHp": 2980.42,
+      "baseAtk": 99.9,
+      "baseDef": 359.52
+    },
+    {
+      "ascension": 1,
+      "level": 40,
+      "levelCap": 40,
+      "baseHp": 4516.68,
+      "baseAtk": 150,
+      "baseDef": 544.32
+    },
+    {
+      "ascension": 2,
+      "level": 40,
+      "levelCap": 50,
+      "baseHp": 5116.32,
+      "baseAtk": 173.4,
+      "baseDef": 617.12
+    },
+    {
+      "ascension": 2,
+      "level": 50,
+      "levelCap": 50,
+      "baseHp": 5891.52,
+      "baseAtk": 198.3,
+      "baseDef": 710.08
+    },
+    {
+      "ascension": 3,
+      "level": 50,
+      "levelCap": 60,
+      "baseHp": 6502.56,
+      "baseAtk": 221.4,
+      "baseDef": 781.76
+    },
+    {
+      "ascension": 3,
+      "level": 60,
+      "levelCap": 60,
+      "baseHp": 7268.64,
+      "baseAtk": 246.6,
+      "baseDef": 873.6
+    },
+    {
+      "ascension": 4,
+      "level": 60,
+      "levelCap": 70,
+      "baseHp": 7877.86,
+      "baseAtk": 268.2,
+      "baseDef": 946.74
+    },
+    {
+      "ascension": 4,
+      "level": 70,
+      "levelCap": 70,
+      "baseHp": 8647.4,
+      "baseAtk": 294.9,
+      "baseDef": 1039.5
+    },
+    {
+      "ascension": 5,
+      "level": 70,
+      "levelCap": 80,
+      "baseHp": 9254.98,
+      "baseAtk": 309.9,
+      "baseDef": 1112.13
+    },
+    {
+      "ascension": 5,
+      "level": 80,
+      "levelCap": 80,
+      "baseHp": 10022.88,
+      "baseAtk": 335,
+      "baseDef": 1204
+    },
+    {
+      "ascension": 6,
+      "level": 80,
+      "levelCap": 90,
+      "baseHp": 10631.93,
+      "baseAtk": 350,
+      "baseDef": 1276.63
+    },
+    {
+      "ascension": 6,
+      "level": 90,
+      "levelCap": 90,
+      "baseHp": 11400,
+      "baseAtk": 375,
+      "baseDef": 1368.86
+    }
+  ],
   ascensionCosts: [
     { from: 0, to: 1, shellCredit: 5000, materials: { 'LF Whisperin Core': 4 } },
     { from: 1, to: 2, shellCredit: 10000, materials: { 'Mysterious Code': 1, 'Pecok Flower': 4, 'MF Whisperin Core': 4 } },
@@ -155,5 +268,55 @@ export const roverAeroReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "storm-subsides-in-the-void",
+      "name": "Storm Subsides in the Void",
+      "descriptions": [
+        "Casting Mid-air Attack Cloudburst Dance enhances Rover's resistance to interruption for 3s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "glimmers-fade-into-the-dark",
+      "name": "Glimmers Fade into the Dark",
+      "descriptions": [
+        "Casting Resonance Skill Unbound Flow continuously restores HP for the Resonator on the field by 20% of Rover's ATK every 3s for 30s. When the Resonator on the field has an HP lower than 35%, immediately restore 10% of their lost HP. This restoration effect can be triggered once every 10s and will not be affected by any Healing Bonus."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "illusions-collapse-in-a-grip",
+      "name": "Illusions Collapse in a Grip",
+      "descriptions": [
+        "Aero DMG Bonus is increased by 15%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "boundaries-shatter-in-an-instant",
+      "name": "Boundaries Shatter in an Instant",
+      "descriptions": [
+        "Casting Mid-air Attack Cloudburst Dance increases Resonance Skill DMG Bonus by 15% for 5s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "life-and-death-intertwine",
+      "name": "Life and Death Intertwine",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Liberation Omega Storm is increased by 20%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "all-crumble-in-the-wind",
+      "name": "All Crumble in the Wind",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Skill Unbound Flow is increased by 30%."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

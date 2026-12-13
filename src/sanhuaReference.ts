@@ -161,5 +161,55 @@ export const sanhuaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "solitudes-embrace",
+      "name": "Solitude's Embrace",
+      "descriptions": [
+        "Basic Attack V increases Sanhua's Crit. Rate by 15% for 10s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "snowy-clarity",
+      "name": "Snowy Clarity",
+      "descriptions": [
+        "Heavy Attack Detonate STA cost is reduced by 10. When Sanhua casts Resonance Skill Eternal Frost, her resistance to interruption is enhanced for 10s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "anomalous-vision",
+      "name": "Anomalous Vision",
+      "descriptions": [
+        "Sanhua's damage dealt is increased by 35% against targets with HP below 70%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "blade-mastery",
+      "name": "Blade Mastery",
+      "descriptions": [
+        "Resonance Liberation Glacial Gaze restores 10 Resonance Energy. DMG of the next Heavy Attack Detonate within 5s is increased by 120%."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "unraveling-fate",
+      "name": "Unraveling Fate",
+      "descriptions": [
+        "Crit. DMG of Forte Circuit Ice Burst is increased by 100%. Ice Creations (Ice ThornIce ThornCan be detonated by Heavy Attack Detonate, dealing Glacio DMG., Ice PrismIce PrismCan be detonated by Heavy Attack Detonate, dealing Glacio DMG., and GlacierGlacierCan be detonated by Heavy Attack Detonate, dealing Glacio DMG.) will explode even if they are not detonated."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "daybreak-radiance",
+      "name": "Daybreak Radiance",
+      "descriptions": [
+        "After an Ice PrismIce PrismCan be detonated by Heavy Attack Detonate, dealing Glacio DMG. or a GlacierGlacierCan be detonated by Heavy Attack Detonate, dealing Glacio DMG. is detonated, all team members' ATK is increased by 10% for 20s, stacking up to 2 times."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

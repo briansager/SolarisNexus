@@ -167,5 +167,55 @@ export const taoqiReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "essense-of-tranquility",
+      "name": "Essense of Tranquility",
+      "descriptions": [
+        "Forte Circuit Power Shift's Shield is increased by 40%."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "silent-strength",
+      "name": "Silent Strength",
+      "descriptions": [
+        "The Crit. Rate and Crit. DMG of Resonance Liberation Unmovable is increased by 20% and 20%, respectively."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "keen-eyed-observer",
+      "name": "Keen-eyed Observer",
+      "descriptions": [
+        "The duration of Resonance Skill Rocksteady ShieldRocksteady ShieldWhen the active character on the team is attacked, 1 Rocksteady Shield is consumed to reduce the damage taken. is extended to 30s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "heavylifting-duty",
+      "name": "Heavylifting Duty",
+      "descriptions": [
+        "When Taoqi successfully triggers Heavy Attack Strategic Parry, she restores 25% HP and increases her DEF by 50% for 5s. This can be triggered once every 15s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "benevolent-guardian",
+      "name": "Benevolent Guardian",
+      "descriptions": [
+        "The damage of Forte Circuit Power Shift is increased by 50%. When Forte Circuit Power Shift hits a target, restore 20 Resonance Energy."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "defender-of-peace",
+      "name": "Defender of Peace",
+      "descriptions": [
+        "The damage of Taoqi's Basic Attack and Heavy Attack is increased by 40% while the Shield granted by Resonance Skill Rocksteady Shield holds."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

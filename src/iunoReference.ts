@@ -174,5 +174,55 @@ export const iunoReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "wax-or-wane-all-gild-the-bough",
+      "name": "Wax or Wane, All Gild the Bough",
+      "descriptions": [
+        "When Iuno is in Lunar Cycle, her ATK is increased by 40%. When Iuno is inside the Full Moon Domain, she additionally restores 1 point of Resonance Energy per second. Resonance Skill - Arc Beyond the Edge and Heavy Attack - Absolute Fullness become immune to interruption."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "day-or-night-let-this-be-eternal",
+      "name": "Day or Night, Let This Be Eternal",
+      "descriptions": [
+        "Resonators in the team with 10 stacks of Blessing of the Wan Light gain an additional 40% all DMG Amplification."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "i-drink-deep-of-their-forgetting",
+      "name": "I Drink Deep of Their Forgetting",
+      "descriptions": [
+        "When Iuno is in Lunar Cycle, DMG dealt by Moonbow - Basic Attack, Resonance Skill - Arc Beyond the Edge, and Moonbow - Dodge Counter is Amplified by 65%. Within a certain period after performing Moonbow - Basic Attack or Moonbow - Dodge Counter, casting Resonance Skill - Arc Beyond the Edge does not reset the cycle of Moonbow - Basic Attack."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "rainy-season-dwell-in-my-eyes",
+      "name": "Rainy Season Dwell in My Eyes",
+      "descriptions": [
+        "Casting Heavy Attack - Absolute Fullness grants a Shield equal to 160% of Iuno's ATK to all Resonators in the team for 30s, which cannot be passed on to the incoming Resonator."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "a-thousand-futile-glimpses",
+      "name": "A Thousand Futile Glimpses",
+      "descriptions": [
+        "Iuno gains 20% Resonance Liberation DMG Bonus."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "i-am-the-constant-in-the-chaos",
+      "name": "I Am the Constant in the Chaos",
+      "descriptions": [
+        "The DMG Multiplier of Heavy Attack - Absolute Fullness is increased by 1600%. Upon casting this skill, Iuno re-enters Lunar Cycle - New Moon, gains 100 points of Sentience, and resets all the cooldown of Resonance Skill - Arc Beyond the Edge."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

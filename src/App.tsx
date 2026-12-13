@@ -4,7 +4,7 @@ import BuildHistoryPanel from './components/BuildHistoryPanel';
 import { planDirectImport } from './directImport';
 import { editWeaponObservation, setWeaponCheckpoint } from './weaponProgression';
 import type { BuildLibrary } from './buildStorage';
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { initialWorkspace, readWorkspaceLink, workspaceReducer } from './workspaceNavigation';
 import BuildOverview from './components/BuildOverview';
 import GameAtmosphere from './components/GameAtmosphere';
@@ -25,7 +25,7 @@ import type { BackupImportResult } from './utils/backupStorage';
 import type { Character, Echo, RoverElement } from './types';
 import EchoCard from './components/EchoCard';
 import CharacterPicker from './components/CharacterPicker';
-import BuildScanner from './components/BuildScanner';
+const BuildScanner = lazy(() => import('./components/BuildScanner'));
 import WeaponSection from './components/WeaponSection';
 import SkillBar from './components/SkillBar';
 import ResonanceChain from './components/ResonanceChain';
@@ -38,12 +38,14 @@ import type { OfficialBuildScan } from './officialBuildScan';
 import type { BuildObservation } from './types';
 
 
+const characterById = new Map(charactersData.map((c) => [c.id, c]));
+
 function resolveCharacter(virtualId: string): Character {
   const roverMatch = virtualId.match(/^(rover-[mf])-(\w+)$/);
   if (roverMatch) {
     const [, baseId, elementRaw] = roverMatch;
     const element = (elementRaw.charAt(0).toUpperCase() + elementRaw.slice(1)) as RoverElement;
-    const base = charactersData.find((c) => c.id === baseId);
+    const base = characterById.get(baseId);
     const variant = roverVariants[baseId]?.[element];
     if (base && variant) {
       return {
@@ -60,7 +62,7 @@ function resolveCharacter(virtualId: string): Character {
       };
     }
   }
-  return charactersData.find((c) => c.id === virtualId) || charactersData[0];
+  return characterById.get(virtualId) || charactersData[0];
 }
 
 const generateSubStats = () => [
@@ -133,7 +135,7 @@ function App() {
   }, [echoes, selectedIndex, selectedCharId, roverElements, buildSettings, hasSelectedCharacter, observed, renderedScanRevision, repository.save]);
 
 
-  const currentCharacter = resolveCharacter(selectedCharId);
+  const currentCharacter = useMemo(() => resolveCharacter(selectedCharId), [selectedCharId]);
   const currentIcon = getCharacterIcon(selectedCharId);
 
   const handleSelectCharacter = (id: string) => {
@@ -159,15 +161,21 @@ function App() {
     navigate({ type: 'character-changed' });
   };
 
-  const substatScore = scoreBuildSubstats(echoes, currentCharacter);
-  const unlockedForteNodes = getUnlockedForteNodes(buildSettings, selectedCharId);
-  const characterBuildScore = scoreCharacterBuild({
-    character: currentCharacter,
-    echoes,
-    weaponId: selectedWeaponId,
-    observed,
-    unlockedForteNodes,
-  });
+  const substatScore = useMemo(() => scoreBuildSubstats(echoes, currentCharacter), [echoes, currentCharacter]);
+  const unlockedForteNodes = useMemo(() => getUnlockedForteNodes(buildSettings, selectedCharId), [buildSettings, selectedCharId]);
+  const skillLevels = useMemo(() => getSkillLevels(buildSettings, selectedCharId), [buildSettings, selectedCharId]);
+  const chainLevel = useMemo(() => getChainLevel(buildSettings, selectedCharId), [buildSettings, selectedCharId]);
+  const characterBuildScore = useMemo(
+    () =>
+      scoreCharacterBuild({
+        character: currentCharacter,
+        echoes,
+        weaponId: selectedWeaponId,
+        observed,
+        unlockedForteNodes,
+      }),
+    [currentCharacter, echoes, selectedWeaponId, observed, unlockedForteNodes],
+  );
 
   const handleEchoChange = (index: number, newEcho: Echo) => {
     setScanNotice([]);
@@ -216,16 +224,20 @@ function App() {
     }
   };
   const storagePanel = <BuildHistoryPanel document={repository.document} status={repository.status} error={repository.error} onUndo={undoImport} onRestore={restoreBuild} onExport={repository.exportRecovery} />;
-  const scanner = workspace.scanner ? <BuildScanner initialScan={detailsScan} previousCharacterName={hasSelectedCharacter ? currentCharacter.name : undefined} onComplete={handleBuildImported} onClose={() => { setDetailsScan(null); navigate({ type: 'close-scanner' }); }} /> : null;
+  const scanner = workspace.scanner ? (
+    <Suspense fallback={null}>
+      <BuildScanner initialScan={detailsScan} previousCharacterName={hasSelectedCharacter ? currentCharacter.name : undefined} onComplete={handleBuildImported} onClose={() => { setDetailsScan(null); navigate({ type: 'close-scanner' }); }} />
+    </Suspense>
+  ) : null;
 
   const skillsEditor = <SkillBar embedded
           key={`skills-${selectedCharId}`}
           characterId={selectedCharId}
           characterName={currentCharacter.name}
           weaponType={characterWeaponType(currentCharacter.weaponType)}
-          chainLevel={getChainLevel(buildSettings, selectedCharId)}
+          chainLevel={chainLevel}
           reference={currentCharacter.reference}
-          levels={getSkillLevels(buildSettings, selectedCharId)}
+          levels={skillLevels}
           onLevelChange={(track, level) => setBuildSettings(current => updateSkillLevel(current, selectedCharId, track, level))}
           unlockedForteNodes={unlockedForteNodes}
           onToggleForteNode={(nodeId, unlocked) => setBuildSettings(current => toggleForteStatNode(current, selectedCharId, nodeId, unlocked))}
@@ -236,7 +248,7 @@ function App() {
           characterId={selectedCharId}
           characterName={currentCharacter.name}
           reference={currentCharacter.reference}
-          level={getChainLevel(buildSettings, selectedCharId)}
+          level={chainLevel}
           onChange={level => setBuildSettings(current => updateChainLevel(current, selectedCharId, level))}
         />;
   const weaponEditor = <WeaponSection compact
@@ -258,10 +270,14 @@ function App() {
             setWeaponNotice(nextId ? 'Weapon selected. Scores are unchanged.' : 'Weapon selection cleared.');
           }}
         />;
-  const orderedRosterIds = charactersData.map(row =>
-    row.id === 'rover-m' || row.id === 'rover-f'
-      ? `${row.id}-${(roverElements[row.id] ?? 'Aero').toLowerCase()}`
-      : row.id
+  const orderedRosterIds = useMemo(
+    () =>
+      charactersData.map(row =>
+        row.id === 'rover-m' || row.id === 'rover-f'
+          ? `${row.id}-${(roverElements[row.id] ?? 'Aero').toLowerCase()}`
+          : row.id,
+      ),
+    [roverElements],
   );
   const currentRosterIndex = Math.max(0, orderedRosterIds.indexOf(selectedCharId));
   const stepCharacter = (delta: number) => {
@@ -280,8 +296,8 @@ function App() {
                 weaponId: selectedWeaponId,
                 weaponRank: buildSettings.weapon?.rank ?? null,
                 observed,
-                skillLevels: getSkillLevels(buildSettings, selectedCharId),
-                chainLevel: getChainLevel(buildSettings, selectedCharId),
+                skillLevels,
+                chainLevel,
                 unlockedForteNodes,
                 buildScore: characterBuildScore,
               }}

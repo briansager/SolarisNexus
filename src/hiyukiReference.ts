@@ -151,5 +151,55 @@ export const hiyukiReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "springless",
+      "name": "Springless",
+      "descriptions": [
+        "The DMG Multipliers of Basic Attack - Foreclaimed Self, Heavy Attack - Foreclaimed Self, Mid-air Attack - Foreclaimed Self, and Dodge Counter - Foreclaimed Self are increased by 120%. Basic Attack - Foreclaimed Self Stage 3 now has an increased range and pulls enemies within range toward the center. Hiyuki is immune to interruptions while casting Basic Attack - Foreclaimed Self Stage 4 & 5. Casting Foreclaiming: Inward Vision enhances the next Basic Attack - Foreclaimed Self Stage 1 & 2, which now inflict Glacio ChafeGlacio Chafe- Glacio Chafe deals Glacio DMG when being inflicted on the target. - Each stack of Glacio Chafe reduces the target's movement speed. - When Glacio Chafe is stacked to its max, the target will be frozen, and all stacks of Glacio Chafe will be removed. Struggle to accelerate your recovery from the frozen state. - Glacio Chafe stacks up to 10 times by default. The higher the stacks, the more DMG dealt, and the longer frozen duration. 1 time on hit."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "to-burn-cold-in-silence",
+      "name": "To Burn Cold in Silence",
+      "descriptions": [
+        "Basic Attack - Iai's DMG Multiplier is increased by 125%. Inherent Skill Ephemeral Realm's effect becomes the following one: Once Hiyuki leaves the combat state or recovers from being knocked out, after staying out of combat for 4s, restore 3 point of Snowforged Blade. Once Hiyuki leaves the combat state or recovers from being knocked out, after staying out of combat for 4s, the following effects are triggered once: - While in Foreclaimed Self, restore 3 point points of Frostharden Iai. - Reset the Cooldown of 2 charges of Frostblight: Jade Cleave. - Restore an additional 50 points of Frostheart for the next 2 cast of Frostblight: Jade Cleave or Frostblight: Petalfall."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "no-self-no-bound",
+      "name": "No Self, No Bound",
+      "descriptions": [
+        "Inherent Skill Fine Snow gains the following effect: 2s after a Resonator joins the team or Hiyuki is revived, Hiyuki gains 1 stack of Snow Rust. Hiyuki can obtain up to 1 stack of Snow Rust in this way. The DMG Multipliers of Heavy Attack - Frost Splinter: Present Self and Heavy Attack - Bitterfrost: Foreclaimed Self are increased by 160%. At 2 stacks of Snow Rust, while Hiyuki is the active Resonator in the team, the DMG Multiplier of the additionally applied Glacio Bite DMG each time she inflicts Glacio ChafeGlacio Chafe- Glacio Chafe deals Glacio DMG when being inflicted on the target. - Each stack of Glacio Chafe reduces the target's movement speed. - When Glacio Chafe is stacked to its max, the target will be frozen, and all stacks of Glacio Chafe will be removed. Struggle to accelerate your recovery from the frozen state. - Glacio Chafe stacks up to 10 times by default. The higher the stacks, the more DMG dealt, and the longer frozen duration. is increased by 488%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "like-reeds-on-tides",
+      "name": "Like Reeds on Tides",
+      "descriptions": [
+        "Casting Resonance Skill - Present Self, Frostblight: Jade Cleave, or Frostblight: Petalfall increases the DMG dealt by all nearby Resonators in the team by 20% for 30s. Restore 18% of Max HP while casting Frostblight: Jade Cleave or Frostblight: Petalfall."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "vessel-of-thousand-wishes",
+      "name": "Vessel of Thousand Wishes",
+      "descriptions": [
+        "The DMG Multipliers of Resonance Skill - Present Self, Frostblight: Jade Cleave, and Frostblight: Petalfall are increased by 80%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "into-a-night-without-end",
+      "name": "Into a Night Without End",
+      "descriptions": [
+        "The Crit. DMG of Foreclaiming: Inward Vision and Foreclaiming: Blade Liberation is increased by 500%. At 2 stacks of Snow Rust, the effect \"While Hiyuki is the active Resonator in the team, each time she applies Glacio ChafeGlacio Chafe- Glacio Chafe deals Glacio DMG when being inflicted on the target. - Each stack of Glacio Chafe reduces the target's movement speed. - When Glacio Cafe is stacked to its max, the target will be frozen, and all stacks of Glacio Chafe will be removed. Struggle to accelerate your recovery from the frozen state. - Glacio Chafe stacks up to 10 times by default. The higher the stacks, the more DMG dealt, and the longer the frozen duration., she additionally deals an instance of Glacio Bite DMG with a fixed DMG Multiplier\" changes to \"While Hiyuki is the active Resonator in the team, each time a Resonator in the team applies Glacio ChafeGlacio Chafe- Glacio Chafe deals Glacio DMG when being inflicted on the target. - Each stack of Glacio Chafe reduces the target's movement speed. - When Glacio Cafe is stacked to its max, the target will be frozen, and all stacks of Glacio Chafe will be removed. Struggle to accelerate your recovery from the frozen state. - Glacio Chafe stacks up to 10 times by default. The higher the stacks, the more DMG dealt, and the longer the frozen duration., she additionally deals an instance of Glacio Bite DMG with a fixed DMG Multiplier.\" At 2 stacks of Snow Rust, Hiyuki's Crit. DMG is increased by 40%. At 3 stacks of Snow Rust, the total Glacio Bite DMGGlacio BiteWhen Glacio Bite is inflicted, the target's Glacio Bite will be triggered based on its current max stack limit. Glacio Bite can be inflicted on frozen targets. Glacio Bite is also considered Glacio Chafe and Glacio Bite DMG is also considered Glacio Chafe DMG. taken by targets within a certain range of the active Resonator in the team is increased by 25%."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

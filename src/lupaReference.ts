@@ -166,5 +166,55 @@ export const lupaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "behold-the-nameless-one",
+      "name": "Behold the Nameless One",
+      "descriptions": [
+        "Performing Resonance Liberation Fire-Kissed Glory recovers 10 Concerto Energy for Lupa and increases Lupa's Crit. Rate by 20% for 10s. Gain immunity to interruption when casting Dance With the Wolf: Climax."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "every-ground-her-hunting-field",
+      "name": "Every Ground, Her Hunting Field",
+      "descriptions": [
+        "Performing Fire-Kissed Glory, Heavy Attack - Wolf's Gnawing, Heavy Attack - Wolf's Claw, or Mid-air Attack - Firestrike gives 20% Fusion DMG Bonus to all Resonators in the team for 30s, stacking up to 2 times."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "wolflame-howls-in-her-wake",
+      "name": "Wolflame Howls in Her Wake",
+      "descriptions": [
+        "The DMG Multiplier of Intro Skill Nowhere to Run! increases by 100%. - The Pack Hunt effect of Resonance Liberation now no longer requires 3 Fusion Resonators. - The Glory effect of Resonance Liberation is now modified as: Casting Resonance Liberation Fire-Kissed Glory additionally grants Glory: Resonators in the team ignore 15% Fusion RES of targets for 35s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "high-and-aflame-is-her-banner",
+      "name": "High and Aflame Is Her Banner",
+      "descriptions": [
+        "The DMG Multiplier of Dance With the Wolf: Climax increases by 125%."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "embrace-the-thunderous-triumph",
+      "name": "Embrace the Thunderous Triumph",
+      "descriptions": [
+        "Performing Intro Skill Try Focusing, Eh? or Nowhere to Run! gives 15% Resonance Liberation DMG Bonus for 10s."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "to-the-brightest-flaming-star",
+      "name": "To the Brightest Flaming Star",
+      "descriptions": [
+        "- The damage dealt by Forte Circuit Dance With the Wolf: Climax, Resonance Liberation Fire-Kissed Glory, and Intro Skill Nowhere to Run! ignores 30% of the target's DEF. - Resonance Skill Feral Fang restores 100 points of Wolflame on hit, triggered once per 20s. - Forte Circuit Dance With the Wolf is replaced with Dance With the Wolf: Climax. Dance With the Wolf: Climax can be performed when Lupa is not in Burning Matchpoint state. - Casting Intro Skill Nowhere to Run! no longer ends Pack Hunt and Glory."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

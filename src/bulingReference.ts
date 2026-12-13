@@ -155,5 +155,55 @@ export const bulingReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "exorcist-gadgets-lend-me-your-power",
+      "name": "Exorcist Gadgets, Lend Me Your Power",
+      "descriptions": [
+        "The Crit. Rate of Resonance Liberation - Flashing Thunder Spell: Harmony is increased by 20% upon dealing damage."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "talisman-burns-spirits-turn",
+      "name": "Talisman Burns, Spirits Turn",
+      "descriptions": [
+        "Buling restores 25 points of Resonance Energy when she enters the Yin-Yang BalanceYin-Yang BalanceWhen Buling obtains Minor Yin and Minor Yang, she enters the Yin-Yang Balance state, replacing her Resonance Liberation - Flashing Thunder Spell with Resonance Liberation - Flashing Thunder Spell: Harmony. state. This effect is triggered once every 24s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "summoner-of-spirits-seeker-of-fate",
+      "name": "Summoner of Spirits, Seeker of Fate",
+      "descriptions": [
+        "While Five Thunders Spell ArrayFive Thunders Spell ArrayWhen Five Thunders Spell Array is active, all Resonators in the team enter the Thunder Spell - Primordial Qi state. - While in the Thunder Spell - Primordial Qi state, when any Resonator in the team casts Intro Skill, Thunder Spell - Primordial Qi becomes Thunder Spell - Yin and Yang. - Thunder Spell - Yin and Yang grants 10% Resonance Skill DMG Bonus to all active Resonators in the team. When any Resonator in the team casts Intro Skill during this state, Thunder Spell - Yin and Yang becomes Thunder Spell - Heaven, Earth, Mind. - Thunder Spell - Heaven, Earth, Mind grants 25% Resonance Skill DMG Bonus to all active Resonators in the team. lasts, whenever the HP of Resonators in the team drops below 50%, immediately restore their HP by 350+150% of Buling's ATK. This effect can be triggered once every 24s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "wanderer-of-solaris-blessed-by-fortune",
+      "name": "Wanderer of Solaris, Blessed by Fortune",
+      "descriptions": [
+        "Buling gains 20% Healing Bonus."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "forum-ban-new-account",
+      "name": "Forum Ban? New Account!",
+      "descriptions": [
+        "Five Thunders Spell ArrayFive Thunders Spell ArrayWhen Five Thunders Spell Array is active, all Resonators in the team enter the Thunder Spell - Primordial Qi state. - While in the Thunder Spell - Primordial Qi state, when any Resonator in the team casts Intro Skill, Thunder Spell - Primordial Qi becomes Thunder Spell - Yin and Yang. - Thunder Spell - Yin and Yang grants 10% Resonance Skill DMG Bonus to all active Resonators in the team. When any Resonator in the team casts Intro Skill during this state, Thunder Spell - Yin and Yang becomes Thunder Spell - Heaven, Earth, Mind. - Thunder Spell - Heaven, Earth, Mind grants 25% Resonance Skill DMG Bonus to all active Resonators in the team. instantly inflicts another 6 stacks of Electro Flare on all targets within its range upon generation."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "almighty-forum-lord-of-thunder-spell",
+      "name": "\"Almighty Forum Lord of Thunder Spell\"",
+      "descriptions": [
+        "The Thunder Spell - Heaven, Earth, Mind state now grants 50% Resonance Skill DMG Bonus to the active Resonator in the team."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

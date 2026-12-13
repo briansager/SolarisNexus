@@ -161,5 +161,55 @@ export const mortefiReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "solitary-etude",
+      "name": "Solitary Etude",
+      "descriptions": [
+        "During Resonance Liberation Burning RhapsodyBurning Rhapsody- When the active Resonator's Basic Attack hits the target, Mortefi launches a Coordinated Attack, firing 1 Marcato. - When the active Resonator's Heavy Attack hits the target, Mortefi launches a Coordinated Attack, firing 2 Marcato. Mortefi can launch one Coordinated Attack every 0.35s., Mortefi launches Coordinated Attacks when the on-field character performs their Resonance Skills, firing 2 Resonance Liberation's Marcato hits, dealing Fusion DMG."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "hypocritical-hymn",
+      "name": "Hypocritical Hymn",
+      "descriptions": [
+        "After using the Echo Skill, Mortefi restores an additional 10 Resonance Energy. This can be triggered once every 20s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "flaming-recitativo",
+      "name": "Flaming Recitativo",
+      "descriptions": [
+        "During Resonance Liberation Burning RhapsodyBurning Rhapsody- When the active Resonator's Basic Attack hits the target, Mortefi launches a Coordinated Attack, firing 1 Marcato. - When the active Resonator's Heavy Attack hits the target, Mortefi launches a Coordinated Attack, firing 2 Marcato. Mortefi can launch one Coordinated Attack every 0.35s., the Crit. DMG of Resonance Liberation's Marcato is increased by 30%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "cathartic-waltz",
+      "name": "Cathartic Waltz",
+      "descriptions": [
+        "The duration of Resonance Liberation Burning RhapsodyBurning Rhapsody- When the active Resonator's Basic Attack hits the target, Mortefi launches a Coordinated Attack, firing 1 Marcato. - When the active Resonator's Heavy Attack hits the target, Mortefi launches a Coordinated Attack, firing 2 Marcato. Mortefi can launch one Coordinated Attack every 0.35s. is extended by 7s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "funerary-quartet",
+      "name": "Funerary Quartet",
+      "descriptions": [
+        "When Resonance Skill Passionate Variation or Resonance Skill Fury Fugue hits a target, Coordinated Attacks will be triggered to fire 4 Resonance Liberation's Marcato hit(s), dealing Fusion Damage. DMG of Resonance Liberation's Marcato fired in this way is reduced by 50%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "apoplectic-instrumental",
+      "name": "Apoplectic Instrumental",
+      "descriptions": [
+        "When Resonance Liberation Violent Finale is cast, ATK of all team members is increased by 20% for 20s."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

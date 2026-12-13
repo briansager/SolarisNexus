@@ -19,6 +19,13 @@ import { encoreReference } from './encoreReference';
 import { galbrenaReference } from './galbrenaReference';
 import { hiyukiReference } from './hiyukiReference';
 import { hsinReference } from './hsinReference';
+import { lilyReference } from './lilyReference';
+import { lucyReference } from './lucyReference';
+import { qingxiaoReference } from './qingxiaoReference';
+import { rebeccaReference } from './rebeccaReference';
+import { suisuiReference } from './suisuiReference';
+import { suomingReference } from './suomingReference';
+import { yangyangXuanlingReference } from './yangyangXuanlingReference';
 import { iunoReference } from './iunoReference';
 import { jianxinReference } from './jianxinReference';
 import { jingranReference } from './jingranReference';
@@ -181,7 +188,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
   },
   {
-    id: 'lily', name: 'Lily', rarity: 5, element: 'Spectro', weaponType: 'Pistol',
+    id: 'lily', reference: lilyReference, name: 'Lily', rarity: 5, element: 'Spectro', weaponType: 'Pistol',
     bestWeapon: 'Lullaby', bestEcho: 'Formrender', recommendedSets: '5-pc Flower of Tinged Yearning',
     mainStat4: 'Healing Bonus or HP%', mainStat3: 'Energy Regen or HP%', mainStat1: 'HP%',
     weights: { 'Energy Regen': 1.5, 'HP%': 1.0, 'Healing Bonus': 1.0 }
@@ -199,7 +206,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }
   },
   {
-    id: 'lucy', name: 'Lucy', rarity: 5, element: 'Spectro', weaponType: 'Pistol',
+    id: 'lucy', reference: lucyReference, name: 'Lucy', rarity: 5, element: 'Spectro', weaponType: 'Pistol',
     bestWeapon: 'Spectral Trigger', bestEcho: 'Reminiscence: Nightmare Adam Smasher', recommendedSets: '1-pc Shadow of Shattered Dreams + 2-pc Rite of Gilded Revelation + 2-pc Reel of Spliced Memories',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Spectro DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Spectro DMG Bonus': 1.0 }
@@ -241,7 +248,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }
   },
   {
-    id: 'qingxiao', name: 'Qingxiao', rarity: 5, element: 'Aero', weaponType: 'Sword',
+    id: 'qingxiao', reference: qingxiaoReference, name: 'Qingxiao', rarity: 5, element: 'Aero', weaponType: 'Sword',
     bestWeapon: 'Glint of Clouds', bestEcho: 'Calamity Effigy', recommendedSets: "5-pc Heart of Evil's Purge",
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Aero DMG and ATK%', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
@@ -253,7 +260,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
   },
   {
-    id: 'rebecca', name: 'Rebecca', rarity: 5, element: 'Electro', weaponType: 'Pistol',
+    id: 'rebecca', reference: rebeccaReference, name: 'Rebecca', rarity: 5, element: 'Electro', weaponType: 'Pistol',
     bestWeapon: 'Skull Thrasher', bestEcho: 'Reminiscence: Nightmare Adam Smasher', recommendedSets: '1-pc Shadow of Shattered Dreams + 2-pc Void Thunder + 2-pc Reel of Spliced Memories',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Electro DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
@@ -287,13 +294,13 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Aero DMG Bonus': 1.0 }
   },
   {
-    id: 'suisui', name: 'Suisui', rarity: 5, element: 'Glacio', weaponType: 'Rectifier',
+    id: 'suisui', reference: suisuiReference, name: 'Suisui', rarity: 5, element: 'Glacio', weaponType: 'Rectifier',
     bestWeapon: "Firstlight's Herald", bestEcho: 'Forbidden Bastion', recommendedSets: '5-pc Song of Feathered Trace',
     mainStat4: 'Healing Bonus or HP%', mainStat3: 'Energy Regen or HP%', mainStat1: 'HP%',
     weights: { 'Energy Regen': 1.5, 'HP%': 1.0, 'Healing Bonus': 1.0 }
   },
   {
-    id: 'suoming', name: 'Suoming', rarity: 5, element: 'Electro', weaponType: 'Sword',
+    id: 'suoming', reference: suomingReference, name: 'Suoming', rarity: 5, element: 'Electro', weaponType: 'Sword',
     bestWeapon: 'Unspoken Rue', bestEcho: 'Reminiscence: Suhsin the Inevitable', recommendedSets: '5-pc Heart of Sworn Vigil',
     mainStat4: 'Crit DMG or Crit Rate', mainStat3: 'Electro DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
@@ -311,7 +318,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Electro DMG Bonus': 1.0 }
   },
   {
-    id: 'yangyang-xuanling', name: 'Yangyang Xuanling', rarity: 5, element: 'Havoc', weaponType: 'Sword',
+    id: 'yangyang-xuanling', reference: yangyangXuanlingReference, name: 'Yangyang Xuanling', rarity: 5, element: 'Havoc', weaponType: 'Sword',
     bestWeapon: 'Azure Oath', bestEcho: 'Thousand-Puppet Pavilion', recommendedSets: '5-pc Song of Feathered Trace',
     mainStat4: 'Crit Rate or Crit DMG', mainStat3: 'Havoc DMG', mainStat1: 'ATK%',
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Havoc DMG Bonus': 1.0 }

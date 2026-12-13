@@ -173,5 +173,55 @@ export const lumiReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "parcel-to-be-delivered",
+      "name": "Parcel To Be Delivered",
+      "descriptions": [
+        "After casting Energized Rebound, additionally recovers 60 STA within 3s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "lollo-logistics-ready-to-help",
+      "name": "Lollo Logistics, Ready to Help",
+      "descriptions": [
+        "Energized Pounce and Energized Rebound ignore 20% of the target's DEF."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "priority-parcel-in-transit",
+      "name": "Priority Parcel In Transit",
+      "descriptions": [
+        "The DMG of Resonance Liberation Squeakie Express is increased by 30%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "captain-lumi-at-your-service",
+      "name": "Captain Lumi, At Your Service",
+      "descriptions": [
+        "Gain 30% Basic Attack DMG Bonus."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "parcel-collected-on-time",
+      "name": "Parcel Collected On Time",
+      "descriptions": [
+        "When Spark is fully recovered, Laser DMG Multiplier is increased by 100%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "give-me-a-five-star-rating",
+      "name": "Give Me A Five-star Rating",
+      "descriptions": [
+        "Casting Resonance Liberation Squeakie Express increases all team members' ATK by 20% for 20s."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

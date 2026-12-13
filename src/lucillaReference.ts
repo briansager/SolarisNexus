@@ -154,5 +154,55 @@ export const lucillaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "distant-noon",
+      "name": "Distant Noon",
+      "descriptions": [
+        "While casting Resonance Skill - Phantom Frame to deploy Focus Ring, the first time landing the cursor within Perfect Focus will immediately expand Perfect Focus to fill up Focus Ring. Lucilla's Crit. Rate increases by 20% for 10s when Resonance Skill - Spotlight is cast. Lucilla is immune to interruptions while casting Resonance Skill - Phantom Frame and Basic Attack - Tracing Forms Stage 3."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "slumbering-moonlight",
+      "name": "Slumbering Moonlight",
+      "descriptions": [
+        "While casting Resonance Liberation - Clear As Day, Lucilla grants the following enhancements based on her Resonance Mode: - When in Resonance Mode - Glacio Chafe, Glacio ChafeGlacio Chafe- Glacio Chafe deals Glacio DMG when being inflicted on the target. - Each stack of Glacio Chafe reduces the target's movement speed. - When Glacio Chafe is stacked to its max, the target will be frozen, and all stacks of Glacio Chafe will be removed. Struggle to accelerate your recovery from the frozen state. - Glacio Chafe stacks up to 10 times by default. The higher the stacks, the more DMG dealt, and the longer the frozen duration. DMG against targets within a certain range around the active Resonator is Amplified by 80%. - When in Resonance Mode - Echo, grant 40% Echo Skill DMG Bonus to Resonators in the team. These enhancements last as long as ReminiscenceReminiscenceWhen in Reminiscence, Lucilla's resistance to interruption is increased, and she cannot cast Resonance Skill and Resonance Liberation. Her Basic Attack, Dodge Counter, Mid-air Attack, and Intro Skill - Clip It are replaced with Basic Attack - Tracing Forms, Dodge Counter - Reminiscence, Mid-air Attack - Reminiscence, and Intro Skill - Clip It: Hard Cut respectively. is active and remain effective for 30s after Reminiscence ends. These effects end when Lucilla switches Resonance Modes."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "days-fade-unheard",
+      "name": "Days Fade Unheard",
+      "descriptions": [
+        "The DMG Multiplier of Letting It Go is increased by 100%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "the-past-fades-into-silence",
+      "name": "The Past Fades Into Silence",
+      "descriptions": [
+        "Oblivion pulls in nearby targets on hit. While casting Oblivion, Lucilla's ATK is increased by 10% for 6s, stacking up 3 times. All stacks are removed when the duration ends. While casting Basic Attack - Tracing Forms Stage 3, Lucilla takes 30% less DMG."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "time-is-like-a-stream",
+      "name": "Time is Like a Stream",
+      "descriptions": [
+        "The DMG Multiplier of Oblivion is increased by 50%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "gazing-in-the-mist-of-time",
+      "name": "Gazing In the Mist of Time",
+      "descriptions": [
+        "When in ReminiscenceReminiscenceWhen in Reminiscence, Lucilla's resistance to interruption is increased, and she cannot cast Resonance Skill and Resonance Liberation. Her Basic Attack, Dodge Counter, Mid-air Attack, and Intro Skill - Clip It are replaced with Basic Attack - Tracing Forms, Dodge Counter - Reminiscence, Mid-air Attack - Reminiscence, and Intro Skill - Clip It: Hard Cut respectively., each time Lucilla consumes PhotoPhotoLucilla can hold up to 3 Photos. Every 50 points of Trace restored generates 1 Photo., she gains 1 stacks of Remembrance, stacking up to 3 times. Each stack of Remembrance increases Letting It Go's DMG dealt to the target by 200%, up to 600%. Casting Letting It Go removes all stacks of Remembrance. Lucilla gains Longing if she has defeated a target while in Reminiscence: Upon ending Reminiscence while not in combat, consume Longing to restore 150 points of TraceTraceLucilla can hold up to 150 points of Trace. Restore 100 points of Trace while casting Intro Skill - Clip It. Restore 50 points of Trace while casting Resonance Skill - Spotlight. Restore 50 points of Trace while casting Basic Attack Stage 3 - Commendable. Restore 25 points of Trace while casting Resonance Skill - Compensate or Basic Attack Stage 3 - Unremarkable.."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

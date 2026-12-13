@@ -51,5 +51,21 @@ function literalPercentAssetPlugin(): Plugin {
 
 export default defineConfig({
   plugins: [literalPercentAssetPlugin(), react(), tailwindcss()],
-  // base: '/wuwa-build-tracker/',  <-- DELETE OR COMMENT OUT THIS LINE
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules')) {
+            if (id.includes('tesseract.js')) return 'vendor-ocr'
+            if (id.includes('/react/') || id.includes('\\react\\') || id.includes('react-dom') || id.includes('scheduler')) {
+              return 'vendor-react'
+            }
+          }
+          if (/[/\\]src[/\\][^/\\]+Reference\.ts$/.test(id)) return 'character-references'
+          if (/[/\\]src[/\\](data|echoData|weaponData|sonataData|roverData)\.ts$/.test(id)) return 'catalog-data'
+          return undefined
+        },
+      },
+    },
+  },
 })

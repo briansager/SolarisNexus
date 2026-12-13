@@ -164,5 +164,55 @@ export const changliReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "hidden-thoughts",
+      "name": "Hidden Thoughts",
+      "descriptions": [
+        "Resonance Skill Tripartite Flames and Heavy Attack Flaming Sacrifice increase Changli's DMG dealt by 10% and resistance to interruption."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "pursuit-of-desires",
+      "name": "Pursuit of Desires",
+      "descriptions": [
+        "EnflamementEnflamementChangli can hold up to 4 stacks of Enflamement. Changli obtains 1 stack of Enflamement for every Basic Attack: True Sight - Conquest on hit. Changli obtains 1 stack of Enflamement for every Basic Attack: True Sight - Charge on hit. Changli obtains 4 stacks of Enflamement for every Resonance Liberation Radiance of Fealty. increases Changli's Crit. Rate by 25% for 8s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "learned-secrets",
+      "name": "Learned Secrets",
+      "descriptions": [
+        "Resonance Liberation Radiance of Fealty DMG is increased by 80%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "polished-words",
+      "name": "Polished Words",
+      "descriptions": [
+        "After Intro Skill is cast, all team members' ATK is increased by 20% for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "sacrificed-gains",
+      "name": "Sacrificed Gains",
+      "descriptions": [
+        "Heavy Attack Flaming Sacrifice's Multiplier is increased by 50% and its DMG dealt is increased by 50%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "realized-plans",
+      "name": "Realized Plans",
+      "descriptions": [
+        "Resonance Skill Tripartite Flames, Heavy Attack Flaming Sacrifice, and Resonance Liberation Radiance of Fealty ignore an additional 40% of the target's DEF when dealing damage."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

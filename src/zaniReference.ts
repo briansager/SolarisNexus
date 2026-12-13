@@ -162,5 +162,55 @@ export const zaniReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "when-the-alarm-clock-rings",
+      "name": "When the Alarm Clock Rings",
+      "descriptions": [
+        "Casting Targeted Action or Forcible Riposte gives a 50% Spectro DMG Bonus for 14s. Resonance Skill Heavy Slash - Nightfall can't be interrupted."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "stale-bread-with-energy-drink",
+      "name": "Stale Bread With Energy Drink",
+      "descriptions": [
+        "Crit. Rate is increased by 20%. The DMG Multiplier of Targeted Action and Forcible Riposte is increased by 80%."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "each-day-a-new-commute",
+      "name": "Each Day A New Commute",
+      "descriptions": [
+        "When in Inferno Mode, every 1 [Blaze] consumed increases the last stage DMG Multiplier of Resonance Liberation Judgement Day by 8%, maxed at 1200%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "more-efficiency-less-drama",
+      "name": "More Efficiency, Less Drama",
+      "descriptions": [
+        "When Intro Skill Immediate Execution is cast, the ATK of all Resonators in the team is increased by 20% for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "delivered-in-full-on-time",
+      "name": "Delivered In Full On Time",
+      "descriptions": [
+        "The DMG Multiplier of Resonance Liberation Rekindle is increased by 120%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "first-things-first-clock-out",
+      "name": "First Things First? Clock Out!",
+      "descriptions": [
+        "The DMG Multipliers of Heavy Slash - Daybreak, Heavy Slash- Dawning, Heavy Slash - Nightfall, and Heavy Slash - Lightsmash are increased by 40%. Gain following effects when in Inferno Mode: - When Blaze is lower than 70, restore 70 Blazes immediately. This effect is triggered once in Inferno Mode. - Within 8s after entering Inferno Mode, Zani will remain standing with at least 1 HP if hit by a fatal blow."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

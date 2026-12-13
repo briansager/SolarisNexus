@@ -163,5 +163,55 @@ export const chisaReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "wandering-through-the-desolate-corridors",
+      "name": "Wandering Through the Desolate Corridors",
+      "descriptions": [
+        "Chisa is immune to interruption during Sawring - Blitz, Sawring - Eradication, and Chainsaw Mode - Dodge Counter Inflicting Unseen SnareUnseen SnareWhen targets marked by Unseen Snare take direct damage from Resonators, Chisa inflicts 1 stacks of Havoc Bane on them. This effect can be triggered up to once every 2s. grants the following additional effects: - Chisa's ATK is increased by 30% for 15s. - Deal fixed 61803 points of Havoc DMG. The target's HP can be reduced to 61.80% at most and each target can take this damage only once. This instance of damage is considered Basic Attack DMG that does not bear any effect from damage bonuses."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "into-the-web-of-endless-bonds",
+      "name": "Into the Web of Endless Bonds",
+      "descriptions": [
+        "Ignore 10% of the target's Havoc RES when dealing damage. Nearby Resonators in the team with Thread of BaneThread of BaneWhen dealing damage to the targets affected by Unseen Snare, ignore 18% of their DEF. gain 50% All-Attribute DMG Bonus."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "across-the-confusion-of-the-long-night",
+      "name": "Across the Confusion of the Long Night",
+      "descriptions": [
+        "The DMG Multipliers of Sawring - Blitz, Chainsaw Mode - Dodge Counter and Sawring - Eradication are increased by 120%. This effect is mutually stackable with that of Woven Myriad - Convergence. The bonus DMG Multiplier for Sawring - Eradication granted by Sawring- Blitz and Chainsaw Mode - Dodge Counter when Ring of ChainsawRing of ChainsawChisa can hold up to 100 points of Ring of Chainsaw. Hitting a target with Normal Attack and Resonance Skill Eye of Unraveling grants Ring of Chainsaw. Casting Resonance Liberation Moment of Nihility grants 40 points of Ring of Chainsaw. Casting Intro Skill Reverberance - Return grants 20 points of Ring of Chainsaw. is consumed is increased by 120%. This effect is mutually stackable with that of Woven Myriad - Convergence. The Vibration Strength Reduction Rate of Sawring - Blitz, Chainsaw Mode - Dodge Counter and Sawring - Eradication is increased by 50%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "severing-the-endless-cycle-of-tragic-fate",
+      "name": "Severing the Endless Cycle of Tragic Fate",
+      "descriptions": [
+        "The effect of Unseen SnareUnseen SnareWhen targets marked by Unseen Snare take direct damage from Resonators, Chisa inflicts 1 stacks of Havoc Bane on them. This effect can be triggered up to once every 2s. becomes: When targets marked by Unseen SnareUnseen SnareWhen targets marked by Unseen Snare take direct damage from Resonators, Chisa inflicts 1 stacks of Havoc Bane on them. This effect can be triggered up to once every 2s. take direct damage from Resonators, Chisa inflicts 1 stacks of Havoc BaneHavoc Bane- While Havoc Bane lasts, the DEF of the inflicted target is reduced. - Havoc Bane stacks up to 3 times by default. Each stack reduces the target's DEF by 2%. on them. This effect is triggered up to once every 1s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "thousands-of-lights-to-guide-the-way-home",
+      "name": "Thousands of Lights to Guide the Way Home",
+      "descriptions": [
+        "Resonance Liberation Moment of Nihility gains 100% DMG Bonus. Lifethread - Glide costs 50% less Lifethread - JetstreamLifethread - JetstreamChisa can hold up to 100 points of Lifethread - Jetstream. Chisa continuously obtains Lifethread - Jetstream over time. Chisa obtains 100 points of Lifethread - Jetstream upon defeating a target. Exiting Chainsaw Mode resets Lifethread - Jetstream to the max limit. Chisa cannot obtain Lifethread - Jetstream passively for a short period of time after casting Lifethread - Glide.."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "thus-hope-is-rekindled-with-the-rising-dawn",
+      "name": "Thus, Hope is Rekindled with the Rising Dawn",
+      "descriptions": [
+        "When Chisa takes a fatal blow during Sawring - Blitz, Sawring - Eradication, and Chainsaw Mode - Dodge Counter, she will remain standing with at least 1 HP. Unseen SnareUnseen SnareWhen targets marked by Unseen Snare take direct damage from Resonators, Chisa inflicts 1 stacks of Havoc Bane on them. This effect can be triggered up to once every 2s. becomes Unseen Snare - Finality, which has the following effects: - Unseen Snare - Finality has all the effects of Unseen Snare. - Targets affected by Unseen Snare - Finality takes 30% Amplified DMG from Negative Statuses. - Targets affected by Unseen Snare - Finality takes 40% increased DMG from Chisa."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

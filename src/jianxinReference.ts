@@ -175,5 +175,55 @@ export const jianxinReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "verdant-branchlet",
+      "name": "Verdant Branchlet",
+      "descriptions": [
+        "After casting Intro Skill Essence of Tao, Jianxin gains 100% extra ChiChiJianxin can hold up to 120 Chi. Chi is obtained when Normal Attack Fengyiquan hits the target. Chi is obtained when the Resonance Skill Calming Air is cast. Chi is obtained when the Resonance Skills Chi Counter or Chi Parry hits the target. Chi is obtained when the Intro Skill Essence of Tao hits the target. from Basic Attacks for 10s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "tao-seekers-journey",
+      "name": "Tao Seeker's Journey",
+      "descriptions": [
+        "Resonance Skill Calming Air can be used 1 more time."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "principles-of-wuwei",
+      "name": "Principles of Wuwei",
+      "descriptions": [
+        "After staying in the Parry Stance of Resonance Skill Calming Air for 2.5s, Resonance Skill Chi Counter becomes immediately available."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "multitide-reflection",
+      "name": "Multitide Reflection",
+      "descriptions": [
+        "When performing Forte Circuit Heavy Attack: Primordial Chi Spiral, Jianxin's Resonance Liberation Purification Force Field DMG is increased by 80% for 14s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "mirroring-introspection",
+      "name": "Mirroring Introspection",
+      "descriptions": [
+        "The range of Resonance Liberation Purification Force Field is increased by 33%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "truth-from-within",
+      "name": "Truth from Within",
+      "descriptions": [
+        "During Forte Circuit Heavy Attack: Primordial Qi Spiral, if Jianxin performs Pushing Punch, enhanced Resonance Skill Special Chi Counter can be used 1 time(s) in 5s. Special Chi Counter: Deals Aero DMG equal to 556.67% of Jianxin's ATK, considered as Heavy Attack DMG. Obtain a Zhoutian Progress 4 Shield (Benefits from Inherent Skill Reflection 's bonus effect.)"
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

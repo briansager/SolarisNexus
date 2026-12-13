@@ -179,5 +179,55 @@ export const xiangliYaoReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "prodigy-of-proteges",
+      "name": "Prodigy of Protégés",
+      "descriptions": [
+        "Resonance Skill Law of Reigns additionally launches 6 Convolution Matrices at enemies, each dealing Resonance Liberation DMG equal to 8% of the skill's DMG Multiplier."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "traces-of-predecessors",
+      "name": "Traces of Predecessors",
+      "descriptions": [
+        "Casting Resonance Skill or Resonance Liberation Cogitation Model increases Crit. DMG by 30% for 8s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "ruins-of-ancient",
+      "name": "Ruins of Ancient",
+      "descriptions": [
+        "Casting Resonance Liberation Cogitation Model increases the DMG of the following Resonance Skill moves by 63% for 24s: Decipher, Deduction, Divergence, and Law of Reigns. This effect can be triggered up to 5 times."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "vessel-of-rebirth",
+      "name": "Vessel of Rebirth",
+      "descriptions": [
+        "Casting Resonance Liberation Cogitation Model grants a 25% DMG Bonus to all team members' Resonance Liberation for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "end-of-stars",
+      "name": "End of Stars",
+      "descriptions": [
+        "The DMG Multiplier of Outro Skill Chain Rule is increased by 222%. The DMG Multiplier of Resonance Liberation Cogitation Model is increased by 100%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "solace-of-the-ordinary",
+      "name": "Solace of the Ordinary",
+      "descriptions": [
+        "The Hypercubes obtained from Resonance Liberation Cogitation Model are enhanced, increasing the DMG Multiplier of Resonance Skill Law of Reigns by 76%."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

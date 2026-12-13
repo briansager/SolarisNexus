@@ -161,5 +161,55 @@ export const yangyangReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "sapphire-skies-soaring-sparrows",
+      "name": "Sapphire Skies, Soaring Sparrows",
+      "descriptions": [
+        "Intro Skill Cerulean Song increases Yangyang's Aero DMG Bonus by an additional 15% for 8s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "nesting-twigs-in-beaks-they-harrow",
+      "name": "Nesting Twigs, in Beaks They Harrow",
+      "descriptions": [
+        "Heavy Attack recovers an additional 10 Resonance Energy for Yangyang when it hits a target, which can be triggered 1 time every 20 seconds."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "nature-sings-in-symphony",
+      "name": "Nature Sings in Symphony",
+      "descriptions": [
+        "Resonance Skill DMG Bonus is increased by 40%. The Wind Field's pulling effect on surrounding targets is enhanced, and the pulling range is expanded by 33%."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "close-your-eyes-and-listen-in",
+      "name": "Close Your Eyes and Listen in",
+      "descriptions": [
+        "Mid-Air Attack Feather Release's damage is increased by 95%."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "winds-whisper-in-harmony",
+      "name": "Winds Whisper in Harmony",
+      "descriptions": [
+        "Resonance Liberation Wind Spirals's damage is increased by 85%."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "a-tribute-to-lifes-sweet-hymn",
+      "name": "A Tribute to Life's Sweet Hymn",
+      "descriptions": [
+        "After casting Mid-Air Attack Feather Release, the ATK of all team members is increased by 20% for 20s."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

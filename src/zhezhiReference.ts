@@ -166,5 +166,55 @@ export const zhezhiReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "brushworks-finish",
+      "name": "Brushwork's Finish",
+      "descriptions": [
+        "When casting Resonance Skill Creation's Zenith, Resonance Energy is restored by 15 and Crit. Rate is increased by 10% for 27s."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "vivid-strokes",
+      "name": "Vivid Strokes",
+      "descriptions": [
+        "Max Inklit Spirits summoned by Resonance Liberation Living Canvas increases by 6"
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "reflections-grace",
+      "name": "Reflection's Grace",
+      "descriptions": [
+        "When Resonance Skill Manifestation, Resonance Skill Stroke of Genius, or Resonance Skill Creation's Zenith is cast, ATK increases by 15%, stacking up to 3 time(s) for 27s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "hues-spectrum",
+      "name": "Hue's Spectrum",
+      "descriptions": [
+        "When Resonance Liberation Living Canvas is cast, ATK of Resonators on the team increases by 20% for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "compositions-clue",
+      "name": "Composition's Clue",
+      "descriptions": [
+        "For every 3 Inklit Spirits summoned by Resonance Liberation Living Canvas, 1 extra Inklit Apparition is summoned to perform a Coordinated Attack, dealing DMG equal to 140% of Inklit Spirit's DMG, considered as Basic Attack DMG. This damage dealt will not further summon Inklit Apparition."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "infinite-legacy",
+      "name": "Infinite Legacy",
+      "descriptions": [
+        "When Resonance Skill Stroke of Genius or Resonance Skill Creation's Zenith is cast, an extra Ivory Herald will be summoned to deal DMG equal to 120% of Resonance Skill Stroke of Genius' DMG, considered as Basic Attack DMG."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

@@ -167,5 +167,55 @@ export const jiyanReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "benevolence",
+      "name": "Benevolence",
+      "descriptions": [
+        "Resonance Skill Windqueller can be used 1 more time. When casting Resonance Skill Windqueller, the \"Resolve\" cost is decreased by 15."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "versatility",
+      "name": "Versatility",
+      "descriptions": [
+        "After casting Intro Skill Tactical Strike, Jiyan gains 30 \"Resolve\" and his ATK is increased by 28% for 15s. This can be triggered once every 15s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "spectation",
+      "name": "Spectation",
+      "descriptions": [
+        "When casting Resonance Skill Windqueller, Resonance Liberation Emerald Storm: Prelude, Resonance Skill Emerald Storm: Finale or Intro Skill Tactical Strike, Jiyan's Crit. Rate is increased by 16% and Crit. DMG is increased by 32% for 8s."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "prudence",
+      "name": "Prudence",
+      "descriptions": [
+        "When casting Resonance Liberation Emerald Storm: Prelude or Resonance Liberation Emerald Storm: Finale, the Heavy Attack DMG Bonus of all team members is increased by 25% for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "resolution",
+      "name": "Resolution",
+      "descriptions": [
+        "Outro Skill Discipline gains an additional DMG Multiplier of 120%. When Jiyan's attacks hit a target, his ATK is increased by 3% for 8s, stacking up to 15 times; this effect is immediately maxed after he casts Intro Skill Tactical Strike."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "fortitude",
+      "name": "Fortitude",
+      "descriptions": [
+        "Every time Heavy Attack, Intro Skill Tactical Strike or Resonance Skill Windqueller is used, Jiyan gains 1 stack(s) of \"Momentum\", stacking up to 2 times. Resonance Liberation Emerald Storm: Finale will consume all \"Momentum\", and each stack consumed increases the DMG multiplier of Resonance Liberation Emerald Storm: Finale by 120%."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;

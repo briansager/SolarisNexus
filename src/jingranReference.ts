@@ -151,5 +151,55 @@ export const jingranReference = {
     { id: 'resonance-liberation-lower', category: 'Resonance Liberation', position: 'lower', kind: 'stat', suppliedSymbol: 'crossed-swords' },
     { id: 'intro-skill-upper', category: 'Intro Skill', position: 'upper', kind: 'stat', suppliedSymbol: 'star' },
     { id: 'intro-skill-lower', category: 'Intro Skill', position: 'lower', kind: 'stat', suppliedSymbol: 'star' }
+  ],
+  chain: [
+    {
+      "sequence": 1,
+      "id": "yin-and-yang-in-harmony-the-ultimate-law-of-being",
+      "name": "Yin and Yang in Harmony, the Ultimate Law of Being",
+      "descriptions": [
+        "The DMG Multipliers of Resonance Skill - Encroaching Yin, Resonance Skill - Netherworld Traverse, Resonance Skill - Scorching Yang, and Resonance Skill - Afterlife's Guide are increased by 80%. Resonance Skill - Encroaching Yin, Resonance Skill - Netherworld Traverse, Resonance Skill - Scorching Yang, and Resonance Skill - Afterlife's Guide are now immune to interruption."
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "a-solitary-lantern-across-lands-shade-trodden",
+      "name": "A Solitary Lantern, Across Lands Shade-Trodden",
+      "descriptions": [
+        "Netherworld's Boon Casting Heavy Attack - Soul Raid or Heavy Attack - Stardome Meander restores 25% of Max Resonance Energy and grants Heavy Attack - Soul Raid and Heavy Attack - Stardome Meander 180% DMG Amplification for 4s."
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "worlds-course-shifts-each-to-their-rightful-paths",
+      "name": "World's Course Shifts, Each to Their Rightful Paths",
+      "descriptions": [
+        "Yin-Yang Everflow Jingran gains additional ATK based on Max HP: For every 1000 points of Jingran's Max HP, gain 50 additional ATK, up to 2500."
+      ]
+    },
+    {
+      "sequence": 4,
+      "id": "where-reality-meets-illusion-where-living-meet-dead",
+      "name": "Where Reality Meets Illusion, Where Living Meet Dead",
+      "descriptions": [
+        "When a Resonator in the team gains a Shield, all Resonators in the team gain 20% All-Attribute DMG Bonus for 30s."
+      ]
+    },
+    {
+      "sequence": 5,
+      "id": "ends-return-to-beginnings-truth-of-life-laid-bare",
+      "name": "Ends Return to Beginnings, Truth of Life Laid Bare",
+      "descriptions": [
+        "When Jingran takes a fatal blow, he will not fall and will instead gain a Shield equal to 50% of Max HP for 15s. This effect can be triggered once every 10 min. This Shield will not be passed on to the incoming Resonator."
+      ]
+    },
+    {
+      "sequence": 6,
+      "id": "as-favors-and-feuds-fade-new-stories-await",
+      "name": "As Favors and Feuds Fade, New Stories Await",
+      "descriptions": [
+        "Targets take 40% more Heavy Attack DMG from Jingran. The DMG Multiplier of Chimei Wangliang is increased by 80%. Upon entering the YinghuoYinghuoAfter casting Resonance Liberation - Burial of Thousand Souls, enter the Yinghuo state for 15s. - While in the Yinghuo state, dealing damage with Heavy Attack - Soul Raid or Heavy Attack - Stardome Meander summons Chimei Wangliang to attack the targets, which deals Fusion DMG, considered Heavy Attack DMG. This effect can be triggered once per Heavy Attack - Soul Raid and Heavy Attack - Stardome Meander. - All Fire of Life will be removed as Yinghuo ends. state, Jingran gains the Parade of Thousand Souls effect for 15s. During this effect, if Jingran is the active Resonator in the team, upon dealing damage, Jingran summons Chimei Wangliang to attack the targets, dealing Fusion DMG, considered Heavy Attack DMG. Chimei Wangliang can be summoned this way at an interval of 1s for up to 8 times. Parade of Thousand Souls ends and the available summon charges of Chimei Wangliang reset when either of the following conditions is met: - Cast Resonance Liberation - Burial of Thousand Souls. - Yinghuo ends or is removed."
+      ]
+    }
   ]
 } as const satisfies CharacterReference;
