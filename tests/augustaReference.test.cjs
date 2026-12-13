@@ -65,13 +65,21 @@ test('classifications, resource corrections, shield formulas and S6 chain damage
   assert.match(skill('hunters-path').actions[10].sourceNotes[0],/full Ascendancy/);assert.match(skill('hunters-path').actions[10].sourceNotes[0],/Prowess/);
   assert.match(character.mechanics.join(' '),/650 \+ 5%/);assert.match(skill('glorys-favor').descriptions.join(' '),/350 \+ 2.5%/);
   assert.equal(character.chain[5].actions[0].damageClassification,'Heavy Attack DMG');assert.match(character.chain[5].actions[0].fixedScaling,/each 100%/);
-  assert.equal(character.nodes[0].skillId,'blazing-valor');assert.equal(character.nodes[1].skillId,'glorys-favor');assert(character.nodes.every(n=>n.kind==='inherent'));
+  const inherents=character.nodes.filter(n=>n.kind==='inherent');
+  assert.equal(inherents[0].skillId,'blazing-valor');assert.equal(inherents[1].skillId,'glorys-favor');
+  assert.equal(character.nodes.filter(n=>n.kind==='stat').length,8);
 });
 
 test('existing tree exposes both inherents and five tracks while Outro stays in details without a tree position', () => {
   const SkillBar=load('components/SkillBar').default;
   const html=renderToStaticMarkup(React.createElement(SkillBar,{embedded:true,characterId:'augusta',characterName:'Augusta',weaponType:'Broadblade',chainLevel:0,reference:character,levels:settings.getSkillLevels(settings.normalizeBuildSettings(undefined),'augusta'),onLevelChange:()=>{}}));
-  for(const name of ['Normal Attack details','Resonance Skill details','Forte Circuit details','Resonance Liberation details','Intro Skill details','Blazing Valor inherent details','Glory&#x27;s Favor inherent details','Additional skill details'])assert(html.includes(name),name);
+  for(const name of ['Normal Attack details','Resonance Skill details','Forte Circuit details','Resonance Liberation details','Intro Skill details','Blazing Valor inherent details','Glory&#x27;s Favor inherent details','Additional skill details','Stat nodes 0/8','All On','All Off','+Crit Rate','+ATK','+1.2%','+2.8%','+1.8%','+4.2%'])assert(html.includes(name),name);
+  const { getActiveForteStatBonuses, getForteStatNodeIds } = load('utils/forteStats');
+  const offBonuses = getActiveForteStatBonuses(character, {});
+  assert.equal(offBonuses.activeNodeCount, 0); assert.equal(offBonuses.critRate, 0); assert.equal(offBonuses.atkPct, 0);
+  const allOnMap = Object.fromEntries(getForteStatNodeIds(character).map(id => [id, true]));
+  const onBonuses = getActiveForteStatBonuses(character, allOnMap);
+  assert.equal(onBonuses.activeNodeCount, 8); assert.equal(onBonuses.critRate, 8); assert.equal(onBonuses.atkPct, 12);
   assert.equal(skill('battlesong-of-the-unyielding').treeVisibility,'details-only');
   assert(!html.includes('Outro Skill details'));assert(!html.includes('Tune Break details'));
   assert(character.skills.some(s=>s.category==='Outro Skill'));

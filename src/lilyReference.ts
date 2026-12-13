@@ -179,6 +179,38 @@ export const lilyReference = {
   ],
   "nodes": [
     {
+      "id": "basic-attack-upper",
+      "category": "Basic Attack",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "star",
+      "statType": "healing-bonus"
+    },
+    {
+      "id": "basic-attack-lower",
+      "category": "Basic Attack",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "star",
+      "statType": "healing-bonus"
+    },
+    {
+      "id": "resonance-skill-upper",
+      "category": "Resonance Skill",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords",
+      "statType": "atk"
+    },
+    {
+      "id": "resonance-skill-lower",
+      "category": "Resonance Skill",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords",
+      "statType": "atk"
+    },
+    {
       "id": "forte-circuit-upper",
       "category": "Forte Circuit",
       "position": "upper",
@@ -191,6 +223,38 @@ export const lilyReference = {
       "position": "lower",
       "kind": "inherent",
       "skillId": "flowers-for-you"
+    },
+    {
+      "id": "resonance-liberation-upper",
+      "category": "Resonance Liberation",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords",
+      "statType": "atk"
+    },
+    {
+      "id": "resonance-liberation-lower",
+      "category": "Resonance Liberation",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords",
+      "statType": "atk"
+    },
+    {
+      "id": "intro-skill-upper",
+      "category": "Intro Skill",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "star",
+      "statType": "healing-bonus"
+    },
+    {
+      "id": "intro-skill-lower",
+      "category": "Intro Skill",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "star",
+      "statType": "healing-bonus"
     }
   ],
   "chain": [

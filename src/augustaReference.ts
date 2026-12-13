@@ -555,18 +555,82 @@ export const augustaReference = {
   ],
   "nodes": [
     {
-      "id": "blazing-valor-presentation",
+      "id": "basic-attack-upper",
+      "category": "Basic Attack",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "star",
+      "statType": "crit-rate"
+    },
+    {
+      "id": "basic-attack-lower",
+      "category": "Basic Attack",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "star",
+      "statType": "crit-rate"
+    },
+    {
+      "id": "resonance-skill-upper",
+      "category": "Resonance Skill",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords",
+      "statType": "atk"
+    },
+    {
+      "id": "resonance-skill-lower",
+      "category": "Resonance Skill",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords",
+      "statType": "atk"
+    },
+    {
+      "id": "forte-circuit-upper",
       "category": "Forte Circuit",
       "position": "upper",
       "kind": "inherent",
       "skillId": "blazing-valor"
     },
     {
-      "id": "glorys-favor-presentation",
+      "id": "forte-circuit-lower",
       "category": "Forte Circuit",
       "position": "lower",
       "kind": "inherent",
       "skillId": "glorys-favor"
+    },
+    {
+      "id": "resonance-liberation-upper",
+      "category": "Resonance Liberation",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords",
+      "statType": "atk"
+    },
+    {
+      "id": "resonance-liberation-lower",
+      "category": "Resonance Liberation",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords",
+      "statType": "atk"
+    },
+    {
+      "id": "intro-skill-upper",
+      "category": "Intro Skill",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "star",
+      "statType": "crit-rate"
+    },
+    {
+      "id": "intro-skill-lower",
+      "category": "Intro Skill",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "star",
+      "statType": "crit-rate"
     }
   ]
 } as const satisfies CharacterReference;

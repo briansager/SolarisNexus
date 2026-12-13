@@ -61,7 +61,13 @@ test('upgrade tracks, damage classifications, fixed damage and source uncertaint
   assert.deepEqual(plain(fixed.fixedDamage),{amount:666,element:'Fusion',receivesDamageBuffs:false}); assert.equal(fixed.level1,undefined); assert.equal(fixed.fixedScaling,undefined);
   assert.equal(character.skills.filter(s => s.category === 'Inherent Skill').length,2);
   assert.equal(character.skills.some(s => s.category === 'Tune Break'),false);
-  assert.equal(character.nodes.some(n => n.kind === 'stat'),false);
+  assert.equal(character.nodes.filter(n => n.kind === 'stat').length,8);
+  const { getActiveForteStatBonuses, getForteStatNodeIds } = load('utils/forteStats');
+  const offBonuses = getActiveForteStatBonuses(character, {});
+  assert.equal(offBonuses.activeNodeCount, 0); assert.equal(offBonuses.critDmg, 0); assert.equal(offBonuses.atkPct, 0);
+  const allOnMap = Object.fromEntries(getForteStatNodeIds(character).map(id => [id, true]));
+  const onBonuses = getActiveForteStatBonuses(character, allOnMap);
+  assert.equal(onBonuses.activeNodeCount, 8); assert.equal(onBonuses.critDmg, 16); assert.equal(onBonuses.atkPct, 12);
   assert.equal(character.chain[1].descriptions[0],'Burning Drive grants 350% more ATK Bonus.');
   assert.match(character.chain[2].descriptions[0],/DMG Multiplier \+130%/); assert.match(character.chain[4].descriptions[0],/DMG Multipliers \+150%/);
   assert.match(character.chain[5].unresolved[0],/duration is missing/);

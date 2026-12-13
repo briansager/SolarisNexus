@@ -307,6 +307,34 @@ export const qingxiaoReference = {
   ],
   "nodes": [
     {
+      "id": "basic-attack-upper",
+      "category": "Basic Attack",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "star"
+    },
+    {
+      "id": "basic-attack-lower",
+      "category": "Basic Attack",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "star"
+    },
+    {
+      "id": "resonance-skill-upper",
+      "category": "Resonance Skill",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords"
+    },
+    {
+      "id": "resonance-skill-lower",
+      "category": "Resonance Skill",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords"
+    },
+    {
       "id": "forte-circuit-upper",
       "category": "Forte Circuit",
       "position": "upper",
@@ -319,6 +347,34 @@ export const qingxiaoReference = {
       "position": "lower",
       "kind": "inherent",
       "skillId": "to-know-to-banish"
+    },
+    {
+      "id": "resonance-liberation-upper",
+      "category": "Resonance Liberation",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords"
+    },
+    {
+      "id": "resonance-liberation-lower",
+      "category": "Resonance Liberation",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "crossed-swords"
+    },
+    {
+      "id": "intro-skill-upper",
+      "category": "Intro Skill",
+      "position": "upper",
+      "kind": "stat",
+      "suppliedSymbol": "star"
+    },
+    {
+      "id": "intro-skill-lower",
+      "category": "Intro Skill",
+      "position": "lower",
+      "kind": "stat",
+      "suppliedSymbol": "star"
     }
   ],
   "chain": [
