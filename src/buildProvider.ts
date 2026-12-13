@@ -8,26 +8,40 @@ export interface BuildProvider {
   load(): Promise<BuildDocument | null>;
   save(document: BuildDocument, expectedRevision: string | null): Promise<void>;
 }
-export function readGuestDocument(storage: Pick<Storage, 'getItem'>): BuildDocument | null {
-  const text = storage.getItem(documentStorageKey);
+export function readGuestDocument(
+  storage: Pick<Storage, 'getItem'>,
+  storageKey: string = documentStorageKey,
+): BuildDocument | null {
+  const text = storage.getItem(storageKey);
   if (!text) return null;
   const document = normalizeBuildDocument(JSON.parse(text));
   if (!document) throw Error('Saved history could not be read. Export a backup before resetting storage.');
   return document;
 }
 export class GuestBuildProvider implements BuildProvider {
-  readonly owner = 'guest';
+  readonly owner: string;
   private storage: Pick<Storage, 'getItem' | 'setItem'>;
   private locks: Pick<LockManager, 'request'> | undefined;
-  constructor(storage: Pick<Storage, 'getItem' | 'setItem'>, locks: Pick<LockManager, 'request'> | undefined) { this.storage = storage; this.locks = locks; }
-  async load() { return readGuestDocument(this.storage); }
+  private storageKey: string;
+  constructor(
+    storage: Pick<Storage, 'getItem' | 'setItem'>,
+    locks: Pick<LockManager, 'request'> | undefined,
+    storageKey: string = documentStorageKey,
+    owner = 'guest',
+  ) {
+    this.storage = storage;
+    this.locks = locks;
+    this.storageKey = storageKey;
+    this.owner = owner;
+  }
+  async load() { return readGuestDocument(this.storage, this.storageKey); }
   async save(document: BuildDocument, expectedRevision: string | null) {
     if (!this.locks) throw Error('Safe saving requires browser storage locks. Your edits remain available for export in this visit.');
-    await this.locks.request(documentStorageKey, async () => {
-      const current = readGuestDocument(this.storage);
+    await this.locks.request(this.storageKey, async () => {
+      const current = readGuestDocument(this.storage, this.storageKey);
       if ((current?.revision ?? null) !== expectedRevision) throw new RevisionConflict();
       if (!document.revision || document.revision === current?.revision || document.version <= (current?.version ?? 0)) throw Error('A saved revision must advance.');
-      this.storage.setItem(documentStorageKey, JSON.stringify(document));
+      this.storage.setItem(this.storageKey, JSON.stringify(document));
     });
   }
 }

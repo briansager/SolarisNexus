@@ -55,6 +55,55 @@ export function getSubstatCeilingRatio(type: SubstatType, value: number): number
   return Math.min(1, value / spec.max);
 }
 
+/** Clamps a numeric substat value into its documented [min, max] roll ceiling range. */
+export function clampSubstatValue(type: SubstatType, value: number): number {
+  const spec = SUBSTAT_ROLL_TABLE[type];
+  if (!Number.isFinite(value)) return spec.min;
+  if (value < spec.min) return spec.min;
+  if (value > spec.max) return spec.max;
+  return value;
+}
+
+/** Validates a substat value against SUBSTAT_ROLL_TABLE ceilings (rejecting impossible values like 99 Crit Rate). */
+export function validateSubstatCeiling(type: SubstatType, value: number): {
+  readonly valid: boolean;
+  readonly min: number;
+  readonly max: number;
+  readonly clamped: number;
+  readonly error?: string;
+} {
+  const spec = SUBSTAT_ROLL_TABLE[type];
+  const unit = ['HP', 'ATK', 'DEF'].includes(type) ? '' : '%';
+  if (!Number.isFinite(value) || value < 0) {
+    return {
+      valid: false,
+      min: spec.min,
+      max: spec.max,
+      clamped: spec.min,
+      error: `${type} must be a valid number within ${spec.min}–${spec.max}${unit}.`,
+    };
+  }
+  if (value > spec.max + 1e-9) {
+    return {
+      valid: false,
+      min: spec.min,
+      max: spec.max,
+      clamped: spec.max,
+      error: `${type} value ${value}${unit} exceeds maximum roll ceiling (${spec.max}${unit}).`,
+    };
+  }
+  if (value < spec.min - 1e-9) {
+    return {
+      valid: false,
+      min: spec.min,
+      max: spec.max,
+      clamped: spec.min,
+      error: `${type} value ${value}${unit} is below minimum roll (${spec.min}${unit}).`,
+    };
+  }
+  return { valid: true, min: spec.min, max: spec.max, clamped: value };
+}
+
 /** Classifies a valid substat roll into Max / High / Mid / Low against its discrete ceiling ladder. */
 export function getSubstatRollTier(type: SubstatType, value: number): SubstatRollTier | null {
   const ceilingRatio = getSubstatCeilingRatio(type, value);

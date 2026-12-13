@@ -9,6 +9,7 @@ import { getEchoIcon } from '../iconAssets';
 import { useModalDialog } from '../useModalDialog';
 import EchoPicker from './EchoPicker';
 import { isSubstatType, substatRanges, substatValueIssues } from '../substatReference';
+import { SUBSTAT_ROLL_TABLE } from '../scoring';
 
 interface Props { echo: Echo; index: number; initialField: string; onClose: () => void; onSave: (echo: Echo) => void; }
 export default function EchoEditor({ echo, index, initialField, onClose, onSave }: Props) {
@@ -53,10 +54,23 @@ export default function EchoEditor({ echo, index, initialField, onClose, onSave 
       <label>Secondary flat main-stat value<input aria-label="Secondary main-stat value" inputMode="decimal" value={draft.secondaryValue} onChange={event => change('secondaryValue', event.target.value)} /></label>
       {draft.rows.map((row, i) => {
         const range = isSubstatType(row.type) ? substatRanges[row.type] : undefined;
-        const issues = isSubstatType(row.type) && row.value.trim() !== '' ? substatValueIssues(row.type, Number(row.value)) : [];
+        const spec = isSubstatType(row.type) ? SUBSTAT_ROLL_TABLE[row.type] : undefined;
+        const numericVal = row.value.trim() !== '' ? Number(row.value) : NaN;
+        const exceedsCeiling = Boolean(spec && Number.isFinite(numericVal) && numericVal > spec.max + 1e-9);
+        const unit = ['HP', 'ATK', 'DEF'].includes(row.type) ? '' : '%';
+        const issues = isSubstatType(row.type) && row.value.trim() !== '' ? substatValueIssues(row.type, numericVal) : [];
         const duplicate = row.type && draft.rows.filter(other => other.type === row.type).length > 1;
-        return <div className="editor-stat-row editor-wide" key={i}><label>Substat {i + 1} type<select data-field={`sub-${i}`} aria-label={`Substat ${i + 1} type`} value={row.type} onChange={event => updateRow(i, 'type', event.target.value)}><option value="">Unknown</option>{allEchoStats.map(type => <option key={type}>{type}</option>)}</select></label><label>Value<input aria-label={`Substat ${i + 1} value`} aria-describedby={`${rangeId}-${i}`} inputMode="decimal" value={row.value} onChange={event => updateRow(i, 'value', event.target.value)} /></label>
-          <p id={`${rangeId}-${i}`} className="editor-wide text-xs text-slate-400">{range ? `Documented range ${range.minimum}–${range.maximum}${['HP', 'ATK', 'DEF'].includes(row.type) ? '' : '%'}. ` : row.type ? 'Not an eligible substat type. ' : 'Unknown substat. '}{issues.join('; ')}{duplicate ? ' Duplicate type; all copies are excluded from scoring.' : ''}</p>
+        return <div className="editor-stat-row editor-wide" key={i}><label>Substat {i + 1} type<select data-field={`sub-${i}`} aria-label={`Substat ${i + 1} type`} value={row.type} onChange={event => updateRow(i, 'type', event.target.value)}><option value="">Unknown</option>{allEchoStats.map(type => <option key={type}>{type}</option>)}</select></label><label>Value<input aria-label={`Substat ${i + 1} value`} aria-describedby={`${rangeId}-${i}`} inputMode="decimal" min={spec?.min} max={spec?.max} step={unit === '%' ? '0.1' : '1'} value={row.value} onChange={event => updateRow(i, 'value', event.target.value)} /></label>
+          <p id={`${rangeId}-${i}`} className={`editor-wide text-xs ${exceedsCeiling ? 'text-red-300' : 'text-slate-400'}`}>
+            {range ? `Documented range ${range.minimum}–${spec?.max ?? range.maximum}${unit}. ` : row.type ? 'Not an eligible substat type. ' : 'Unknown substat. '}
+            {exceedsCeiling && spec ? `Exceeds maximum roll ceiling (${spec.max}${unit}). ` : issues.join('; ')}
+            {duplicate ? ' Duplicate type; all copies are excluded from scoring.' : ''}
+            {exceedsCeiling && spec && (
+              <button type="button" className="ml-2 underline text-amber-300" onClick={() => updateRow(i, 'value', String(spec.max))}>
+                Clamp to {spec.max}{unit}
+              </button>
+            )}
+          </p>
         </div>;
       })}
     </div>

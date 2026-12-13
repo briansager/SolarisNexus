@@ -29,20 +29,38 @@ export interface BuildCardExportData {
   theme?: CardThemeMode;
 }
 
-interface ElementPalette {
+export interface ElementPalette {
   accent: string;
   bright: string;
   tint: string;
   glow: string;
+  bgDarkTop?: string;
+  bgDarkBottom?: string;
 }
 
 const ELEMENT_PALETTES: Readonly<Record<string, ElementPalette>> = {
-  Fusion: { accent: '#f97316', bright: '#fdba74', tint: 'rgba(249, 115, 22, 0.16)', glow: 'rgba(249, 115, 22, 0.34)' },
-  Aero: { accent: '#2dd4bf', bright: '#99f6e4', tint: 'rgba(45, 212, 191, 0.16)', glow: 'rgba(45, 212, 191, 0.32)' },
-  Glacio: { accent: '#38bdf8', bright: '#bae6fd', tint: 'rgba(56, 189, 248, 0.16)', glow: 'rgba(56, 189, 248, 0.34)' },
-  Electro: { accent: '#c084fc', bright: '#e9d5ff', tint: 'rgba(192, 132, 252, 0.16)', glow: 'rgba(192, 132, 252, 0.34)' },
-  Spectro: { accent: '#facc15', bright: '#fef08a', tint: 'rgba(250, 204, 21, 0.16)', glow: 'rgba(250, 204, 21, 0.34)' },
-  Havoc: { accent: '#f43f5e', bright: '#fda4af', tint: 'rgba(244, 63, 94, 0.16)', glow: 'rgba(244, 63, 94, 0.34)' },
+  Fusion: { accent: '#f97316', bright: '#fdba74', tint: 'rgba(249, 115, 22, 0.16)', glow: 'rgba(249, 115, 22, 0.34)', bgDarkTop: '#1f120b', bgDarkBottom: '#0b0807' },
+  Aero: { accent: '#2dd4bf', bright: '#99f6e4', tint: 'rgba(45, 212, 191, 0.16)', glow: 'rgba(45, 212, 191, 0.32)', bgDarkTop: '#0b1e20', bgDarkBottom: '#060c0f' },
+  Glacio: { accent: '#38bdf8', bright: '#bae6fd', tint: 'rgba(56, 189, 248, 0.16)', glow: 'rgba(56, 189, 248, 0.34)', bgDarkTop: '#0b1829', bgDarkBottom: '#060a13' },
+  Electro: { accent: '#c084fc', bright: '#e9d5ff', tint: 'rgba(192, 132, 252, 0.16)', glow: 'rgba(192, 132, 252, 0.34)', bgDarkTop: '#1a1029', bgDarkBottom: '#090712' },
+  Spectro: { accent: '#facc15', bright: '#fef08a', tint: 'rgba(250, 204, 21, 0.16)', glow: 'rgba(250, 204, 21, 0.34)', bgDarkTop: '#201b0b', bgDarkBottom: '#0b0a06' },
+  Havoc: { accent: '#f43f5e', bright: '#fda4af', tint: 'rgba(244, 63, 94, 0.16)', glow: 'rgba(244, 63, 94, 0.34)', bgDarkTop: '#240c16', bgDarkBottom: '#0c0609' },
+};
+
+/** Signature per-character showcase palettes (overrides generic element defaults for iconic color themes). */
+const CHARACTER_PALETTES: Readonly<Record<string, ElementPalette>> = {
+  augusta: { accent: '#f59e0b', bright: '#fde68a', tint: 'rgba(245, 158, 11, 0.18)', glow: 'rgba(217, 119, 6, 0.38)', bgDarkTop: '#2b1b0e', bgDarkBottom: '#110b06' },
+  aemeath: { accent: '#f43f5e', bright: '#fecdd3', tint: 'rgba(244, 63, 94, 0.18)', glow: 'rgba(225, 29, 72, 0.38)', bgDarkTop: '#2a0f1a', bgDarkBottom: '#10070c' },
+  shorekeeper: { accent: '#38bdf8', bright: '#e0f2fe', tint: 'rgba(56, 189, 248, 0.18)', glow: 'rgba(14, 165, 233, 0.36)', bgDarkTop: '#0c1d2e', bgDarkBottom: '#060c16' },
+  camellya: { accent: '#e11d48', bright: '#fda4af', tint: 'rgba(225, 29, 72, 0.18)', glow: 'rgba(190, 18, 60, 0.36)', bgDarkTop: '#260d14', bgDarkBottom: '#0d0609' },
+  cartethyia: { accent: '#14b8a6', bright: '#99f6e4', tint: 'rgba(20, 184, 166, 0.18)', glow: 'rgba(13, 148, 136, 0.36)', bgDarkTop: '#0a2224', bgDarkBottom: '#060e10' },
+  jinhsi: { accent: '#eab308', bright: '#fef08a', tint: 'rgba(234, 179, 8, 0.18)', glow: 'rgba(202, 138, 4, 0.36)', bgDarkTop: '#241d0b', bgDarkBottom: '#0d0b06' },
+  changli: { accent: '#ea580c', bright: '#fed7aa', tint: 'rgba(234, 88, 12, 0.18)', glow: 'rgba(194, 65, 12, 0.38)', bgDarkTop: '#29130a', bgDarkBottom: '#100805' },
+  carlotta: { accent: '#38bdf8', bright: '#e0f2fe', tint: 'rgba(56, 189, 248, 0.18)', glow: 'rgba(2, 132, 199, 0.36)', bgDarkTop: '#0f1c2e', bgDarkBottom: '#070b14' },
+  zani: { accent: '#f59e0b', bright: '#fef3c7', tint: 'rgba(245, 158, 11, 0.18)', glow: 'rgba(217, 119, 6, 0.36)', bgDarkTop: '#21180b', bgDarkBottom: '#0c0905' },
+  phrolova: { accent: '#d946ef', bright: '#f5d0fe', tint: 'rgba(217, 70, 239, 0.18)', glow: 'rgba(192, 38, 211, 0.36)', bgDarkTop: '#220e29', bgDarkBottom: '#0d0611' },
+  galbrena: { accent: '#ef4444', bright: '#fca5a5', tint: 'rgba(239, 68, 68, 0.18)', glow: 'rgba(220, 38, 38, 0.38)', bgDarkTop: '#290f0f', bgDarkBottom: '#100606' },
+  hsin: { accent: '#a855f7', bright: '#e9d5ff', tint: 'rgba(168, 85, 247, 0.18)', glow: 'rgba(147, 51, 234, 0.36)', bgDarkTop: '#1b112b', bgDarkBottom: '#090612' },
 };
 
 const DEFAULT_PALETTE: ElementPalette = {
@@ -50,7 +68,44 @@ const DEFAULT_PALETTE: ElementPalette = {
   bright: '#faebb8',
   tint: 'rgba(230, 197, 114, 0.15)',
   glow: 'rgba(230, 197, 114, 0.32)',
+  bgDarkTop: '#0d1626',
+  bgDarkBottom: '#070b13',
 };
+
+export function resolveBuildCardPalette(characterId: string, element: string): ElementPalette {
+  const key = characterId.toLowerCase();
+  return CHARACTER_PALETTES[key] ?? ELEMENT_PALETTES[element] ?? DEFAULT_PALETTE;
+}
+
+/** Computes Echo substat Crit Value (2 * Crit Rate + Crit DMG) across all equipped Echoes. */
+export function computeEchoCritValue(echoes: readonly Echo[]): number {
+  let cr = 0;
+  let cd = 0;
+  for (const echo of echoes) {
+    if (!echo) continue;
+    for (const sub of echo.subStats) {
+      if (sub.type === 'Crit Rate' && Number.isFinite(sub.value)) cr += sub.value;
+      else if (sub.type === 'Crit DMG' && Number.isFinite(sub.value)) cd += sub.value;
+    }
+  }
+  return Math.round((2 * cr + cd) * 10) / 10;
+}
+
+/** Summarizes active Sonata sets (2pc / 3pc / 5pc) across equipped Echoes. */
+export function summarizeActiveSonataSets(echoes: readonly Echo[]): { id: string; name: string; pieces: number }[] {
+  const counts = new Map<string, number>();
+  for (const echo of echoes) {
+    if (echo?.setId) counts.set(echo.setId, (counts.get(echo.setId) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .filter(([, count]) => count >= 2)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([id, count]) => ({
+      id,
+      name: sonataData.find(row => row.id === id)?.name ?? id,
+      pieces: count >= 5 ? 5 : count >= 3 ? 3 : 2,
+    }));
+}
 
 const GRADE_COLORS: Readonly<Record<string, string>> = {
   SSS: '#facc15',
@@ -284,7 +339,7 @@ export async function renderBuildCardCanvas(data: BuildCardExportData): Promise<
 
   const theme = data.theme ?? detectActiveTheme();
   const isLight = theme === 'light';
-  const palette = ELEMENT_PALETTES[data.character.element] ?? DEFAULT_PALETTE;
+  const palette = resolveBuildCardPalette(data.characterId, data.character.element);
 
   const colors = isLight
     ? {
@@ -303,10 +358,10 @@ export async function renderBuildCardCanvas(data: BuildCardExportData): Promise<
         emptyBg: 'rgba(241, 245, 249, 0.65)',
       }
     : {
-        bgTop: '#0d1626',
-        bgBottom: '#070b13',
-        panel: 'rgba(14, 23, 38, 0.86)',
-        panelSub: 'rgba(8, 13, 24, 0.72)',
+        bgTop: palette.bgDarkTop ?? '#0d1626',
+        bgBottom: palette.bgDarkBottom ?? '#070b13',
+        panel: 'rgba(14, 20, 32, 0.86)',
+        panelSub: 'rgba(8, 12, 22, 0.72)',
         border: 'rgba(214, 228, 242, 0.14)',
         borderStrong: 'rgba(214, 228, 242, 0.28)',
         text: '#f8fafc',
@@ -592,6 +647,24 @@ export async function renderBuildCardCanvas(data: BuildCardExportData): Promise<
 
   const actual = data.buildScore.pillars.stats.actual;
   const attrBonus = computeAttributeDmgBonus(data);
+  const echoCv = computeEchoCritValue(data.echoes);
+  const activeSonatas = summarizeActiveSonataSets(data.echoes);
+
+  // Active Sonata Set pills along top-right of Center Column
+  if (activeSonatas.length > 0) {
+    ctx.font = `700 10px ${fontMono}`;
+    let pillRight = midX + midW - 22;
+    for (const set of activeSonatas.slice(0, 2).reverse()) {
+      const label = `${set.pieces}pc ${truncateText(ctx, set.name, 118)}`;
+      const pillW = Math.ceil(ctx.measureText(label).width) + 16;
+      pillRight -= pillW;
+      fillRoundRect(ctx, pillRight, topY + 12, pillW, 22, 999, palette.tint, palette.accent, 1);
+      ctx.fillStyle = colors.accentText;
+      ctx.fillText(label, pillRight + 8, topY + 26);
+      pillRight -= 6;
+    }
+  }
+
   const statRows: { label: string; value: string; accent?: boolean }[] = [
     { label: 'HP', value: `${Math.round(actual.hp ?? 0).toLocaleString()}` },
     { label: 'ATK', value: `${Math.round(actual.atk ?? 0).toLocaleString()}` },
@@ -600,6 +673,7 @@ export async function renderBuildCardCanvas(data: BuildCardExportData): Promise<
     { label: 'Crit DMG', value: `${(actual.critDmg ?? 150).toFixed(1)}%`, accent: true },
     { label: 'Energy Regen', value: `${(actual.energyRegen ?? 100).toFixed(1)}%`, accent: true },
     { label: `${data.character.element} DMG`, value: `${attrBonus.toFixed(1)}%`, accent: attrBonus > 0 },
+    { label: 'Echo CV', value: `${echoCv.toFixed(1)}`, accent: echoCv > 0 },
   ];
 
   const statColW = (midW - 56) / 2;

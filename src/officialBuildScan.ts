@@ -11,6 +11,8 @@ import { getForteStatNodeIds } from './utils/forteStats';
 import type { SkillTrackId } from './buildSettings';
 import type { BuildLibrary } from './buildStorage';
 import { allEchoStats, isAmount, isEchoStat, mainStatOptions, secondaryMainStat } from './echoModel';
+import { isSubstatType } from './substatReference';
+import { SUBSTAT_ROLL_TABLE } from './scoring';
 import type { BuildObservation, Echo, SecondaryMainStat, StatType, SubStat } from './types';
 
 export interface CardEcho {
@@ -110,7 +112,13 @@ export function applyOfficialScan(library: BuildLibrary, scan: OfficialBuildScan
     if (row.secondaryMainStat && ['ATK', 'HP', 'DEF'].includes(row.secondaryMainStat.type) && isAmount(row.secondaryMainStat.value)) { next.secondaryMainStat = { ...row.secondaryMainStat }; delete next.flatAtk; }
     next.subStats = Array.from({ length: 5 }, (_, i) => {
       const recognized = row.subStats[i];
-      return recognized && isEchoStat(recognized.type) && isAmount(recognized.value) ? { ...recognized } : next.subStats[i];
+      if (recognized && isEchoStat(recognized.type) && isAmount(recognized.value)) {
+        if (isSubstatType(recognized.type) && recognized.value > SUBSTAT_ROLL_TABLE[recognized.type].max + 1e-9) {
+          return next.subStats[i];
+        }
+        return { ...recognized };
+      }
+      return next.subStats[i];
     }).filter((stat): stat is SubStat => !!stat);
     echoes[row.index] = next;
   }

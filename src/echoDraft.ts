@@ -2,6 +2,8 @@ import type { Echo, StatType } from './types';
 import { isAmount, mainStatOptions, secondaryMainStat } from './echoModel';
 import { echoDatabase } from './echoData';
 import { validateEchoChoice } from './echoPickerModel';
+import { isSubstatType } from './substatReference';
+import { SUBSTAT_ROLL_TABLE } from './scoring';
 
 export interface EchoDraft {
   identity: string; cost: Echo['cost']; setId: string;
@@ -32,6 +34,17 @@ export function saveEchoDraft(draft: EchoDraft, original: Echo): Echo {
   if ((!draft.main && draft.mainValue.trim() !== '') || (!!draft.secondaryType !== (draft.secondaryValue.trim() !== '')) || draft.rows.some(row => !!row.type !== (row.value.trim() !== ''))) throw Error('Choose a type and enter a value together. Leave both empty for unknown data.');
   if (draft.main && !draftMainStatOptions(draft, original).includes(draft.main)) throw Error('Choose a primary main-stat type compatible with the selected cost.');
   if (draft.setId && !selected.sonataSets.includes(draft.setId)) throw Error('Choose a compatible Sonata set.');
+  for (const row of draft.rows) {
+    if (!row.type || row.value.trim() === '') continue;
+    const num = Number(row.value);
+    if (isSubstatType(row.type)) {
+      const spec = SUBSTAT_ROLL_TABLE[row.type];
+      if (num > spec.max + 1e-9) {
+        const unit = ['HP', 'ATK', 'DEF'].includes(row.type) ? '' : '%';
+        throw Error(`Substat "${row.type}" value ${num}${unit} exceeds maximum roll ceiling (${spec.max}${unit}).`);
+      }
+    }
+  }
   return { echoId: draft.identity, cost: draft.cost, setId: draft.setId,
     ...(draft.identity === original.echoId && original.iconId ? { iconId: original.iconId } : {}),
     ...(draft.main ? { mainStat: draft.main } : {}), ...(draft.mainValue.trim() !== '' ? { mainStatValue: Number(draft.mainValue) } : {}),

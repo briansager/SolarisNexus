@@ -21,6 +21,9 @@ import { scoreCharacterBuild } from './utils/buildScoring';
 import ScoreDetails from './components/ScoreDetails';
 import BuildScoreSummary from './components/BuildScoreSummary';
 import BackupControls from './components/BackupControls';
+import AccountControls from './components/AccountControls';
+import { getBuildStorageKey, getDocumentStorageKey, loadActiveProfile, saveActiveProfile } from './utils/accountProfiles';
+import type { UserProfile } from './utils/accountProfiles';
 import type { BackupImportResult } from './utils/backupStorage';
 import type { Character, Echo, RoverElement } from './types';
 import EchoCard from './components/EchoCard';
@@ -90,8 +93,10 @@ function clearWorkspaceLink() {
 }
 
 function App() {
-  const [boot] = useState(() => { try { return { document: readGuestDocument(window.localStorage), error: '' }; } catch (cause) { return { document: null, error: cause instanceof Error ? cause.message : 'Saved builds could not be read.' }; } });
-  const [restored] = useState(() => boot.document?.library ?? loadBuildLibrary());
+  const [activeProfile, setActiveProfile] = useState<UserProfile>(() => loadActiveProfile());
+  const initialStorageKey = getDocumentStorageKey(activeProfile.id);
+  const [boot] = useState(() => { try { return { document: readGuestDocument(window.localStorage, initialStorageKey), error: '' }; } catch (cause) { return { document: null, error: cause instanceof Error ? cause.message : 'Saved builds could not be read.' }; } });
+  const [restored] = useState(() => boot.document?.library ?? (activeProfile.id === 'guest' ? loadBuildLibrary() : undefined));
   const [entryLink] = useState(() => { const link = readWorkspaceLink(window.location.hash) ?? readWorkspaceLink(window.location.search); return link && isSelectableCharacterId(link.characterId) ? link : undefined; });
   const startupId = entryLink?.characterId ?? restored?.lastCharacterId;
   const savedBuilds = useRef<Record<string, StoredCharacterBuild>>(restored?.builds ?? Object.create(null));
@@ -126,7 +131,13 @@ function App() {
   const [buildSettings, setBuildSettings] = useState(() => restored ? { ...restored.settings, weapon: restoredBuild?.weapon ?? null } : normalizeBuildSettings(undefined));
   const selectedWeaponId = buildSettings.weapon?.weaponId ?? null;
   const [weaponNotice, setWeaponNotice] = useState('');
-  const repository = useBuildRepository(boot.document, { version: 1, lastCharacterId: restored?.lastCharacterId ?? null, roverElements, settings: buildSettings, builds: savedBuilds.current }, boot.error);
+  const repository = useBuildRepository(
+    boot.document,
+    { version: 1, lastCharacterId: restored?.lastCharacterId ?? null, roverElements, settings: buildSettings, builds: savedBuilds.current },
+    boot.error,
+    initialStorageKey,
+    activeProfile.name,
+  );
   useEffect(() => {
     // A pending effect from before Apply must not overwrite the installed snapshot.
     if (!hasSelectedCharacter || renderedScanRevision !== scanRevision.current) return;
@@ -212,6 +223,32 @@ function App() {
   };
   const undoImport = () => { try { installLibrary(repository.undo()); setScanNotice(['Import undone. The pre-import character snapshot was restored.']); setLastScan(null); } catch (cause) { setScanNotice([cause instanceof Error ? cause.message : 'Undo failed.']); } };
   const restoreBuild = (id: string) => { try { installLibrary(repository.restore(id)); setScanNotice(['Saved revision restored as a new revision.']); setLastScan(null); } catch (cause) { setScanNotice([cause instanceof Error ? cause.message : 'Restore failed.']); } };
+  const handleSwitchProfile = (nextProfile: UserProfile) => {
+    if (nextProfile.id === activeProfile.id) return;
+    saveActiveProfile(nextProfile);
+    setActiveProfile(nextProfile);
+    const nextDocKey = getDocumentStorageKey(nextProfile.id);
+    const nextLegacyKey = getBuildStorageKey(nextProfile.id);
+    let nextDoc = null;
+    let nextError = '';
+    try {
+      nextDoc = readGuestDocument(window.localStorage, nextDocKey);
+    } catch (cause) {
+      nextError = cause instanceof Error ? cause.message : 'Saved builds for this profile could not be read.';
+    }
+    const fallbackLegacy = nextLegacyKey === getBuildStorageKey('guest') ? loadBuildLibrary() : undefined;
+    const nextLibrary: BuildLibrary = nextDoc?.library ?? fallbackLegacy ?? {
+      version: 1,
+      lastCharacterId: null,
+      roverElements: { 'rover-m': 'Aero', 'rover-f': 'Aero' },
+      settings: normalizeBuildSettings(undefined),
+      builds: Object.create(null),
+    };
+    repository.switchNamespace(nextDoc, nextLibrary, nextDocKey, nextProfile.name, nextError);
+    installLibrary(nextLibrary);
+    setLastScan(null);
+    setScanNotice([`Switched to profile: ${nextProfile.name}. Character builds and scans are isolated per profile.`]);
+  };
   const handleBackupImported = (result: BackupImportResult) => {
     if (result.document) repository.syncDocument(result.document);
     if (result.library) {
@@ -329,6 +366,7 @@ function App() {
           <a href="#workspace-echoes">Echoes</a>
         </nav>
         <div className="workspace-header-actions">
+          <AccountControls activeProfile={activeProfile} onSwitchProfile={handleSwitchProfile} />
           <BackupControls onImported={handleBackupImported} />
           <button type="button" className="character-switch" onClick={() => navigate({ type: 'open-character' })} aria-label="Change character">
             <span className="character-switch-ring">
