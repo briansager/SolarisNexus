@@ -2,14 +2,15 @@ import type { CharacterReference } from './referenceTypes';
 
 export const lucielReference = {
   provenance: {
-    source: 'Preliminary SolarisNexus roster entry (not yet published on Wuthering Waves Wiki)',
+    source: 'Wuthering Waves Wiki (Lucielle — Upcoming)',
     verification: 'user-supplied',
     unresolved: [
-      'No Luciel or Luciel/Combat page is currently published on the Wuthering Waves Wiki.',
-      'Rarity, Attribute, Weapon Type, portrait, Lv. 1–90 ascension checkpoints, ascension costs, Combat Roles, skill kit, multipliers, Forte stat-bonus nodes, and S1–S6 Resonance Chain are preliminary/unverified; no values inferred.'
+      'Lucielle is listed on the Wuthering Waves Wiki as an upcoming 5-Star Spectro Pistols Resonator (New Federation / Buffalo Rock / Goldrunners; JP VA: Karin Takahashi).',
+      'Lucielle/Combat is not yet published on the wiki: Lv. 1–90 ascension checkpoints, ascension costs, Combat Roles, skill kit, multipliers, Forte stat-bonus types, and S1–S6 Resonance Chain remain unavailable; no values inferred.',
+      'Official portrait File:Resonator Lucielle.png is on Fandom Wiki (Cloudflare-gated for automated fetch); save to src/assets/lucielle-icon.png to display locally.'
     ]
   },
-  title: 'Luciel (Preliminary)',
+  title: 'Lucielle',
   roles: [],
   recommendedWeaponId: '',
   checkpoints: [],

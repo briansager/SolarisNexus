@@ -44,7 +44,7 @@ test('all 61 published kits render Outro Skill and Tune Break (8 specific + 53 s
         embedded: true,
         characterId: c.id,
         characterName: c.name,
-        weaponType: c.weaponType === 'Rectifier' ? 'Rectifier' : undefined,
+        weaponType: c.weaponType === 'Rectifier' ? 'Rectifier' : c.weaponType === 'Pistol' ? 'Pistols' : undefined,
         chainLevel: 0,
         reference: c.reference,
         levels: settings.getSkillLevels(settings.normalizeBuildSettings(undefined), c.id),
@@ -55,6 +55,11 @@ test('all 61 published kits render Outro Skill and Tune Break (8 specific + 53 s
     assert(html.includes('Standard Tune Break details'), `${c.id} should render Standard Tune Break utility node`);
     if (prelimId === 'anna') {
       assert(html.includes('Skill_Tune_Break_Rectifier.png'), 'Anna should render her Rectifier Tune Break PNG');
+    }
+    if (prelimId === 'luciel') {
+      assert.equal(c.name, 'Lucielle');
+      assert.equal(c.element, 'Spectro');
+      assert(html.includes('Skill_Tune_Break_Pistols.png'), 'Lucielle should render her Pistols Tune Break PNG');
     }
   }
 

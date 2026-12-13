@@ -5,9 +5,9 @@ export const annaReference = {
     source: 'Wuthering Waves Wiki (Anna — Upcoming)',
     verification: 'user-supplied',
     unresolved: [
-      'Anna is listed on the Wuthering Waves Wiki as an upcoming 5-Star Fusion Rectifier Resonator (alias: "Queen of the Deep", affiliation: New Federation / Old Eden / Clotho Doctors Alliance).',
-      'Anna/Combat is not yet published on the wiki: Lv. 1–90 ascension checkpoints, ascension costs, Combat Roles, skill kit, multipliers, Forte stat-bonus nodes, and S1–S6 Resonance Chain remain unavailable; no values inferred.',
-      'Portrait and skill PNGs on static.wikia.nocookie.net are pending official combat release / local staging.'
+      'Anna is listed on the Wuthering Waves Wiki as an upcoming 5-Star Fusion Rectifier Resonator (alias: "Queen of the Deep", affiliation: New Federation / Old Eden / Clotho Doctors Alliance; JP VA: Aya Endō).',
+      'Anna/Combat is not yet published on the wiki: Lv. 1–90 ascension checkpoints, ascension costs, Combat Roles, skill kit, multipliers, Forte stat-bonus types, and S1–S6 Resonance Chain remain unavailable; no values inferred.',
+      'Official portrait File:Resonator Anna.png is on Fandom Wiki (Cloudflare-gated for automated fetch); save to src/assets/anna-icon.png to display locally.'
     ]
   },
   title: 'Anna, Queen of the Deep',

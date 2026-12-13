@@ -208,7 +208,7 @@ export const charactersData: Character[] = [
     weights: { 'Crit Rate': 1.0, 'Crit DMG': 1.0, 'ATK%': 0.8, 'Glacio DMG Bonus': 1.0 }
   },
   {
-    id: 'luciel', reference: lucielReference, name: 'Luciel', rarity: 5, element: 'TBD', weaponType: 'TBD',
+    id: 'luciel', reference: lucielReference, name: 'Lucielle', rarity: 5, element: 'Spectro', weaponType: 'Pistol',
     bestWeapon: 'TBD', bestEcho: 'TBD', recommendedSets: 'TBD',
     mainStat4: 'TBD', mainStat3: 'TBD', mainStat1: 'TBD',
     weights: {}

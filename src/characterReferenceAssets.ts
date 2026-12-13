@@ -1190,10 +1190,24 @@ export const getCharacterSkillIcon = (characterId: string, skillId: string): str
   const paths = characterSkillIconMaps[characterId];
   return paths ? modules[paths[skillId]] : undefined;
 };
-export const getNormalAttackIcon = (type: keyof typeof normalAttackIconPaths | undefined): string | undefined =>
-  type ? modules[normalAttackIconPaths[type]] : undefined;
-export const getTuneBreakIcon = (type: keyof typeof tuneBreakIconPaths | undefined): string | undefined =>
-  type ? modules[tuneBreakIconPaths[type]] : undefined;
+const normalizeWeaponIconKey = (type: string | undefined): keyof typeof normalAttackIconPaths | undefined => {
+  if (!type) return undefined;
+  const trimmed = type.trim();
+  if (trimmed === 'Pistol' || trimmed === 'Pistols') return 'Pistols';
+  if (trimmed === 'Gauntlet' || trimmed === 'Gauntlets') return 'Gauntlets';
+  if (trimmed === 'Broadblade' || trimmed === 'Rectifier' || trimmed === 'Sword') return trimmed;
+  return undefined;
+};
+export const getNormalAttackIcon = (type: string | undefined): string | undefined => {
+  const key = normalizeWeaponIconKey(type);
+  return key ? modules[normalAttackIconPaths[key]] : undefined;
+};
+
+export const getTuneBreakIcon = (type: string | undefined): string | undefined => {
+  const key = normalizeWeaponIconKey(type);
+  return key ? modules[tuneBreakIconPaths[key]] : undefined;
+};
+
 export const getChainNodeIcon = (characterId: string, nodeId: string): string | undefined => {
   const paths = characterChainIconPaths[characterId];
   return paths ? modules[paths[nodeId]] : undefined;
